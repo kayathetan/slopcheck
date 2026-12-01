@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runway — one number for how much you can spend today</title>
+  <meta name="description" content="Runway is a budgeting app for people in their first few years of paying their own rent. It turns your balance, bills and payday into one number: what you can spend today.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="#top" aria-label="Runway home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="20" width="28" height="4" rx="2" fill="currentColor"/><rect x="2" y="12" width="18" height="4" rx="2" fill="currentColor" opacity=".55"/><rect x="2" y="4" width="9" height="4" rx="2" fill="currentColor" opacity=".25"/></svg>
+      Runway
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">What it does</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Budgeting for your first real paychecks</p>
+        <h1>Stop doing payday math in your head.</h1>
+        <p class="lede">Runway looks at your balance, the bills still coming, and the days until you get paid — then gives you one number: <strong>what you can spend today</strong> without being broke by Thursday.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#get">Start free</a>
+          <a class="link-arrow" href="#how">See how it works</a>
+        </div>
+        <p class="fineprint">Free forever for the basics. iOS &amp; Android. No credit card.</p>
+      </div>
+
+      <!-- Interactive calculator -->
+      <div class="calc" aria-labelledby="calc-title">
+        <div class="calc__head">
+          <h2 id="calc-title">Try it with your numbers</h2>
+          <span class="calc__tag">Nothing leaves this page</span>
+        </div>
+
+        <label class="field">
+          <span>In your account right now</span>
+          <span class="field__money"><i>$</i><input id="balance" type="number" inputmode="decimal" min="0" step="1" value="840"></span>
+        </label>
+
+        <label class="field">
+          <span>Bills before payday <small>(rent, phone, subscriptions)</small></span>
+          <span class="field__money"><i>$</i><input id="bills" type="number" inputmode="decimal" min="0" step="1" value="310"></span>
+        </label>
+
+        <label class="field">
+          <span>Days until you get paid <output id="daysOut">9</output></span>
+          <input id="days" type="range" min="1" max="31" value="9">
+        </label>
+
+        <label class="field">
+          <span>Keep aside as a cushion <output id="cushionOut">$50</output></span>
+          <input id="cushion" type="range" min="0" max="300" step="10" value="50">
+        </label>
+
+        <div class="calc__result" aria-live="polite">
+          <p class="calc__label">You can spend today</p>
+          <p class="calc__number" id="perDay">$53</p>
+          <p class="calc__note" id="note">That covers groceries and a coffee. You're fine.</p>
+          <div class="runway" aria-hidden="true"><span id="runwayBar"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF STRIP -->
+  <section class="strip" aria-label="At a glance">
+    <div class="wrap strip__inner">
+      <p><strong>180k</strong> people checking their number each morning</p>
+      <p><strong>4.8★</strong> average across 12,400 App Store reviews</p>
+      <p><strong>$212</strong> median overdraft fees avoided in year one</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2 class="section__title">Three minutes to set up. Five seconds a day after that.</h2>
+      <ol class="steps">
+        <li>
+          <span class="steps__n">1</span>
+          <h3>Connect your account</h3>
+          <p>Link your checking account through Plaid, or skip it and type in your balance. Read-only either way — Runway can't move money.</p>
+        </li>
+        <li>
+          <span class="steps__n">2</span>
+          <h3>Tell it when you get paid</h3>
+          <p>Every other Friday, the 15th and the last day, or "whenever the shifts land." Irregular income works too — it uses what you actually earned.</p>
+        </li>
+        <li>
+          <span class="steps__n">3</span>
+          <h3>Check your number</h3>
+          <p>Each morning you get one figure. Spend under it and tomorrow's goes up. Go over and it quietly adjusts — no red alerts, no guilt.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section section--tint">
+    <div class="wrap">
+      <h2 class="section__title">Built for the stuff that actually wrecks a month</h2>
+
+      <div class="feature">
+        <div class="feature__text">
+          <h3>Rent doesn't sneak up on you</h3>
+          <p>Bills you've told Runway about are taken out of your number <em>before</em> they hit. So the $1,100 sitting in your account on the 28th doesn't feel like $1,100.</p>
+        </div>
+        <div class="feature__demo card">
+          <p class="card__row"><span>Balance</span><span>$1,340</span></p>
+          <p class="card__row card__row--minus"><span>Rent · Dec 1</span><span>−$1,100</span></p>
+          <p class="card__row card__row--minus"><span>Phone · Dec 3</span><span>−$45</span></p>
+          <p class="card__row card__row--total"><span>Actually yours</span><span>$195</span></p>
+        </div>
+      </div>
+
+      <div class="feature feature--flip">
+        <div class="feature__text">
+          <h3>Splitting with roommates, without the spreadsheet</h3>
+          <p>Mark a purchase as shared and Runway tracks who owes what. When someone pays you back on Venmo, it's matched automatically and your number goes back up.</p>
+        </div>
+        <div class="feature__demo card">
+          <p class="card__row"><span>Costco run</span><span>$96.40</span></p>
+          <p class="card__row card__row--sub"><span>Maya owes</span><span>$32.13</span></p>
+          <p class="card__row card__row--sub"><span>Jordan owes</span><span>$32.13</span></p>
+          <p class="card__row card__row--ok"><span>Jordan paid you back</span><span>✓</span></p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature__text">
+          <h3>Finds the subscriptions you forgot about</h3>
+          <p>That free trial from March. The second streaming service. Runway lists every repeating charge with a one-tap "how do I cancel this" link.</p>
+        </div>
+        <div class="feature__demo card">
+          <p class="card__row"><span>Gym (haven't gone since Aug)</span><span>$34.99</span></p>
+          <p class="card__row"><span>Photo editor trial → paid</span><span>$11.99</span></p>
+          <p class="card__row"><span>Second music app</span><span>$10.99</span></p>
+          <p class="card__row card__row--total"><span>Per year</span><span>$695.64</span></p>
+        </div>
+      </div>
+
+      <div class="feature feature--flip">
+        <div class="feature__text">
+          <h3>Saving that happens on good days only</h3>
+          <p>Under your number? Runway can move the leftover into a savings goal at midnight. Over it? Nothing happens. Savings that never makes a tight week tighter.</p>
+        </div>
+        <div class="feature__demo card">
+          <p class="card__label">Trip to Lisbon</p>
+          <div class="progress"><span style="width:62%"></span></div>
+          <p class="card__row card__row--sub"><span>$744 of $1,200</span><span>from 41 good days</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section class="section">
+    <div class="wrap quotes">
+      <figure>
+        <blockquote>"I used to check my balance and panic. Now I check one number and go about my day."</blockquote>
+        <figcaption>Priya, 23 — first job out of nursing school</figcaption>
+      </figure>
+      <figure>
+        <blockquote>"I do gig work, so my pay is all over the place. It's the first app that didn't assume I get a salary."</blockquote>
+        <figcaption>Marcus, 26 — delivery + weekend bartending</figcaption>
+      </figure>
+      <figure>
+        <blockquote>"Found $41 a month in subscriptions in the first ten minutes. That paid for the app for years."</blockquote>
+        <figcaption>Sam, 21 — grad student</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section section--tint">
+    <div class="wrap">
+      <h2 class="section__title">Free for what most people need</h2>
+      <p class="section__sub">We'd rather you budget with the free version than not budget at all.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="plan__price">$0</p>
+          <ul>
+            <li>Your daily number</li>
+            <li>One linked account</li>
+            <li>Bill tracking</li>
+            <li>Subscription finder</li>
+          </ul>
+          <a class="btn btn--ghost" href="#get">Get started</a>
+        </div>
+        <div class="plan plan--main">
+          <h3>Plus</h3>
+          <p class="plan__price">$3<span>/month</span></p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Unlimited accounts &amp; cards</li>
+            <li>Roommate splitting</li>
+            <li>Auto-save on good days</li>
+            <li>Irregular income mode</li>
+          </ul>
+          <a class="btn" href="#get">Try Plus free for 30 days</a>
+          <p class="plan__note">Students get Plus free with a .edu email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title">Questions people ask</h2>
+      <details>
+        <summary>Is it safe to connect my bank?</summary>
+        <p>Runway connects through Plaid, the same service used by Venmo and most banking apps. Access is read-only, we never see your bank password, and you can disconnect any time from settings. You can also use Runway fully manually.</p>
+      </details>
+      <details>
+        <summary>Do you sell my data?</summary>
+        <p>No. We make money from Plus subscriptions, not from your transactions. We don't show ads and don't share data with lenders or credit card companies.</p>
+      </details>
+      <details>
+        <summary>What if I'm already in overdraft or carrying debt?</summary>
+        <p>Your number can be zero — and Runway will tell you so honestly, along with how many days until it isn't. Debt payments can be added as bills so they're always accounted for first.</p>
+      </details>
+      <details>
+        <summary>I get paid at random times. Will this work?</summary>
+        <p>Yes. Irregular income mode looks at the last 90 days of deposits and plans around a conservative estimate, so a slow week doesn't catch you out.</p>
+      </details>
+      <details>
+        <summary>Can I cancel Plus easily?</summary>
+        <p>One tap in settings. No email to support, no "are you sure" maze. You keep everything in Free.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="get" class="cta">
+    <div class="wrap cta__inner">
+      <h2>Know your number by tomorrow morning.</h2>
+      <p>Download Runway, connect an account, and set your payday. That's the whole setup.</p>
+      <div class="stores">
+        <a class="store" href="#get" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.3-4.1zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+        <a class="store" href="#get" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm10.8 11.2 2.6 2.7-11.4 6.5 8.8-9.2zm3.7-3.8 3 1.7c.8.5.8 1.7 0 2.2l-3 1.7-2.9-2.8 2.9-2.8zM5.6 1.8 17 8.3 14.4 11 5.6 1.8z"/></svg>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="logo logo--small">Runway</p>
+    <p>Runway is a budgeting tool, not a bank. Bank connections provided by Plaid.</p>
+    <nav aria-label="Footer">
+      <a href="#faq">Privacy</a>
+      <a href="#faq">Terms</a>
+      <a href="#faq">Help</a>
+    </nav>
+    <p class="footer__copy">© 2026 Runway Money, Inc.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

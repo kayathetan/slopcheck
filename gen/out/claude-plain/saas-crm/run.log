@@ -1,0 +1,21 @@
+I built the landing page in `saas-crm/` as three files: `index.html`, `styles.css` and `script.js`. It has no build step and no dependencies, so it opens straight from `index.html`. I haven't opened it in a browser, so the layout and the two scripted controls are untested.
+
+**The product:** I called it **Retainer**, a CRM for agencies of 3 to 30 people. The copy is about what agencies actually deal with: proposals that go quiet, retainers that run over scope, and contracts coming up for renewal. Prices are per studio rather than per seat.
+
+**Page sections:**
+- **Header:** stays at the top while scrolling, with a menu button on mobile.
+- **Hero:** headline, buttons, and a pipeline board built in HTML (not an image) showing a "no reply in 6 days" flag and a client over their monthly hours.
+- **Customer names:** a row of example studios.
+- **Features:** three numbered features (proposal tracking, scope meter, renewals 60 days ahead).
+- **Before / after:** a dark comparison table of spreadsheet-and-inbox versus Retainer.
+- **Testimonial:** one customer quote.
+- **Pricing:** three plans with a working Monthly/Annual switch (annual is about two months free).
+- **FAQ:** expandable questions using `<details>`, so it works without JavaScript.
+- **Signup:** an email form that shows a thank-you message. It doesn't send anything anywhere.
+- **Footer.**
+
+**Look:** a warm paper background with black text and one orange-red accent colour, a serif font for headings and a monospaced font for numbers. Cards have hard offset shadows instead of gradients. It adapts to screens of about 960px and 720px, and turns off smooth scrolling for people who prefer reduced motion.
+
+**Things to know:**
+- **Fonts:** they load from Google Fonts. Offline, the page falls back to Georgia and the system fonts but still works.
+- **Placeholder content:** the company names, the testimonial, the "1,200+ studios" figure and the contact email are all made up.

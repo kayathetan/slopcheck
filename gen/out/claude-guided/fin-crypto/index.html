@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plainsign — a wallet that reads before you sign</title>
+  <meta name="description" content="Plainsign is a self-custody crypto wallet that translates every signing request into plain English and warns you before you approve something you didn't mean to.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Plainsign home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="5" fill="currentColor"/><path d="M9 13h14M9 18h9" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Plainsign
+    </a>
+    <nav aria-label="Primary">
+      <a href="#reads">What it reads</a>
+      <a href="#recovery">Recovery</a>
+      <a href="#facts">Details</a>
+      <a class="nav-cta" href="#download">Get the wallet</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Know what you’re signing before you sign it.</h1>
+        <p class="lede">Most wallets show you a wall of hex and a big blue button. Plainsign reads the request first and tells you, in a sentence, what will leave your wallet and who gets to touch it afterwards.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">Download for free</a>
+          <a class="btn btn-quiet" href="#reads">See what it checks</a>
+        </div>
+        <p class="fine">Self-custody. Open source. No account, no email.</p>
+      </div>
+
+      <div class="demo" aria-label="Interactive example of a signing request">
+        <div class="demo-tabs" role="tablist" aria-label="Example requests">
+          <button role="tab" aria-selected="true" data-req="swap">A token swap</button>
+          <button role="tab" aria-selected="false" data-req="approve">An approval</button>
+          <button role="tab" aria-selected="false" data-req="listing">A “free mint”</button>
+        </div>
+
+        <article class="sheet" data-tone="safe">
+          <header class="sheet-head">
+            <span class="site"><span class="favicon" aria-hidden="true"></span><span data-field="site">app.uniswap.org</span></span>
+            <span class="chain" data-field="chain">Ethereum</span>
+          </header>
+
+          <div class="view-toggle" role="group" aria-label="View">
+            <button class="vt" aria-pressed="false" data-view="raw">What other wallets show</button>
+            <button class="vt" aria-pressed="true" data-view="plain">What Plainsign shows</button>
+          </div>
+
+          <div class="raw" hidden>
+            <p class="raw-label">Data</p>
+            <pre data-field="raw"></pre>
+            <button class="fake-confirm" tabindex="-1" aria-hidden="true">Confirm</button>
+          </div>
+
+          <div class="plain">
+            <p class="verdict" data-field="verdict"></p>
+            <p class="sentence" data-field="sentence"></p>
+            <dl class="flows" data-field="flows"></dl>
+            <p class="note" data-field="note"></p>
+            <div class="sheet-actions">
+              <button class="btn btn-quiet small" type="button">Reject</button>
+              <button class="btn small sign" type="button" data-field="signlabel">Sign swap</button>
+            </div>
+          </div>
+        </article>
+        <p class="demo-caption" aria-live="polite" data-field="caption">Pick an example above. Switch views to compare.</p>
+      </div>
+    </section>
+
+    <section class="reads" id="reads">
+      <div class="section-head">
+        <h2>It reads every request the way a careful friend would.</h2>
+        <p>Before the sign button lights up, Plainsign simulates the transaction against the current chain state and checks it against what people usually get tricked by.</p>
+      </div>
+
+      <ul class="checks">
+        <li>
+          <h3>Exactly what moves</h3>
+          <p>Simulated balance changes for every token and NFT, in and out, at today’s price. If nothing comes back to you, it says so.</p>
+        </li>
+        <li>
+          <h3>Who can spend later</h3>
+          <p>Approvals are shown as a standing permission, with a limit. Unlimited allowances are flagged and you can cap them before signing.</p>
+        </li>
+        <li>
+          <h3>Off-chain signatures</h3>
+          <p>Permit and marketplace listing messages look harmless and cost no gas. Plainsign decodes them like real transactions, because they are.</p>
+        </li>
+        <li>
+          <h3>Look-alike addresses</h3>
+          <p>If a recipient shares the first and last characters with someone you’ve paid before but isn’t them, you’ll see both side by side.</p>
+        </li>
+        <li>
+          <h3>Sites that aren’t who they say</h3>
+          <p>Domains are compared with the contracts they claim to use. A copy of a real app on a new domain gets stopped, not just labelled.</p>
+        </li>
+        <li>
+          <h3>Contracts nobody has used</h3>
+          <p>You’ll know when a contract was deployed yesterday and has three interactions, all of them draining wallets.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="recovery" id="recovery">
+      <div class="recovery-copy">
+        <h2>Lose your phone, not your money.</h2>
+        <p>Your key is split into five shares. Keep one on this device, put one in your own cloud backup, and hand three to people you trust. Any three shares rebuild the wallet. No single share, including ours, can open it.</p>
+        <p>Your trusted people install Plainsign too, but they never see your balance and can’t act alone. If one of them loses their phone, you replace their share in a minute.</p>
+      </div>
+
+      <figure class="shares" aria-labelledby="shares-cap">
+        <div class="share-ring">
+          <span class="share on" style="--i:0">This phone</span>
+          <span class="share on" style="--i:1">Your cloud backup</span>
+          <span class="share on" style="--i:2">Maya</span>
+          <span class="share" style="--i:3">Dad</span>
+          <span class="share" style="--i:4">Laptop</span>
+          <span class="core"><strong>3 of 5</strong> rebuild the wallet</span>
+        </div>
+        <figcaption id="shares-cap">You lost your phone. Your cloud backup and Maya are enough, with one more share from Dad or your laptop.</figcaption>
+      </figure>
+    </section>
+
+    <section class="facts" id="facts">
+      <h2>The details</h2>
+      <dl class="facts-list">
+        <div><dt>Networks</dt><dd>Ethereum, Base, Arbitrum, Optimism, Polygon, Solana and Bitcoin. Testnets in settings.</dd></div>
+        <div><dt>Hardware keys</dt><dd>Works with Ledger, Trezor and Keystone. The plain-English view still runs before the device asks you to confirm.</dd></div>
+        <div><dt>Your keys</dt><dd>Generated and stored on your device. We can’t see them, recover them or freeze them.</dd></div>
+        <div><dt>Simulation</dt><dd>Runs against a recent block from several independent RPC providers. If they disagree, you’re told before signing.</dd></div>
+        <div><dt>Source code</dt><dd>Published under GPL-3.0 and audited twice in 2026. Reports are linked from the repository.</dd></div>
+        <div><dt>Cost</dt><dd>The wallet is free. In-app swaps carry a 0.4% fee, shown on the signing screen like everything else.</dd></div>
+      </dl>
+    </section>
+
+    <section class="download" id="download">
+      <div class="inner">
+        <h2>Start with the next thing you sign.</h2>
+        <p>Import the wallet you already use with its recovery phrase, or create a new one in under a minute.</p>
+        <div class="stores">
+          <a class="btn btn-primary" href="#download">Download for iPhone</a>
+          <a class="btn btn-primary" href="#download">Download for Android</a>
+          <a class="btn btn-quiet" href="#download">Add to Chrome</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Plainsign is software, not a bank. Crypto prices move and transactions can’t be reversed. The warnings help; they aren’t a guarantee.</p>
+    <p class="foot-links"><a href="#facts">Security reports</a><a href="#facts">Source code</a><a href="#top">Back to top</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

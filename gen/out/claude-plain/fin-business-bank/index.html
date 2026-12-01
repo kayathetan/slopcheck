@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keel — Business banking for startups</title>
+  <meta name="description" content="Keel is a business account for venture-backed and bootstrapped startups: checking, treasury, cards and runway in one place. No monthly fees.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="#" aria-label="Keel home">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18l-3 10H5z" fill="currentColor"/><rect x="10" y="1" width="2" height="5" fill="currentColor"/></svg>
+        Keel
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#product">Product</a></li>
+          <li><a href="#runway">Runway</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav__cta">
+        <a class="link" href="#">Log in</a>
+        <a class="btn btn--sm" href="#apply">Open an account</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Business banking for startups</p>
+          <h1>The account that knows<br>how long your money lasts.</h1>
+          <p class="lede">Checking, treasury, cards and bill pay in one account — with your runway calculated every morning from real transactions, not a spreadsheet you forgot to update.</p>
+          <form class="apply" id="apply" novalidate>
+            <label class="sr-only" for="email">Work email</label>
+            <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+            <button class="btn" type="submit">Apply in 10 minutes</button>
+          </form>
+          <p class="apply__msg" role="status" aria-live="polite"></p>
+          <ul class="hero__facts">
+            <li><strong>$0</strong> monthly fees</li>
+            <li><strong>3.81%</strong> APY on treasury<sup><a href="#fn1">1</a></sup></li>
+            <li><strong>$5M</strong> FDIC sweep coverage<sup><a href="#fn2">2</a></sup></li>
+          </ul>
+        </div>
+
+        <figure class="dash" aria-label="Example Keel dashboard">
+          <div class="dash__top">
+            <span class="dash__co">Halyard Labs, Inc.</span>
+            <span class="dash__date">Tue, Dec 1</span>
+          </div>
+          <div class="dash__row">
+            <div>
+              <p class="dash__label">Total cash</p>
+              <p class="dash__big num">$2,418,630<span>.42</span></p>
+            </div>
+            <div class="dash__runway">
+              <p class="dash__label">Runway</p>
+              <p class="dash__mid num">19.4 <span>mo</span></p>
+              <p class="dash__note">Default alive at current burn</p>
+            </div>
+          </div>
+          <svg class="dash__chart" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 18 L40 24 L80 22 L120 34 L160 38 L200 46 L240 52 L280 60 L320 66" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M0 18 L40 24 L80 22 L120 34 L160 38 L200 46 L240 52 L280 60 L320 66 L320 90 L0 90Z" class="dash__fill"/>
+            <line x1="0" y1="80" x2="320" y2="80" class="dash__floor"/>
+          </svg>
+          <div class="dash__split">
+            <div><span class="dot dot--a"></span>Checking <b class="num">$318,204</b></div>
+            <div><span class="dot dot--b"></span>Treasury <b class="num">$2,100,426</b></div>
+          </div>
+          <ul class="dash__tx">
+            <li><span>Gusto payroll</span><span class="num neg">−$142,880.00</span></li>
+            <li><span>AWS</span><span class="num neg">−$18,412.67</span></li>
+            <li><span>Treasury yield · Nov</span><span class="num pos">+$6,671.13</span></li>
+            <li><span>Stripe payout</span><span class="num pos">+$41,209.55</span></li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Customers">
+      <div class="wrap">
+        <p>Holding the operating cash of 4,200+ companies, from pre-seed to Series C</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="section" id="product">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Product</p>
+          <h2>Everything a finance team does,<br>before you have a finance team.</h2>
+        </div>
+
+        <div class="features">
+          <article class="feature feature--wide">
+            <div>
+              <h3>Treasury that runs itself</h3>
+              <p>Set a checking floor — say, two months of burn. Everything above it sweeps into short-term U.S. Treasuries overnight and comes back the moment you need it. No minimums, no lockups.</p>
+            </div>
+            <div class="sweep" aria-hidden="true">
+              <div class="sweep__bar"><span style="width:28%"></span></div>
+              <div class="sweep__legend">
+                <span>Checking floor · $300k</span>
+                <span>Swept to T-bills · $2.1M</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature">
+            <span class="feature__num">02</span>
+            <h3>Cards with rules, not receipts</h3>
+            <p>Issue unlimited virtual and physical cards with per-merchant limits. Receipts are matched from email automatically.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__num">03</span>
+            <h3>Approvals that match your cap table</h3>
+            <p>Require a second signer over $25k, or a board member over $250k. Policies are yours to write.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__num">04</span>
+            <h3>Bill pay & wires, same day</h3>
+            <p>Domestic ACH and wires are free. International wires in 40+ currencies at mid-market plus 0.4%.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__num">05</span>
+            <h3>Books your accountant will like</h3>
+            <p>Two-way sync with QuickBooks, Xero and NetSuite. Every transaction categorised and tagged by department.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNWAY CALCULATOR -->
+    <section class="section section--ink" id="runway">
+      <div class="wrap calc">
+        <div class="calc__copy">
+          <p class="eyebrow">Runway</p>
+          <h2>See what idle cash is costing you.</h2>
+          <p>Most seed-stage companies keep their entire raise in a 0% checking account. Move it in the slider below and see what the same money earns at Keel's current treasury rate.</p>
+        </div>
+
+        <form class="calc__panel" id="calc" aria-label="Runway calculator">
+          <div class="field">
+            <div class="field__top">
+              <label for="cash">Cash in the bank</label>
+              <output id="cashOut" class="num" for="cash">$3,000,000</output>
+            </div>
+            <input type="range" id="cash" min="250000" max="20000000" step="250000" value="3000000">
+          </div>
+          <div class="field">
+            <div class="field__top">
+              <label for="burn">Monthly net burn</label>
+              <output id="burnOut" class="num" for="burn">$150,000</output>
+            </div>
+            <input type="range" id="burn" min="10000" max="1500000" step="10000" value="150000">
+          </div>
+
+          <dl class="calc__results">
+            <div>
+              <dt>Runway</dt>
+              <dd class="num" id="runwayOut">20.0 mo</dd>
+            </div>
+            <div>
+              <dt>Yield earned over that runway</dt>
+              <dd class="num accent" id="yieldOut">$95,250</dd>
+            </div>
+            <div>
+              <dt>Extra runway that buys</dt>
+              <dd class="num" id="extraOut">+0.6 mo</dd>
+            </div>
+          </dl>
+          <p class="calc__fine">Estimate assumes a two-month checking floor, the remainder in treasury at 3.81% APY compounded monthly, and constant burn. Not a guarantee of future yield.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Free until you need more. Then still mostly free.</h2>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <h3>Keel</h3>
+            <p class="plan__price"><span class="num">$0</span> / month</p>
+            <p class="plan__for">For most startups, forever.</p>
+            <ul>
+              <li>Checking & treasury accounts</li>
+              <li>Unlimited virtual & physical cards</li>
+              <li>Free domestic ACH & wires</li>
+              <li>Runway & burn reporting</li>
+              <li>Accounting sync</li>
+              <li>Up to 10 team members</li>
+            </ul>
+            <a class="btn btn--ghost" href="#apply">Open an account</a>
+          </div>
+          <div class="plan plan--feature">
+            <h3>Keel Plus</h3>
+            <p class="plan__price"><span class="num">$45</span> / month</p>
+            <p class="plan__for">Waived above $1M in deposits.</p>
+            <ul>
+              <li>Everything in Keel</li>
+              <li>Multi-entity & subsidiary accounts</li>
+              <li>Custom approval policies</li>
+              <li>Unlimited team members & roles</li>
+              <li>Investor-ready cash reports</li>
+              <li>A named banker who answers email</li>
+            </ul>
+            <a class="btn" href="#apply">Start with Plus</a>
+          </div>
+        </div>
+
+        <table class="compare">
+          <caption>What a typical seed company pays elsewhere</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Keel</th><th scope="col">Traditional bank</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monthly account fee</th><td>$0</td><td>$25–$95</td></tr>
+            <tr><th scope="row">Outgoing domestic wire</th><td>$0</td><td>$30 each</td></tr>
+            <tr><th scope="row">Yield on idle cash</th><td>3.81% APY</td><td>0.01–0.5%</td></tr>
+            <tr><th scope="row">FDIC coverage</th><td>Up to $5M</td><td>$250k</td></tr>
+            <tr><th scope="row">Time to open</th><td>Same day</td><td>1–3 weeks, in person</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote">
+      <div class="wrap">
+        <blockquote>
+          <p>“We closed our seed on a Thursday and had the account open, cards issued and the round swept into treasury by Friday afternoon. The runway number on the dashboard is the one I now show the board.”</p>
+          <footer>Priya Raman, CEO · Halyard Labs</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="section" id="security">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Security</p>
+          <h2>Your raise, held like it matters.</h2>
+        </div>
+        <div class="sec">
+          <div>
+            <h3>Spread across partner banks</h3>
+            <p>Deposits are swept across a network of FDIC-insured program banks, so no single bank failure puts your payroll at risk.</p>
+          </div>
+          <div>
+            <h3>Treasuries held in your name</h3>
+            <p>T-bills are held in custody at a registered broker-dealer, segregated from Keel's own assets.</p>
+          </div>
+          <div>
+            <h3>Hardware keys for every admin</h3>
+            <p>SOC 2 Type II audited. Passkeys and FIDO2 required for anyone who can move money.</p>
+          </div>
+          <div>
+            <h3>Humans on the other end</h3>
+            <p>Fraud review and support from people in-house, seven days a week, with a median first reply under 4 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--tint" id="faq">
+      <div class="wrap faq">
+        <div class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions founders ask us.</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>Who can open an account?</summary>
+            <p>Any U.S.-incorporated C-corp or LLC, including Delaware companies with founders abroad. You'll need your EIN, formation documents, and an ID for each owner over 25%.</p>
+          </details>
+          <details>
+            <summary>Do I need to have raised venture capital?</summary>
+            <p>No. About a third of our customers are bootstrapped or revenue-funded. There are no minimum balances.</p>
+          </details>
+          <details>
+            <summary>Is Keel a bank?</summary>
+            <p>Keel is a financial technology company, not a bank. Banking services are provided by our FDIC-member partner banks. Treasury products are offered through Keel Securities LLC, member FINRA/SIPC.</p>
+          </details>
+          <details>
+            <summary>How fast can I get money out of treasury?</summary>
+            <p>Withdrawals requested before 1pm ET settle to checking the same business day. Automatic sweeps handle this for you when checking drops below your floor.</p>
+          </details>
+          <details>
+            <summary>Can I move over from another bank?</summary>
+            <p>Yes. We'll give you a switch kit with your new account details for payroll, Stripe and vendors, and help you redirect recurring payments.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta__inner">
+        <h2>Open your account before your next standup.</h2>
+        <a class="btn btn--light" href="#apply">Apply in 10 minutes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="#">
+            <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18l-3 10H5z" fill="currentColor"/><rect x="10" y="1" width="2" height="5" fill="currentColor"/></svg>
+            Keel
+          </a>
+          <p class="footer__tag">Banking for companies with somewhere to be.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul><li><a href="#product">Accounts</a></li><li><a href="#product">Cards</a></li><li><a href="#product">Treasury</a></li><li><a href="#pricing">Pricing</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Disclosures</a></li><li><a href="#security">Security</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p>Keel is a financial technology company, not a bank. Banking services provided by Keel's partner banks, Members FDIC.</p>
+        <p id="fn1"><sup>1</sup> Annual percentage yield is variable, reflects the 7-day yield of the underlying treasury portfolio net of fees as of Dec 1, 2026, and may change at any time. Treasury investments are not FDIC-insured, not bank guaranteed and may lose value.</p>
+        <p id="fn2"><sup>2</sup> FDIC insurance covers up to $250,000 per depositor, per bank. Through the sweep program, deposits are allocated across up to 20 program banks for up to $5M in aggregate coverage.</p>
+        <p>© 2026 Keel Financial, Inc. This is a demonstration page; Keel is a fictional company.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

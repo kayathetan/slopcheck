@@ -1,0 +1,430 @@
+:root {
+  --plaster: #E6E9EC;
+  --ink: #16213A;
+  --cobalt: #2B45CF;
+  --tape: #F4C53D;
+  --white: #FFFFFF;
+  --slate: #5A6478;
+  --wall: 6px;
+
+  --display: "Darker Grotesque", "Arial Narrow", sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* modular scale, ratio 1.333 */
+  --s-1: 0.875rem;
+  --s0: 1.0625rem;
+  --s1: 1.333rem;
+  --s2: 1.777rem;
+  --s3: 2.369rem;
+  --s4: 3.157rem;
+  --s5: clamp(3rem, 6.4vw, 5.6rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 76rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--plaster);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--s0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+p { margin: 0; }
+a { color: var(--cobalt); text-underline-offset: 0.18em; }
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* ---------- header ---------- */
+.site-head {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: var(--s2);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.logo svg { width: 1.6rem; height: 1.6rem; }
+.site-head nav { display: flex; gap: 1.5rem; margin-left: auto; }
+.site-head nav a { color: var(--ink); text-decoration: none; font-size: var(--s-1); }
+.site-head nav a:hover { text-decoration: underline; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: var(--s0);
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink); }
+.btn-small { padding: 0.55rem 1.1rem; font-size: var(--s-1); }
+.btn-tape { background: var(--tape); color: var(--ink); }
+.btn-tape:hover { background: var(--white); }
+
+/* ---------- hero ---------- */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.hero h1 {
+  font-size: var(--s5);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  max-width: 9ch;
+}
+.lede {
+  margin-top: 1.5rem;
+  max-width: 34ch;
+  font-size: var(--s1);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.tally {
+  margin: 2rem 0 1.75rem;
+  border-top: 2px solid var(--ink);
+  max-width: 26rem;
+}
+.tally-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(22, 33, 58, 0.2);
+}
+.tally-label { color: var(--slate); }
+.tally-value {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--s2);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tally-price { border-bottom: 2px solid var(--ink); }
+.tally-price .tally-label { color: var(--ink); font-weight: 700; }
+.tally-price .tally-value { font-size: var(--s4); color: var(--cobalt); }
+.tally-price small { font-family: var(--body); font-size: var(--s-1); font-weight: 400; color: var(--slate); margin-left: 0.2rem; }
+.tally-value.bump { animation: bump 0.35s ease-out; }
+@keyframes bump { 40% { transform: translateY(-3px); } }
+
+.fineprint { margin-top: 0.9rem; font-size: var(--s-1); color: var(--slate); }
+
+/* ---------- floor plan ---------- */
+.plan-wrap { position: relative; }
+.plan-hint {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--s1);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  background: var(--tape);
+  padding: 0.1rem 0.7rem 0.2rem;
+  transform: rotate(-1.5deg);
+}
+.plan {
+  position: relative;
+  background: var(--white);
+  border: var(--wall) solid var(--ink);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "living bed"
+    "kitchen bed"
+    "kitchen bath"
+    "hall bath";
+  /* faint blueprint grid */
+  background-image:
+    linear-gradient(rgba(43, 69, 207, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 69, 207, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.room {
+  padding: 1rem 1.1rem 1.25rem;
+  position: relative;
+}
+.room-living  { grid-area: living;  border-right: var(--wall) solid var(--ink); border-bottom: var(--wall) solid var(--ink); }
+.room-kitchen { grid-area: kitchen; border-right: var(--wall) solid var(--ink); }
+.room-hall    { grid-area: hall;    border-right: var(--wall) solid var(--ink); border-top: 2px dashed var(--slate); }
+.room-bed     { grid-area: bed;     border-bottom: var(--wall) solid var(--ink); }
+.room-bath    { grid-area: bath; }
+
+/* door gaps in walls */
+.room-living::after, .room-bed::before {
+  content: "";
+  position: absolute;
+  background: var(--white);
+}
+.room-living::after { right: calc(var(--wall) * -1); top: 40%; width: var(--wall); height: 2.6rem; }
+.room-bed::before   { left: 0; bottom: calc(var(--wall) * -1); width: 2.6rem; height: var(--wall); left: 30%; }
+.door-front {
+  position: absolute;
+  bottom: calc(var(--wall) * -1);
+  left: 12%;
+  width: 3rem;
+  height: var(--wall);
+  background: var(--plaster);
+}
+
+.room-name {
+  font-size: var(--s1);
+  font-weight: 800;
+  color: var(--slate);
+  margin-bottom: 0.65rem;
+}
+.items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.item {
+  font-family: var(--body);
+  font-size: var(--s-1);
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px dashed var(--slate);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.item span { color: var(--slate); font-variant-numeric: tabular-nums; }
+.item:hover { border-color: var(--cobalt); }
+.item[aria-pressed="true"] {
+  background: var(--cobalt);
+  border: 1.5px solid var(--cobalt);
+  color: var(--white);
+}
+.item[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.78); }
+
+/* ---------- shared section ---------- */
+.covered, .claims, .pricing, .faq {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+}
+.section-head { max-width: 40rem; margin-bottom: 2.5rem; }
+.section-head h2 { font-size: var(--s4); }
+.section-head p { margin-top: 0.9rem; font-size: var(--s1); color: var(--slate); line-height: 1.4; }
+
+/* ---------- covered ---------- */
+.covered {
+  background: var(--white);
+  max-width: none;
+  border-top: var(--wall) solid var(--ink);
+}
+.covered > * { max-width: calc(var(--max) - 2 * var(--gutter)); margin-left: auto; margin-right: auto; }
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.cover h3 { font-size: var(--s2); margin-bottom: 0.6rem; }
+.cover p { max-width: 36ch; }
+.not-covered {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--slate);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+}
+.not-covered h3 { font-size: var(--s1); color: var(--slate); }
+.not-covered p { max-width: 60ch; color: var(--slate); }
+
+/* ---------- claims ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  counter-reset: step;
+}
+.steps li { counter-increment: step; position: relative; padding-top: 4.25rem; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: var(--s4);
+  line-height: 1;
+  color: var(--cobalt);
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  left: 2.5rem;
+  right: -1rem;
+  border-top: 2px dashed var(--slate);
+}
+.steps h3 { font-size: var(--s2); margin-bottom: 0.5rem; }
+.steps p { max-width: 34ch; }
+
+/* ---------- pricing ---------- */
+.price-table {
+  width: 100%;
+  max-width: 44rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.price-table th, .price-table td {
+  text-align: left;
+  padding: 0.9rem 1rem 0.9rem 0;
+  border-bottom: 1px solid rgba(22, 33, 58, 0.2);
+}
+.price-table thead th {
+  font-weight: 400;
+  color: var(--slate);
+  font-size: var(--s-1);
+  border-bottom: 2px solid var(--ink);
+}
+.price-table tbody th { font-weight: 700; }
+.price-table td {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--s2);
+  line-height: 1;
+}
+.table-note { margin-top: 1.25rem; max-width: 60ch; color: var(--slate); font-size: var(--s-1); }
+
+/* ---------- faq ---------- */
+.faq { border-top: 2px solid var(--ink); }
+.faq-list { max-width: 48rem; }
+.faq details { border-bottom: 1px solid rgba(22, 33, 58, 0.2); }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 2.5rem 1.1rem 0;
+  font-weight: 700;
+  font-size: var(--s1);
+  line-height: 1.3;
+  position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--s2);
+  color: var(--cobalt);
+  transition: transform 0.2s;
+}
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 0 1.3rem; max-width: 60ch; }
+
+/* ---------- quote ---------- */
+.quote {
+  background: var(--cobalt);
+  color: var(--white);
+  padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+}
+.quote-inner { max-width: var(--max); margin: 0 auto; }
+.quote h2 { font-size: var(--s4); max-width: 14ch; }
+.quote-inner > p { margin-top: 1rem; font-size: var(--s1); max-width: 40ch; line-height: 1.4; }
+.quote-form { margin-top: 2.25rem; max-width: 32rem; }
+.quote-form label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+.field-row { display: flex; gap: 0.6rem; }
+.quote-form input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--s1);
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  letter-spacing: 0.06em;
+}
+.quote-form input::placeholder { color: rgba(255, 255, 255, 0.6); letter-spacing: 0; }
+.quote-form input:focus-visible { outline-color: var(--tape); }
+.quote-form .btn:focus-visible { outline-color: var(--tape); }
+.form-msg { margin-top: 0.75rem; min-height: 1.5em; }
+.form-msg.error { color: var(--tape); font-weight: 700; }
+
+/* ---------- footer ---------- */
+.site-foot {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2.5rem var(--gutter);
+  font-size: var(--s-1);
+}
+.site-foot p { max-width: var(--max); margin: 0 auto 0.75rem; }
+.site-foot a { color: var(--white); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 12ch; }
+  .cover-grid, .steps { grid-template-columns: 1fr; }
+  .steps li:not(:last-child)::after { display: none; }
+  .not-covered { grid-template-columns: 1fr; gap: 0.5rem; }
+  .site-head nav { display: none; }
+  .site-head .btn { margin-left: auto; }
+}
+@media (max-width: 540px) {
+  .plan {
+    grid-template-columns: 1fr;
+    grid-template-areas: "living" "kitchen" "bed" "bath" "hall";
+  }
+  .room-living, .room-kitchen, .room-bed, .room-bath, .room-hall {
+    border-right: 0;
+    border-top: 0;
+    border-bottom: var(--wall) solid var(--ink);
+  }
+  .room-hall { border-bottom: 0; }
+  .room-living::after, .room-bed::before { display: none; }
+  .field-row { flex-direction: column; }
+}

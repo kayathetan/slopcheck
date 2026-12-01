@@ -8,7 +8,9 @@
     "check": "tsx bin/check.ts",
     "batch": "tsx bin/batch.ts",
     "label": "tsx bin/label.ts",
-    "rank": "tsx bin/rank.ts"
+    "rank": "tsx bin/rank.ts",
+    "collect": "tsx bin/collect.ts",
+    "patterns": "tsx bin/patterns.ts"
   },
   "keywords": [],
   "author": "",

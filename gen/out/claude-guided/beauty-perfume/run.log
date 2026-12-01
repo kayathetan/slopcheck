@@ -1,0 +1,23 @@
+I've built the landing page as a static site. Open `index.html` directly; there's no build step. I haven't seen it in a browser: the screenshot commands needed approval, so nothing has been checked visually.
+
+**Files:** `index.html`, `styles.css` and `script.js`. Fonts (Gloock and Hanken Grotesk) load from Google Fonts. Offline, the page falls back to Georgia and Helvetica.
+
+**The house:** I invented one called Fenn, a two-person perfume house working out of a net loft in Walberswick on the Suffolk coast. It makes five scents, each based on a place within four miles of the loft.
+
+**The main feature:** the hero is a perfume tester strip with a "time on skin" slider for the scent Saltings. As you drag it:
+- top notes like sea fennel and bergamot fade and blur within about two hours;
+- heart notes go after four to five hours;
+- base notes like ambrette and driftwood last into the next morning;
+- a sentence under the slider says in words which notes you'd still smell at that point.
+
+The three note colours (lichen-green for top, patina for heart, resin-brown for base) are reused across the page, so they always mean the same thing.
+
+**The rest of the page:**
+- **The five scents:** a list rather than a grid of cards. Each row has the place it's based on, a short description and key notes. 50 ml bottles are £118 and 10 ml are £34.
+- **How a batch is made:** a dark section with an 11-week timeline. It's numbered by week because it really is a sequence.
+- **Sample set (£24):** includes an email form. It's a demo only: it checks the email, shows clear error messages, and confirms locally without sending anything.
+- **Visiting the loft:** address and opening hours, then a footer with a very large "Fenn" wordmark.
+
+I avoided the usual tells of a generated page: the cream-and-terracotta palette, all-caps labels, arrows on links, a grid of identical cards, and sections that slide in on load. The only motion responds to the slider. It works down to phone width, shows a visible outline on keyboard focus, and turns off animation for people who have reduced motion set.
+
+The positioning of the tester strip is the part most likely to need adjusting once you see it, especially the note labels on narrow phones.

@@ -1,0 +1,20 @@
+I've built the landing page for **Stash**, a budgeting app for young adults. Open `index.html` directly; there's no build step. I haven't seen it rendered: headless Chrome needed approval for screenshots, so I reviewed the code by hand instead. Check it in a browser before you rely on it.
+
+**Files:** `index.html`, `styles.css`, `script.js`
+
+**The main idea:** the hero headline is a working calculator. It reads "You can spend $44 today." and updates as you change your take-home pay, rent and bills, or drag the savings slider. A bar underneath shows the paycheck split into colored envelopes. If your costs add up to more than your pay, the headline changes to "You're $X short this month." and suggests what to trim. That daily number is what the app actually gives you, so the opening shows the product rather than a slogan.
+
+**Design choices:**
+- **Colors:** a cool blue-white background, navy text and a bright blue accent. Four pastel colors (lilac, pink, mint, yellow) each stand for one envelope and are used the same way in the calculator and the features section.
+- **Type:** one font, Archivo, stretched extra-wide and heavy for headings and normal width for body text.
+- **Shapes:** the four features are drawn as paper envelopes with a folded flap at the top, in different sizes and arrangements rather than a grid of matching cards. The calculator is a white panel with a solid offset shadow.
+- **Content:**
+  - A three-step "how it works" (payday, split, daily number). It's numbered because it really is a sequence.
+  - Features: splitting rent with roommates, uneven paychecks, a subscription finder and savings goals.
+  - Pricing: Free, and Plus at $3 a month.
+  - Five common questions that expand and collapse.
+  - A closing download section.
+- **Motion:** the bar fills once when the page loads, and the number moves slightly when it changes. Both are switched off if the visitor's system is set to reduce motion.
+- **Basics:** it works down to phone width, shows a visible outline on keyboard focus, has a skip-to-content link, and screen readers announce headline changes.
+
+The font loads from Google Fonts, so offline the page falls back to Helvetica or Arial. The app store buttons and footer links are placeholders that don't go anywhere yet.

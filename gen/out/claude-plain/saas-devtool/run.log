@@ -1,0 +1,21 @@
+I've built the landing page for a made-up product called **Downtick**. Open `index.html` directly; there's no build step and nothing loads from the internet. I couldn't check how it looks because the headless Chrome screenshot command needed approval that wasn't given, so I haven't seen it rendered in a browser.
+
+**Files**
+- `index.html`: the page content.
+- `styles.css`: the styling, using only fonts already on the computer.
+- `script.js`: the moving parts.
+
+**Sections, top to bottom**
+1. **Navigation bar** that stays at the top as you scroll.
+2. **Hero:** the headline "Know your API is down *before* your users open a ticket," an `npx downtick init` command with a copy button, and a live status board. The board shows 5 endpoints, each with a 90-day uptime bar, response times that change every few seconds, and one endpoint that goes down briefly now and then.
+3. **Numbers strip:** 23 regions, 30-second checks, 3-of-N quorum and a 41-second median time to alert.
+4. **How it works:** three numbered steps beside an example `downtick.yml` config file with coloured code.
+5. **Features:** the main one is an animated demo showing an alert only fires once at least three regions report a failure. Six smaller features sit under it in a grid.
+6. **What an alert looks like:** a dark section with an example timeline of one incident, from the first failed check to resolved.
+7. **Pricing:** Hobby, Team (highlighted) and Scale.
+8. **FAQ:** expandable questions that work without JavaScript.
+9. **Closing call to action** and footer.
+
+**Design:** warm off-white background, black text, serif headings with monospaced labels, and red used only for failures. The layout adapts to tablet and phone widths. The animations stop for visitors whose system is set to reduce motion, and the page has a skip link and visible keyboard focus.
+
+All the content is invented: the product name, figures, prices, the acme example endpoints and the `downtick` commands. Replace it before using the page for anything real.

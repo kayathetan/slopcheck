@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stash: know what you can spend today</title>
+  <meta name="description" content="Stash splits every paycheck into envelopes for rent, bills and savings, then tells you what's left to spend today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Stash home">stash</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#get">Get the app</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="live" aria-live="polite">
+          <span id="headline">You can spend <span class="amt" id="daily">$44</span> today.</span>
+        </h1>
+        <p class="hero-sub" id="subline">And still cover rent, your bills and $200 toward savings this month.</p>
+        <p class="hero-note">Try it with your own numbers. This is the main thing Stash does: one number each morning that already accounts for everything you owe.</p>
+      </div>
+
+      <form class="calc" id="calc" aria-label="Try the daily spending calculator" onsubmit="return false">
+        <div class="field">
+          <label for="pay">Take-home pay per month</label>
+          <div class="money-input"><span>$</span><input id="pay" type="number" inputmode="numeric" min="0" step="50" value="2800"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rent">Rent</label>
+            <div class="money-input"><span>$</span><input id="rent" type="number" inputmode="numeric" min="0" step="25" value="1100"></div>
+          </div>
+          <div class="field">
+            <label for="bills">Bills and subscriptions</label>
+            <div class="money-input"><span>$</span><input id="bills" type="number" inputmode="numeric" min="0" step="5" value="180"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="save">Savings this month <output id="save-out" for="save">$200</output></label>
+          <input id="save" type="range" min="0" max="1000" step="25" value="200">
+        </div>
+
+        <div class="split" aria-hidden="true">
+          <div class="seg seg-rent" id="seg-rent"></div>
+          <div class="seg seg-bills" id="seg-bills"></div>
+          <div class="seg seg-save" id="seg-save"></div>
+          <div class="seg seg-free" id="seg-free"></div>
+        </div>
+        <ul class="legend">
+          <li><i class="dot seg-rent"></i>Rent <b id="l-rent">$1,100</b></li>
+          <li><i class="dot seg-bills"></i>Bills <b id="l-bills">$180</b></li>
+          <li><i class="dot seg-save"></i>Savings <b id="l-save">$200</b></li>
+          <li><i class="dot seg-free"></i>Yours to spend <b id="l-free">$1,320</b></li>
+        </ul>
+      </form>
+    </section>
+
+    <!-- HOW -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Payday to Tuesday, sorted</h2>
+      <ol class="steps">
+        <li>
+          <h3>Your paycheck lands</h3>
+          <p>Connect your bank once. Stash notices the deposit, whether it's a salary, a café shift or a freelance invoice.</p>
+        </li>
+        <li>
+          <h3>It splits into envelopes</h3>
+          <p>Rent, bills and savings get their share first. You set the rules; Stash moves the money every payday.</p>
+        </li>
+        <li>
+          <h3>You get one number</h3>
+          <p>Each morning you see what's left to spend today. Spend less and tomorrow's number goes up. Spend more and it goes down.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Made for how money actually goes at 23</h2>
+
+      <div class="feature-grid">
+        <article class="envelope env-mint feature-roommates">
+          <div class="env-body">
+            <h3>Split rent and groceries with roommates</h3>
+            <p>Add a shared bill and Stash tracks who's paid. Nudges go out as a friendly text, not from you.</p>
+            <ul class="ledger" aria-label="Example shared bills">
+              <li><span>Maya owes you</span><b>$23.50</b></li>
+              <li><span>You owe Jordan</span><b>$12.00</b></li>
+              <li><span>Internet, split 3 ways</span><b class="paid">Settled</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="envelope env-butter feature-irregular">
+          <div class="env-body">
+            <h3>Works with uneven paychecks</h3>
+            <p>Tips, shifts, side gigs. Stash budgets from what's actually arrived, not what you hope will.</p>
+          </div>
+        </article>
+
+        <article class="envelope env-lilac feature-subs">
+          <div class="env-body">
+            <h3>Finds the subscriptions you forgot</h3>
+            <p>A list of everything that renews, with the date it next charges.</p>
+            <ul class="ledger" aria-label="Example subscriptions">
+              <li><span>Music streaming</span><b>$11.99</b></li>
+              <li><span>Gym you went to twice</span><b>$34.00</b></li>
+              <li><span>Photo storage</span><b>$2.99</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="envelope env-pink feature-goals">
+          <div class="env-body">
+            <h3>Save for a specific thing</h3>
+            <p>Name a goal, like the trip in March, and pick a date. Stash works out how much goes in each payday.</p>
+            <div class="goal" role="img" aria-label="Lisbon trip goal: $640 of $900 saved">
+              <div class="goal-bar"><span style="width:71%"></span></div>
+              <p><b>Lisbon trip</b> $640 of $900 saved</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing</h2>
+      <p class="section-lede">Free covers most people. Plus is there if you want shared bills and more envelopes.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price"><b>$0</b></p>
+          <ul>
+            <li>Daily spending number</li>
+            <li>Up to 5 envelopes</li>
+            <li>One linked bank account</li>
+            <li>Subscription finder</li>
+          </ul>
+          <a class="btn btn-ghost" href="#get">Start for free</a>
+        </div>
+        <div class="plan plan-plus">
+          <h3>Plus</h3>
+          <p class="price"><b>$3</b> a month</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Unlimited envelopes and goals</li>
+            <li>Shared bills with roommates</li>
+            <li>Multiple accounts and cards</li>
+          </ul>
+          <a class="btn" href="#get">Try Plus free for 30 days</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Does Stash move my actual money?</summary>
+        <p>No. Envelopes are labels on the money already in your account. Your bank balance stays where it is; Stash just keeps track of what each dollar is for.</p>
+      </details>
+      <details>
+        <summary>Is my bank login safe?</summary>
+        <p>Stash connects through a read-only bank link. We never see or store your bank password, and we can't make payments from your account.</p>
+      </details>
+      <details>
+        <summary>What if I overspend one day?</summary>
+        <p>Nothing breaks. The extra comes out of the rest of the month, so your daily number for the following days drops a little. You'll see exactly by how much.</p>
+      </details>
+      <details>
+        <summary>I'm paid weekly, or randomly. Does it still work?</summary>
+        <p>Yes. Stash budgets from each deposit as it arrives, so weekly, biweekly and irregular pay all work.</p>
+      </details>
+      <details>
+        <summary>Can I cancel Plus anytime?</summary>
+        <p>Yes, from the app settings. You keep Plus until the end of the month you've paid for, then go back to Free with your data intact.</p>
+      </details>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="get" aria-labelledby="cta-title">
+      <h2 id="cta-title">Find out your number tomorrow morning</h2>
+      <p>Setup takes about four minutes. Free on iPhone and Android.</p>
+      <div class="store-buttons">
+        <a class="btn btn-light" href="#">Download for iPhone</a>
+        <a class="btn btn-light" href="#">Download for Android</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="wordmark wordmark-small">stash</span>
+    <p>Stash is a budgeting app, not a bank. Bank connections are read-only.</p>
+    <ul>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

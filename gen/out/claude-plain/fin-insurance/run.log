@@ -1,0 +1,14 @@
+I built the landing page as three files in this folder: `index.html`, `styles.css` and `script.js`. It opens straight from `index.html` with no build step, no dependencies and no web fonts. I haven't opened it in a browser, and the JavaScript syntax check needed approval I didn't have, so it didn't run.
+
+The product is a made-up brand, **Keyring**. The page has these sections, top to bottom:
+
+- **Hero and price estimate:** a headline ("Your landlord's policy covers the building. *Not your couch.*") next to a working estimator. You set a ZIP code, how much your belongings are worth, liability and deductible, and it shows a monthly and yearly price as you change them. The ZIP changes the price slightly by region. The submit button checks for a 5-digit ZIP and then says this is a demo with no checkout.
+- **What's covered:** three plain-language parts (your stuff, your liability, somewhere to stay), plus a list of what's covered and a separate list of what isn't (floods, earthquakes, bed bugs, and so on).
+- **Count your stuff:** tick off belongings priced at typical replacement costs and they add up on a receipt-style panel. It suggests a coverage amount (total plus 10%, rounded up) and a button sends that amount to the estimator.
+- **Claims:** a three-step timeline from filing to getting paid, plus one customer story.
+- **The math:** a table showing what common losses cost with and without coverage.
+- **FAQ, closing call-to-action and footer**, including legal fine print.
+
+The look is a warm cream background with deep green and tomato-red accents, serif headings and monospace numbers. It works on mobile, has keyboard focus outlines, and turns off animation for people who prefer reduced motion.
+
+All the content is invented for the demo: the brand, the prices, the statistics, the underwriter ("Harborline Mutual") and the customer quote. Replace these with real figures before using the page anywhere public.

@@ -1,0 +1,16 @@
+# Claude Code generations (guided arm), fixed briefs in gen/briefs.tsv
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/saas-invoicing/index.html	business,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/saas-meetings/index.html	business,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/saas-devtool/index.html	business,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/saas-crm/index.html	business,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/saas-hiring/index.html	business,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/beauty-skincare/index.html	lifestyle,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/beauty-salon/index.html	lifestyle,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/beauty-yoga/index.html	lifestyle,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/beauty-supplements/index.html	lifestyle,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/beauty-perfume/index.html	lifestyle,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/fin-budget/index.html	finance,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/fin-invest/index.html	finance,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/fin-business-bank/index.html	finance,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/fin-crypto/index.html	finance,claude-guided
+file:///Users/kayatan/slopcheck/gen/out/claude-guided/fin-insurance/index.html	finance,claude-guided

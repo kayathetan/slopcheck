@@ -1,0 +1,17 @@
+I've built the landing page as a static site with three files: `index.html`, `style.css` and `app.js`. You open `index.html` directly and there's no build step. I couldn't check it in a browser: the tools I needed (headless Chrome for screenshots and `node --check` for the script) needed approval I didn't have. I read through the code by hand instead, but you should open the page yourself before treating it as finished.
+
+**The product:** I made up an API uptime monitor called **Steady**, for developers and on-call engineers. The page's main job is to get someone to add their first endpoint.
+
+**Design choices:**
+- **Hero:** under the headline is a live dashboard. Five example endpoints each show their last 90 checks as bars. A bar's height is the response time, and its colour shows the result: green passed, amber slow, red failed. The data includes one past outage and one slow stretch. A new check arrives about every second, and hovering over or tapping a bar shows that check's region, time and result. This is the only motion on the page, and it turns off if the visitor's system is set to reduce motion.
+- **Colours:** a cool grey-blue page with dark slate text. The green, amber and red are used only for check results, and cobalt blue is used only for buttons and links. I avoided the common warm-cream and black-with-neon looks.
+- **Type:** Schibsted Grotesk for all text, set heavy and tight for headings. A monospace font (JetBrains Mono) appears only in code. Both load from Google Fonts, with fallback fonts if there's no connection.
+
+**Page sections:**
+- **How a check works:** one request broken into timed phases (DNS lookup, connecting, TLS, waiting for the server, downloading), followed by the response checks that passed.
+- **Alerts:** an example incident timeline. A check fails in one region, two more regions confirm it, the on-call person is paged and the status page updates, then it recovers after 8½ minutes.
+- **Config in your repo:** an example `steady.yml` file and the `npx steady apply` command.
+- **Pricing:** three plans in a single comparison table rather than three separate cards.
+- **Sign-up:** an email form. It only shows a confirmation message and doesn't send anything.
+
+The layout adapts down to phone width, keyboard focus is visible, and there's a skip-to-content link. All names, prices and numbers are placeholder copy.

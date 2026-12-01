@@ -1,0 +1,21 @@
+I built the landing page in this folder for a made-up perfume house, **Oriel**: two perfumers in a converted chemist's shop in Lewes. It opens directly from `index.html` with no build step. I haven't opened it in a browser, and the JavaScript syntax check didn't run because the command needed your approval. So nothing has been tested yet.
+
+**Files**
+- `index.html`: the page itself
+- `styles.css`: warm off-white background, dark brown text and a rust-red accent, with a serif and sans-serif font pairing. It adjusts for phone screens.
+- `script.js`: the fragrance data and the interactive parts
+
+**Sections**
+1. **Hero:** the headline "Five scents. Made slowly, in a room with one window." and a bottle drawing.
+2. **Facts strip:** 90 bottles per batch, 6 weeks resting, and so on.
+3. **Collection:** five original fragrances (Wet Slate, Fig Ledger, Late Orchard, Salt Hymn, Ember Room). Picking one shows its story, notes, how long it lasts and its price. The bottle tint and label in the hero change to match. You can also move through the list with the arrow keys.
+4. **Atelier:** the founders' story and the four steps of making a batch.
+5. **Customer quote.**
+6. **Discovery set:** small sample bottles drawn in CSS, a price list, and a working "Add to bag" button that updates the count in the header.
+7. **Visit:** address and opening hours.
+8. **Footer:** a newsletter sign-up that checks the email address, plus links.
+
+**Things to know**
+- There are no image files; all the artwork is drawn in code.
+- The fonts load from Google Fonts. Offline, the page falls back to Georgia and the system font.
+- The bag, newsletter sign-up and footer links are placeholders: nothing is sent anywhere.

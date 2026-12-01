@@ -1,0 +1,20 @@
+I've built the landing page as three files in `fin-crypto/`: `index.html`, `styles.css` and `script.js`. It opens directly from `index.html` with no build step. I haven't seen it rendered: the headless Chrome screenshot command wasn't approved, so I checked the code by reading it instead. Opening it in a browser once is worth doing, especially the recovery diagram on a phone-width screen.
+
+**The concept.** I made up a wallet called **Plainsign** to give the page a real subject. Its pitch: it reads every signing request and tells you in one plain sentence what will leave your wallet. I picked that because signing things you don't understand is the most common way people lose crypto.
+
+**Hero.** The top of the page is a working example of a signing screen rather than a big number. You can pick one of three requests:
+- **A token swap:** a normal swap, marked as looking fine.
+- **An approval:** an unlimited USDC approval to a contract that's 9 days old, marked "check this first", with an option to cap it.
+- **A "free mint":** a request that would list someone's NFT for 0 ETH, which gets blocked as likely theft.
+
+A toggle switches between "What other wallets show" (raw hex or the signature data) and "What Plainsign shows" (the sentence, what moves in and out, a note, and the sign button). The sentence types itself out once and appears instantly if the visitor has reduced motion turned on. The coloured bar on top of the card and the sign button change with the risk level, and the sign button is disabled on the blocked request.
+
+**Rest of the page:**
+- **Checks:** six things it looks for, on a dark band. They aren't numbered because they aren't steps.
+- **Recovery:** a diagram showing the key split into five shares, where any three rebuild the wallet.
+- **Details:** networks, hardware keys, simulation, source code and fees as a list of terms and answers.
+- **Download:** a blue closing section with buttons for iPhone, Android and Chrome.
+
+**Look.** The background is a cool sage-grey with blue-black text and cobalt buttons. Amber and rust only appear as warning colours on the signing card. I deliberately avoided the usual dark page with neon green, and the cream page with orange. Bricolage Grotesque is used for all text, and a monospace font only for the raw data. It works on phone screens, shows visible keyboard focus, and respects reduced motion.
+
+The fonts load from Google Fonts. Without internet the page falls back to system fonts and still works.

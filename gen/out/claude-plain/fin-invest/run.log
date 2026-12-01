@@ -1,0 +1,19 @@
+I built the landing page, but I haven't opened it in a browser. I tried a JavaScript syntax check and it needed approval, so it didn't run. The code hasn't been run at all.
+
+It's for a made-up app called **Tuppence**, which rounds up card purchases to the nearest pound and invests the difference. Open `index.html` directly; there's no build step and nothing to install. It uses fonts already on the computer, so it works offline.
+
+**Files**
+- `index.html`: the page content
+- `styles.css`: the look and layout
+- `script.js`: the interactive parts
+
+**What's on the page**
+- **Top section:** the headline, app download buttons and a calculator. Three sliders set purchases per week, a round-up multiplier and years. It shows how much you'd put in and what that could grow to, with a small chart.
+  - It assumes a 50p average round-up and a 5% yearly return, and says so on screen with a "capital at risk" warning.
+- **How it works:** three steps next to a sample receipt of one week's round-ups. The receipt's numbers add up to the £3.70 total it shows.
+- **Portfolios:** three tabs (Steady, Balanced, Adventurous). Each has a coloured bar showing the mix of funds that animates when you switch, plus a list of percentages. The tabs work with the arrow keys.
+- **Pricing:** three flat monthly plans, free under £100, with the middle plan highlighted.
+- **FAQ:** questions that open and close, followed by a closing call to action and a footer.
+- **Footer:** the usual investment risk warnings, plus a line saying Tuppence is a fictional demo product.
+
+The design is a warm cream background with dark green and brass-gold accents. Headings use a serif font and numbers use a monospace font. On narrow screens the layout drops to one column and the top menu links are hidden, leaving only the "Get the app" button.

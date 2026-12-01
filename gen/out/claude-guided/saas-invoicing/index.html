@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Net 7: invoicing for freelancers who'd rather not chase</title>
+  <meta name="description" content="Net 7 writes, sends and follows up on your invoices, so clients pay in days instead of months.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Net 7 home">Net<span class="wordmark-7">7</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#after-send">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="link-quiet" href="#">Sign in</a>
+      <a class="btn btn-small" href="#start">Start free</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Get paid in seven days, not sixty.</h1>
+        <p class="lede">Net 7 sends your invoices, nudges clients when they forget, and takes card or bank payments. You never write the "just following up" email again.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#start">Send your first invoice</a>
+          <span class="hero-note">Free for your first three invoices each month. No card needed.</span>
+        </div>
+      </div>
+
+      <div class="hero-demo">
+        <div class="pad" id="pad">
+          <div class="copy copy-pink" aria-hidden="true"></div>
+          <div class="copy copy-canary" aria-hidden="true"></div>
+
+          <form class="invoice" id="invoice" aria-label="Try an invoice">
+            <div class="inv-head">
+              <div>
+                <p class="inv-from">Jun Park Studio</p>
+                <p class="inv-meta">Invoice 0047</p>
+              </div>
+              <div class="inv-to">
+                <p class="inv-label">Bill to</p>
+                <p>Halden Coffee Roasters</p>
+              </div>
+            </div>
+
+            <table class="lines">
+              <caption class="sr-only">Line items. Edit the hours or rate to change the total.</caption>
+              <thead>
+                <tr><th scope="col">Work</th><th scope="col">Hours</th><th scope="col">Rate</th><th scope="col">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Logo and type system</td>
+                  <td><input type="number" min="0" max="999" step="0.5" value="18" aria-label="Hours for logo and type system"></td>
+                  <td><input type="number" min="0" max="9999" step="5" value="85" aria-label="Rate for logo and type system"></td>
+                  <td class="amt"></td>
+                </tr>
+                <tr>
+                  <td>Packaging labels, 3 blends</td>
+                  <td><input type="number" min="0" max="999" step="0.5" value="12" aria-label="Hours for packaging labels"></td>
+                  <td><input type="number" min="0" max="9999" step="5" value="85" aria-label="Rate for packaging labels"></td>
+                  <td class="amt"></td>
+                </tr>
+                <tr>
+                  <td>Brand guidelines</td>
+                  <td><input type="number" min="0" max="999" step="0.5" value="6" aria-label="Hours for brand guidelines"></td>
+                  <td><input type="number" min="0" max="9999" step="5" value="85" aria-label="Rate for brand guidelines"></td>
+                  <td class="amt"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="inv-foot">
+              <p class="terms">Due <span id="due-date">in 7 days</span><br>Pay by card or bank transfer</p>
+              <p class="total"><span class="inv-label">Total</span><output id="total" aria-live="polite">$3,060</output></p>
+            </div>
+
+            <ol class="status" id="status" aria-live="polite">
+              <li data-step="sent"><span class="dot"></span>Sent <time></time></li>
+              <li data-step="opened"><span class="dot"></span>Opened <time></time></li>
+              <li data-step="nudged"><span class="dot"></span>Reminder sent <time></time></li>
+              <li data-step="paid"><span class="dot"></span>Paid <time></time></li>
+            </ol>
+
+            <button type="submit" class="btn btn-block" id="send-btn">Send invoice</button>
+
+            <div class="stamp" id="stamp" aria-hidden="true">Paid<small id="stamp-date"></small></div>
+          </form>
+        </div>
+        <p class="demo-hint">Change the hours or rate, then send it to see what happens next.</p>
+      </div>
+    </section>
+
+    <section class="after" id="after-send" aria-labelledby="after-title">
+      <div class="after-inner">
+        <h2 id="after-title">What happens after you press send</h2>
+        <p class="section-lede">Every reminder goes out from your email address, in wording you approved once and never think about again.</p>
+
+        <ol class="timeline">
+          <li>
+            <p class="day">Day 0</p>
+            <h3>Your client gets a clean invoice</h3>
+            <p>A link to a page they can pay from, plus a PDF for their accounts team. Their card or bank details are never stored with you.</p>
+          </li>
+          <li>
+            <p class="day">Day 1</p>
+            <h3>You see that they opened it</h3>
+            <p>No more wondering if it landed in spam. If it hasn't been opened in two days, Net 7 resends it.</p>
+          </li>
+          <li>
+            <p class="day">Day 5</p>
+            <h3>A friendly reminder goes out</h3>
+            <p>"Quick heads up, invoice 0047 is due Tuesday." Short, polite, from you. Skip it for clients who always pay early.</p>
+          </li>
+          <li class="is-overdue">
+            <p class="day">Day 8</p>
+            <h3>If it's late, a firmer note</h3>
+            <p>With the original invoice attached and an optional late fee you set in advance. You decide how firm, once.</p>
+          </li>
+          <li class="is-paid">
+            <p class="day">Paid</p>
+            <h3>Money lands, the books update</h3>
+            <p>Your client gets a receipt, the invoice is marked paid, and the payment is filed under the right tax year.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">Built for one-person businesses</h2>
+      <dl class="feature-list">
+        <div>
+          <dt>Invoice straight from your hours</dt>
+          <dd>Import from Toggl, Harvest or a spreadsheet. Billable hours become line items; you just check them.</dd>
+        </div>
+        <div>
+          <dt>Retainers that bill themselves</dt>
+          <dd>Set a monthly retainer once. Net 7 sends it on the first of every month until you stop it.</dd>
+        </div>
+        <div>
+          <dt>Paid in 32 currencies</dt>
+          <dd>Invoice a Berlin agency in euros and get paid in dollars, at the rate on the day it's paid.</dd>
+        </div>
+        <div>
+          <dt>A tidy year-end for your accountant</dt>
+          <dd>One export with every invoice, payment and fee for the tax year. Accountants have told us they like it.</dd>
+        </div>
+        <div>
+          <dt>Deposits before you start</dt>
+          <dd>Ask for 30% or 50% up front. The rest is invoiced automatically when you mark the project done.</dd>
+        </div>
+        <div>
+          <dt>Your name, not ours</dt>
+          <dd>Invoices carry your logo and come from your address. Clients never have to learn what Net 7 is.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <figure class="quote">
+      <blockquote>
+        <p>I used to keep a sticky note of who owed me money. My average wait was 34 days. Since switching, it's 9, and I haven't written a single awkward email.</p>
+      </blockquote>
+      <figcaption><strong>Mara Okafor</strong>, freelance illustrator, Leeds</figcaption>
+    </figure>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Two plans. Both cheaper than one late invoice.</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price"><span class="amount">$0</span></p>
+          <ul>
+            <li>3 invoices a month</li>
+            <li>Card and bank payments</li>
+            <li>Opened and paid notifications</li>
+          </ul>
+          <a class="btn btn-ghost" href="#start">Start free</a>
+        </div>
+        <div class="plan plan-main">
+          <h3>Solo</h3>
+          <p class="price"><span class="amount">$9</span> a month</p>
+          <ul>
+            <li>Unlimited invoices</li>
+            <li>Automatic reminders and late fees</li>
+            <li>Recurring retainers and deposits</li>
+            <li>Year-end export for your accountant</li>
+          </ul>
+          <a class="btn" href="#start">Start a 30-day trial</a>
+        </div>
+      </div>
+      <p class="fees">Payment fees on both plans: 2.9% + 30¢ by card, 0.8% by bank transfer, capped at $5. Your client can choose to cover them.</p>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions freelancers ask us</h2>
+      <details>
+        <summary>Will reminders make me look pushy?</summary>
+        <p>You write or approve the wording once, and you can switch reminders off for any client. Most clients tell freelancers they appreciate the nudge, since invoices get buried in their inbox too.</p>
+      </details>
+      <details>
+        <summary>How fast does the money reach my bank?</summary>
+        <p>Card payments arrive in two working days. Bank transfers arrive in three to four. You can see the expected date on every paid invoice.</p>
+      </details>
+      <details>
+        <summary>Can I bring my existing clients and invoices?</summary>
+        <p>Yes. Import a CSV from your spreadsheet, FreshBooks, Wave or QuickBooks. Unpaid invoices come across with their original numbers and due dates.</p>
+      </details>
+      <details>
+        <summary>What if a client wants to pay by cheque?</summary>
+        <p>Mark the invoice as paid by hand when the cheque clears. Reminders stop and it still shows up in your year-end export.</p>
+      </details>
+      <details>
+        <summary>What happens to my data if I cancel?</summary>
+        <p>You keep read-only access to every invoice for seven years, which covers most tax record rules. You can download everything at any time.</p>
+      </details>
+    </section>
+
+    <section class="closing" id="start" aria-labelledby="closing-title">
+      <h2 id="closing-title">Your next invoice could be your last chase.</h2>
+      <form class="signup" onsubmit="event.preventDefault(); this.querySelector('.signup-msg').hidden = false;">
+        <label for="email">Work email</label>
+        <div class="signup-row">
+          <input id="email" type="email" required autocomplete="email" placeholder="you@yourstudio.com">
+          <button class="btn" type="submit">Create free account</button>
+        </div>
+        <p class="signup-msg" hidden role="status">Account created. Check your inbox for a link to set up your first invoice.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wordmark wordmark-small">Net<span class="wordmark-7">7</span></p>
+    <ul>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Security</a></li>
+      <li><a href="#">Help centre</a></li>
+    </ul>
+    <p class="small">Made for freelancers, by former freelancers.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

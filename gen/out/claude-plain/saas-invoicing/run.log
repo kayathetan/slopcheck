@@ -1,0 +1,17 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+I built the landing page for a made-up invoicing product called **Remit**. It's three files in this folder (`index.html`, `styles.css`, `script.js`) and opens straight from `index.html` with no build step. I haven't opened it in a browser, and my attempt to syntax-check `script.js` was blocked, so the page hasn't been run at all.
+
+**Look:** It's styled like a paper invoice: off-white paper, black ink and a red rubber-stamp accent. Headings use a serif font and all money figures use a monospaced font.
+
+**Sections, top to bottom:**
+- **Hero:** A sample invoice you can edit. Changing the hours updates the line amounts, tax and total. Pressing *Send* plays a short timeline (sent → opened → reminder → follow-up → paid), then a red "PAID" stamp lands on the invoice.
+- **Stats bar:** Three claims, including "60s from timesheet to sent invoice" and "135+ currencies". These are invented placeholder numbers.
+- **How it works:** three steps (log the work, send, let Remit chase late payers).
+- **Features:** A wide panel shows an example reminder email, followed by six smaller feature cards.
+- **Pricing:** Starter $0, Solo $12/mo and Studio $24/mo, with a monthly/yearly switch that applies 20% off.
+- **FAQ:** five expandable questions.
+- **Sign-up form:** checks that the email looks valid and shows a confirmation message. It doesn't send anything anywhere.
+
+I left out customer testimonials so the page doesn't carry fake quotes from fake customers.
+
+The page adapts to phone, tablet and desktop widths, and turns off its animations for visitors whose system is set to reduce motion. The fonts load from Google Fonts, so with no internet connection it falls back to standard system fonts.

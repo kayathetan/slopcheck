@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterword — meeting notes for teams that never share a morning</title>
+<meta name="description" content="Afterword records your calls and sends clear notes — decisions, action items, open questions — to every teammate at the start of their own day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="brand" aria-label="Afterword home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="8" width="12" height="4" fill="#FFD84A"/><path d="M5 15h8" stroke="currentColor" stroke-width="2"/></svg>
+      Afterword
+    </a>
+    <nav aria-label="Main">
+      <a href="#timezones">How it works</a>
+      <a href="#notes">The notes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#security">Security</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#" class="link">Sign in</a>
+      <a href="#start" class="btn btn--small">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1>
+          <span class="hero__line"><span class="clock">17:00</span> The call ends in Lisbon.</span>
+          <span class="hero__line"><span class="clock">08:00</span> Manila reads what was decided over breakfast.</span>
+        </h1>
+        <p class="lede">Afterword joins your Zoom, Meet and Teams calls, then sends every teammate the decisions, action items and open questions at the start of their own working day. Nobody stays up late for a sync they could read.</p>
+        <div class="hero__actions" id="start">
+          <a href="#" class="btn">Start free</a>
+          <a href="#notes" class="link link--strong">See a sample of the notes</a>
+        </div>
+        <p class="fineprint">Free for teams up to 5. No credit card.</p>
+      </div>
+
+      <article class="doc" aria-label="Example meeting notes">
+        <header class="doc__head">
+          <p class="doc__meta">Tuesday 2 December, 16:00–16:40 UTC</p>
+          <h2 class="doc__title">Checkout redesign, weekly</h2>
+          <p class="doc__people">Inês, Tunde and Sam joined. Priya and Marco were asleep.</p>
+        </header>
+
+        <h3>Decided</h3>
+        <ul class="doc__list">
+          <li><mark class="hl" style="--d:0">Ship the one-page checkout to 10% of EU traffic on Monday.</mark></li>
+          <li><mark class="hl" style="--d:1">Keep PayPal; drop the saved-cards experiment.</mark></li>
+        </ul>
+
+        <h3>To do</h3>
+        <ul class="doc__list doc__todo">
+          <li><span>Write the rollback runbook</span><span class="owner">Priya, by Thu 12:00 her time</span></li>
+          <li><span>Translate error states into PT and DE</span><span class="owner">Inês, by Fri</span></li>
+          <li><span>Confirm the tax API rate limits</span><span class="owner">Marco, by Thu</span></li>
+        </ul>
+
+        <h3>Still open</h3>
+        <ul class="doc__list">
+          <li>Should guest checkout ask for a phone number? Sam wants Marco's view from the Manila support queue.</li>
+        </ul>
+        <p class="doc__foot">Delivered to Priya at 08:00 in Bengaluru and to Marco at 08:00 in Manila.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Time zones -->
+  <section class="tz" id="timezones" aria-labelledby="tz-title">
+    <div class="wrap">
+      <div class="tz__intro">
+        <h2 id="tz-title">Pick a meeting time. Afterword covers whoever it doesn't suit.</h2>
+        <p>Everyone inside their working hours joins the call. Everyone else gets notes when their day starts, already sorted by what they need to do.</p>
+      </div>
+
+      <div class="tz__panel">
+        <div class="tz__control">
+          <label for="meet">Meeting starts at <output id="meet-out" for="meet">16:00 UTC</output></label>
+          <input type="range" id="meet" min="0" max="23.5" step="0.5" value="16">
+        </div>
+
+        <div class="tz__scale" aria-hidden="true">
+          <span class="tz__scale-spacer"></span>
+          <div class="tz__ticks">
+            <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+          </div>
+          <span class="tz__scale-spacer tz__scale-spacer--end"></span>
+        </div>
+
+        <ol class="tz__rows" id="tz-rows" aria-live="polite"></ol>
+
+        <p class="tz__summary" id="tz-summary"></p>
+
+        <p class="tz__legend">
+          <span class="key key--work"></span> Working hours, 09:00–18:00 local
+          <span class="key key--notes"></span> Notes arrive, 08:00 local
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes anatomy -->
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="notes__intro">
+        <h2 id="notes-title">Every line in the notes points back to what was said.</h2>
+        <p>Afterword writes in short, plain sentences and keeps the receipts. Hover or tab through a note to see the part of the conversation it came from, so you can check the context without watching 40 minutes of recording.</p>
+      </div>
+
+      <div class="notes__grid">
+        <div class="transcript" aria-label="Transcript excerpt">
+          <p class="transcript__head">Transcript, 16:12–16:19</p>
+          <p class="t" data-src="a"><b>Sam</b> <time>16:12</time> Okay, so are we comfortable putting it in front of real people Monday, or not?</p>
+          <p class="t" data-src="a"><b>Inês</b> <time>16:13</time> EU only, and small. Ten percent. I don't want to find out about VAT edge cases at full traffic.</p>
+          <p class="t" data-src="a"><b>Sam</b> <time>16:13</time> Ten percent EU Monday. Fine by me.</p>
+          <p class="t"><b>Tunde</b> <time>16:15</time> The design for the empty basket still looks off on small Androids, I'll look at it.</p>
+          <p class="t" data-src="b"><b>Tunde</b> <time>16:16</time> If something breaks, who's rolling it back? Priya knows the deploy setup best.</p>
+          <p class="t" data-src="b"><b>Sam</b> <time>16:17</time> Let's ask Priya for a runbook before Thursday. Her lunchtime, ideally.</p>
+          <p class="t" data-src="c"><b>Sam</b> <time>16:18</time> Do we even need a phone number for guests? Marco sees the support tickets, he'd know.</p>
+          <p class="t" data-src="c"><b>Inês</b> <time>16:19</time> Let's not decide without him.</p>
+        </div>
+
+        <div class="extract">
+          <button class="note" data-for="a" type="button">
+            <span class="note__kind">Decision</span>
+            <span class="note__text">Ship the one-page checkout to 10% of EU traffic on Monday.</span>
+            <span class="note__src">From 3 lines, 16:12–16:13</span>
+          </button>
+          <button class="note" data-for="b" type="button">
+            <span class="note__kind">Action item</span>
+            <span class="note__text">Priya writes the rollback runbook by Thursday 12:00, Bengaluru time.</span>
+            <span class="note__src">From 2 lines, 16:16–16:17. Priya was asleep, so it's also on her morning list.</span>
+          </button>
+          <button class="note" data-for="c" type="button">
+            <span class="note__kind">Open question</span>
+            <span class="note__text">Should guest checkout ask for a phone number? Waiting on Marco.</span>
+            <span class="note__src">From 2 lines, 16:18–16:19. Marco is asked to reply in the thread.</span>
+          </button>
+          <p class="extract__aside">The comment about Android layouts stayed out of the notes. Nobody agreed to anything, so it's still in the transcript and nowhere else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section class="fits" aria-labelledby="fits-title">
+    <div class="wrap fits__grid">
+      <h2 id="fits-title">Works with the tools you already use.</h2>
+      <dl class="fits__list">
+        <div><dt>Records from</dt><dd>Zoom, Google Meet, Microsoft Teams, and uploaded audio files</dd></div>
+        <div><dt>Posts notes to</dt><dd>Slack, Microsoft Teams chat, email, Notion and Confluence</dd></div>
+        <div><dt>Creates tasks in</dt><dd>Linear, Jira, Asana and GitHub Issues, assigned to the right person</dd></div>
+        <div><dt>Understands</dt><dd>31 languages, including calls that switch between them</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="security" id="security" aria-labelledby="sec-title">
+    <div class="wrap security__grid">
+      <div>
+        <h2 id="sec-title">Your calls stay yours.</h2>
+        <p>Afterword announces itself when it joins a call, and anyone can remove it. Recordings are encrypted, stored in the EU or US (you choose), and deleted after 30 days unless you change it.</p>
+      </div>
+      <ul class="security__list">
+        <li>We never use your meetings to train models.</li>
+        <li>SOC 2 Type II and GDPR compliant. We sign DPAs on request.</li>
+        <li>Admins set who can record, and which meetings Afterword never joins.</li>
+        <li>Delete a recording and its transcript from one menu, immediately.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="price-title">
+    <div class="wrap">
+      <h2 id="price-title">Pricing</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="plan__price"><span>$0</span></p>
+          <p class="plan__for">For small teams trying it out.</p>
+          <ul>
+            <li>Up to 5 people</li>
+            <li>20 recorded hours a month</li>
+            <li>Notes by email and Slack</li>
+          </ul>
+          <a href="#" class="btn btn--ghost">Start free</a>
+        </div>
+        <div class="plan plan--main">
+          <h3>Team</h3>
+          <p class="plan__price"><span>$12</span> per person a month</p>
+          <p class="plan__for">For teams spread across three or more time zones.</p>
+          <ul>
+            <li>Unlimited recorded hours</li>
+            <li>Morning delivery in each person's time zone</li>
+            <li>Tasks sent to Linear, Jira, Asana and GitHub</li>
+            <li>Searchable archive of every meeting</li>
+          </ul>
+          <a href="#" class="btn">Try Team free for 14 days</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <p class="plan__price"><span>Custom</span></p>
+          <p class="plan__for">For companies with security reviews.</p>
+          <ul>
+            <li>SSO and SCIM</li>
+            <li>Choose where data is stored</li>
+            <li>Custom retention rules</li>
+          </ul>
+          <a href="#" class="btn btn--ghost">Talk to sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq__list">
+        <details>
+          <summary>How does Afterword know when my morning is?</summary>
+          <p>It reads the time zone from each person's calendar. You can set your own delivery time, or switch to getting notes as soon as the call ends.</p>
+        </details>
+        <details>
+          <summary>What if the notes get something wrong?</summary>
+          <p>Every line links to the transcript, so you can check it. Anyone who was invited can edit the notes, and edits are shown to everyone who receives them.</p>
+        </details>
+        <details>
+          <summary>Does everyone on the call need an account?</summary>
+          <p>No. Only the person who invites Afterword needs one. Guests from other companies get notes by email if you allow it.</p>
+        </details>
+        <details>
+          <summary>Can it skip certain meetings?</summary>
+          <p>Yes. Afterword never joins one-to-ones unless both people turn it on, and admins can exclude calendars, meeting titles or whole teams.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <div class="wrap">
+      <h2>Hold one meeting a week instead of three. Everyone else reads the notes.</h2>
+      <a href="#" class="btn btn--light">Start free</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>Afterword. Made by a team in Porto, Lagos and Cebu.</p>
+    <nav aria-label="Footer">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Status</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

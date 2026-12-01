@@ -1,0 +1,23 @@
+I couldn't take screenshots to check the layout because permission for headless Chrome was declined, so I'm finishing without a visual review.
+
+I built the landing page in this folder as `index.html`, `styles.css` and `script.js`. It opens straight from `index.html` with no build step. I haven't looked at it in a browser, so I haven't checked how it looks at desktop or phone widths, or how the card file behaves. The only outside resource it loads is Google Fonts; if that's offline it falls back to system fonts.
+
+**The idea:** I called the product Cardfile and based the look on an index-card box on a desk. Everything comes from that: a green desk background, white card stock with blue ruled lines and a red header line, and blue-black ink for the text. Two typefaces: Schibsted Grotesk for all the text, and Kalam (a handwriting font) used only for the scribbled notes on the cards.
+
+**The main feature:** the top of the page shows a file of client cards with tabs. Clicking a tab, or using the arrow keys, pulls that client's card to the front. Each card shows the four things the CRM tracks: who to talk to, what they pay, what you owe them, and when to follow up, plus a handwritten note. The rest of the page is deliberately plain so the card file stands out.
+
+**The rest of the page, in order:**
+- A section that explains the four card lines, laid out like a ruled card.
+- A "Monday view" table of this week's follow-ups, with overdue items marked in red.
+- One customer quote.
+- Two pricing plans: Solo is free for up to 15 clients, and Studio is $12 per person a month.
+- Common questions in sections that expand when clicked.
+- A sign-up form that only checks the email address in the browser. Nothing is actually submitted.
+
+**What I built for but didn't verify:**
+- It should reflow to a single column on phones.
+- Keyboard focus should be visible everywhere.
+- The tabs follow the standard accessible tab pattern.
+- The one card animation turns off for people who have reduced motion set.
+
+All the names, prices, testimonial and customer details are placeholders I made up. Replace them before this goes anywhere public.

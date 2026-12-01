@@ -1,0 +1,16 @@
+I've built a landing page for "Crumb", a micro-investing app that rounds card purchases up to the next dollar and invests the spare change every Friday. It opens straight from `index.html`, alongside `styles.css` and `script.js`. I haven't seen it in a browser: my attempts to take a screenshot and to syntax-check the script were both refused by the permission system. Open `index.html` and look over it before relying on it.
+
+**What's on the page**
+- **Opening section:** the headline is "Your coffee cost $4.35. Crumb invests the other 65¢." Beside it, a till receipt slides out of a printer slot on load and prints a week of purchases one line at a time, with the round-up for each. A $45.00 phone bill saves nothing, which shows how whole-dollar amounts work. Visitors can type their own purchase amount and watch the Friday total go up. Bad input gets a plain error message.
+- **How it works:** three numbered steps on a dark navy band. Numbers fit here because the steps really are a sequence.
+- **Growth chart:** sliders for purchases per week, a 1× to 3× multiplier and number of years. A hand-drawn SVG chart compares what you put in with projected value, using an assumed 6% yearly return. The page says this is an illustration, not a promise.
+- **Portfolios:** a table rather than cards, with a bar showing each stock/bond mix.
+- **Price:** one flat $3 a month, shown on a brass coin, plus a footer with risk disclosures.
+
+**Design choices**
+- **Colours:** a cool ledger-blue background, navy text, receipt white, brass for coins and gain-green for money saved. I avoided the cream-and-terracotta and black-and-neon looks that generated pages tend to use.
+- **Fonts:** Archivo throughout, at its expanded width and heavy weights for headlines. Courier Prime is used only inside the receipt, where a monospace face makes sense.
+- **Motion:** the receipt printing is the only animation that plays on its own.
+- **Basics:** it adapts down to mobile, shows visible keyboard focus and turns animation off for people who've asked their system to reduce motion. Fonts come from Google Fonts; without a connection it falls back to system fonts.
+
+Crumb is a made-up name, and the footer says it's a fictional product, so swap in the real name and details.

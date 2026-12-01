@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumb — invest the change you'd never miss</title>
+  <meta name="description" content="Crumb rounds every card purchase up to the next dollar and invests the difference every Friday. $3 a month, no minimums.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="logo" href="#" aria-label="Crumb home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 3a13 13 0 0 1 0 26" class="half"/></svg>
+      crumb
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#grow">Growth</a>
+      <a href="#portfolios">Portfolios</a>
+      <a href="#price">Price</a>
+    </nav>
+    <a class="btn btn-small" href="#start">Get the app</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Your coffee cost $4.35. Crumb invests the other 65¢.</h1>
+        <p class="lede">Every card purchase rounds up to the next dollar. The spare change collects all week and goes into a diversified portfolio on Friday. Most people put away $30–40 a month without noticing.</p>
+        <div class="hero-actions" id="start">
+          <a class="btn" href="#">Download for iPhone</a>
+          <a class="btn btn-ghost" href="#">Download for Android</a>
+        </div>
+        <p class="fine">$3 a month. No minimum balance. Cancel in the app any time.</p>
+      </div>
+
+      <div class="receipt-wrap">
+        <article class="receipt" aria-labelledby="receipt-title">
+          <header class="r-head">
+            <p id="receipt-title" class="r-title">CRUMB</p>
+            <p>Round-ups, week of Nov 24</p>
+          </header>
+          <div class="r-cols" aria-hidden="true"><span>Purchase</span><span>Paid</span><span>Saved</span></div>
+          <ol class="r-lines" id="lines" aria-live="polite"></ol>
+          <div class="r-total">
+            <span>Invests Friday</span>
+            <output id="total">$0.00</output>
+          </div>
+          <form class="r-try" id="try">
+            <label for="amt">Try your own purchase</label>
+            <div class="r-input">
+              <span aria-hidden="true">$</span>
+              <input id="amt" name="amt" inputmode="decimal" placeholder="12.40" autocomplete="off">
+              <button type="submit">Round up</button>
+            </div>
+            <p class="r-error" id="err" role="alert"></p>
+          </form>
+          <div class="r-tear" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Three steps, and you only do the first one</h2>
+      <ol class="steps">
+        <li>
+          <h3>Link the card you already use</h3>
+          <p>Connect a debit or credit card through your bank's own login. Crumb can see purchase amounts. It can't move money from that card.</p>
+        </li>
+        <li>
+          <h3>Each purchase rounds up</h3>
+          <p>A $2.75 bus fare saves 25¢. A whole-dollar purchase saves nothing. Want more? Set a 2× or 3× multiplier.</p>
+        </li>
+        <li>
+          <h3>Friday, it's invested</h3>
+          <p>Once your round-ups pass $5, they move from your checking account into your portfolio. You get one notification, not twenty.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="grow" id="grow" aria-labelledby="grow-title">
+      <div class="grow-copy">
+        <h2 id="grow-title">Small amounts, given time</h2>
+        <p>Move the sliders to match how you spend. The chart assumes a 6% average yearly return, which is an illustration, not a promise. Real returns go up and down.</p>
+        <div class="field">
+          <label for="buys">Card purchases a week <output id="buysOut">15</output></label>
+          <input type="range" id="buys" min="3" max="40" value="15">
+        </div>
+        <div class="field">
+          <label for="mult">Round-up multiplier <output id="multOut">1×</output></label>
+          <input type="range" id="mult" min="1" max="3" value="1">
+        </div>
+        <div class="field">
+          <label for="years">Years <output id="yearsOut">10</output></label>
+          <input type="range" id="years" min="1" max="30" value="10">
+        </div>
+      </div>
+      <figure class="chart">
+        <figcaption>
+          <span class="big" id="endVal">$0</span>
+          <span id="endNote">after 10 years, from $0 a month in spare change</span>
+        </figcaption>
+        <svg id="chart" viewBox="0 0 600 340" role="img" aria-labelledby="chartDesc">
+          <desc id="chartDesc">Line chart comparing total deposits with projected portfolio value.</desc>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="portfolios" id="portfolios" aria-labelledby="pf-title">
+      <h2 id="pf-title">Pick how bumpy you're comfortable with</h2>
+      <p class="sub">Every portfolio is a mix of low-cost index funds. Switch whenever you like; there's no fee to change.</p>
+      <div class="pf-table" role="table" aria-label="Portfolio mixes">
+        <div class="pf-row pf-headrow" role="row">
+          <span role="columnheader">Portfolio</span>
+          <span role="columnheader">Stocks / bonds</span>
+          <span role="columnheader">Good for</span>
+        </div>
+        <div class="pf-row" role="row">
+          <span role="cell" class="pf-name">Steady</span>
+          <span role="cell"><span class="mix" style="--s:30"><i></i></span>30 / 70</span>
+          <span role="cell">Money you might need in the next few years</span>
+        </div>
+        <div class="pf-row" role="row">
+          <span role="cell" class="pf-name">Balanced</span>
+          <span role="cell"><span class="mix" style="--s:60"><i></i></span>60 / 40</span>
+          <span role="cell">Most people starting out</span>
+        </div>
+        <div class="pf-row" role="row">
+          <span role="cell" class="pf-name">Long haul</span>
+          <span role="cell"><span class="mix" style="--s:90"><i></i></span>90 / 10</span>
+          <span role="cell">Ten years or more, and you won't panic on a bad month</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="price" id="price" aria-labelledby="price-title">
+      <div class="coin" aria-hidden="true">$3</div>
+      <div>
+        <h2 id="price-title">One flat price: $3 a month</h2>
+        <p>No percentage of your balance, no trading fees, no charge to withdraw. Your first month is free. If your balance is under $5, we waive the fee that month.</p>
+        <ul class="facts">
+          <li>Accounts held at a SIPC-member broker, protected up to $500,000</li>
+          <li>Withdraw to your bank in 1–3 business days</li>
+          <li>Pause round-ups with one tap</li>
+        </ul>
+        <a class="btn" href="#start">Start your free month</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <a class="logo" href="#" aria-label="Crumb home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 3a13 13 0 0 1 0 26" class="half"/></svg>
+        crumb
+      </a>
+      <nav aria-label="Footer">
+        <a href="#">Help</a><a href="#">Security</a><a href="#">Disclosures</a><a href="#">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Crumb is a fictional product shown for demonstration. Investing involves risk, including possible loss of principal. Past performance does not guarantee future results. Projections on this page are hypothetical and use an assumed 6% annual return before fees.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

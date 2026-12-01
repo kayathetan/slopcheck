@@ -1,0 +1,22 @@
+I've built the Latchkey renters insurance landing page in this folder. It opens straight from `index.html` and needs no build step. I didn't get to look at it rendered: taking screenshots with headless Chrome needed a permission that wasn't granted. So I checked the code and the price numbers by reading them, but nothing about the visual layout has been checked yet. The fonts come from Google Fonts, so the page needs an internet connection to look as intended; offline it falls back to system fonts.
+
+**The design:**
+- **Hero:** a floor plan of a one-bedroom apartment, drawn with thick ink walls on a faint grid. Each room has buttons for things people own, like a sofa, laptop, bike or clothes, each with a replacement cost.
+  - Tapping an item updates three numbers next to the plan: what your things cost to replace, the coverage we suggest, and the monthly price.
+  - The estimate adds 40% for small items people forget, and coverage rounds up to the next $5,000 (never below $15,000).
+  - The price formula matches the pricing table further down, so the two never disagree.
+- **Palette:** cool plaster grey, dark blueprint blue and cobalt. A yellow strip like moving tape is used only for the "Tap what's in your place" label and the quote button.
+- **Fonts:** Darker Grotesque, heavy and condensed, for headings and numbers. Atkinson Hyperlegible for body text.
+- **The rest of the page is deliberately plain:**
+  - What's covered, written as plain prose, with a section on what isn't covered.
+  - A three-step claims process. It's the only numbered list, because claims really do happen in order.
+  - A price table and an FAQ that expands when you click a question.
+  - A cobalt band where you enter your ZIP code to start a quote. Entering an invalid ZIP shows an error explaining how to fix it.
+- **Basics:** works with a keyboard and shows a visible focus outline, uses pressed-state buttons that screen readers can announce, respects reduced-motion settings, and switches the floor plan to a single stacked column on phones.
+
+All prices, the company details and the legal footer are placeholder copy I wrote. The quote form only checks the ZIP code; it isn't connected to anything.
+
+Files are in `fin-insurance/`:
+- index.html
+- styles.css
+- script.js

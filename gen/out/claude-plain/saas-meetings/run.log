@@ -1,0 +1,18 @@
+I built the landing page as three plain files in this folder. Open `index.html` directly; there's no build step. I didn't open it in a browser, so the layout and interactions are untested.
+
+**Files**
+- `index.html`: the page itself.
+- `styles.css`: the styling, including mobile layouts at 920px and 640px.
+- `script.js`: the recap tabs (arrow keys work too) and the monthly/yearly pricing switch.
+
+**What's on the page**
+I named the product **Afterword**. The pitch is "notes for the people who weren't in the meeting," which targets the time-zone problem remote teams have.
+
+- **Hero:** next to the headline is a sample meeting recap with four tabs: a catch-up written for a teammate who was asleep in Taipei, decisions with timestamps, action items with owners, and open questions.
+- **Time-zone strip:** shows one 5 pm Berlin meeting in local time for Austin, Berlin, Lagos and Taipei. I checked the conversions for October daylight-saving time and corrected one that was wrong in my first draft.
+- **Remaining sections, in order:** how it works (3 steps), features, a customer quote, privacy details (no training on customer data, retention, EU/US storage, SOC 2), pricing in three tiers where only meeting hosts pay, an FAQ, and an email signup.
+
+**Before using it for real**
+- **Placeholder content:** the customer logos, the quote, the prices and the compliance claims (SOC 2, GDPR, data storage locations) are all made up. Replace them with real ones or remove them.
+- **Signup form:** it only shows a confirmation message; nothing is sent anywhere.
+- **Fonts:** they load from Google Fonts. Without an internet connection the page falls back to system fonts and still works.

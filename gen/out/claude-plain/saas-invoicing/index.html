@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remit — Invoicing for people who'd rather be working</title>
+  <meta name="description" content="Remit turns your hours into invoices, sends them, and politely chases late payers so you don't have to. Built for freelancers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="logo" aria-label="Remit home">
+        <span class="logo__mark" aria-hidden="true">R</span>
+        Remit
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav__cta">
+        <a href="#" class="link-quiet">Log in</a>
+        <a href="#start" class="btn btn--ink btn--sm">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Invoicing for freelancers</p>
+          <h1>Bill the work.<br><em>Skip the awkward email.</em></h1>
+          <p class="lede">
+            Remit turns logged hours into a clean invoice, sends it, and follows up
+            on your behalf when a client goes quiet. You get paid; nobody has to
+            write “just circling back.”
+          </p>
+          <div class="hero__actions">
+            <a href="#start" class="btn btn--ink">Send your first invoice</a>
+            <a href="#how" class="btn btn--ghost">See how it works</a>
+          </div>
+          <p class="fineprint">Free for your first 3 clients. No card required.</p>
+        </div>
+
+        <div class="hero__demo">
+          <article class="invoice" id="invoice" aria-label="Interactive sample invoice">
+            <header class="invoice__head">
+              <div>
+                <p class="invoice__label">Invoice</p>
+                <p class="invoice__num mono">#0042</p>
+              </div>
+              <div class="invoice__meta mono">
+                <span>Issued 01 Dec 2026</span>
+                <span>Due in 14 days</span>
+              </div>
+            </header>
+
+            <div class="invoice__parties">
+              <div>
+                <p class="invoice__label">From</p>
+                <p>Sam Okafor<br><span class="muted">Brand &amp; web design</span></p>
+              </div>
+              <div>
+                <p class="invoice__label">Bill to</p>
+                <p>Northfield Coffee Co.<br><span class="muted">accounts@northfield.example</span></p>
+              </div>
+            </div>
+
+            <table class="invoice__lines">
+              <thead>
+                <tr><th>Item</th><th class="num">Hrs</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Logo refinement</td>
+                  <td class="num"><input class="mono" type="number" min="0" max="999" value="6" data-hours aria-label="Hours for logo refinement"></td>
+                  <td class="num mono" data-rate="85">$85</td>
+                  <td class="num mono" data-amount></td>
+                </tr>
+                <tr>
+                  <td>Packaging layouts</td>
+                  <td class="num"><input class="mono" type="number" min="0" max="999" value="14" data-hours aria-label="Hours for packaging layouts"></td>
+                  <td class="num mono" data-rate="85">$85</td>
+                  <td class="num mono" data-amount></td>
+                </tr>
+                <tr>
+                  <td>Print-ready exports</td>
+                  <td class="num"><input class="mono" type="number" min="0" max="999" value="3" data-hours aria-label="Hours for print-ready exports"></td>
+                  <td class="num mono" data-rate="60">$60</td>
+                  <td class="num mono" data-amount></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <dl class="invoice__totals mono">
+              <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+              <div><dt>Tax (8%)</dt><dd id="tax"></dd></div>
+              <div class="invoice__total"><dt>Total due</dt><dd id="total"></dd></div>
+            </dl>
+
+            <footer class="invoice__foot">
+              <button class="btn btn--ink btn--block" id="sendBtn" type="button">Send invoice</button>
+              <ol class="timeline mono" id="timeline" aria-live="polite"></ol>
+            </footer>
+
+            <div class="stamp" id="stamp" aria-hidden="true">Paid</div>
+          </article>
+          <p class="demo-hint">Try it: change the hours, then hit send.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIP -->
+    <section class="strip" aria-label="Highlights">
+      <div class="wrap strip__inner">
+        <p><strong class="mono">60s</strong> from timesheet to sent invoice</p>
+        <p><strong class="mono">0</strong> follow-up emails you have to write</p>
+        <p><strong class="mono">135+</strong> currencies, paid by card or bank</p>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. The third one is waiting.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n mono">01</span>
+            <h3>Log the work</h3>
+            <p>Start a timer, paste hours from a spreadsheet, or add a fixed-fee line. Remit keeps it per client and per project.</p>
+          </li>
+          <li class="step">
+            <span class="step__n mono">02</span>
+            <h3>Send in one click</h3>
+            <p>Unbilled time rolls into a draft invoice with your branding, tax and terms already filled in. Review, send, done.</p>
+          </li>
+          <li class="step">
+            <span class="step__n mono">03</span>
+            <h3>Let Remit chase</h3>
+            <p>Friendly reminders go out before and after the due date, in your voice. They stop the moment the payment lands.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section--paper" id="features">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything a one-person business needs. Nothing an accounting department does.</h2>
+        </header>
+
+        <div class="features">
+          <article class="feature feature--wide">
+            <div>
+              <h3>Reminders that sound like you</h3>
+              <p>Pick a tone — warm, neutral, or firm — and a schedule. Remit sends the nudge, logs when it was opened, and escalates only if you let it.</p>
+            </div>
+            <div class="reminder" aria-hidden="true">
+              <p class="reminder__meta mono">To: Northfield Coffee Co. · 3 days overdue</p>
+              <p>Hi Priya — a quick note that invoice #0042 ($2,030.40) was due on the 15th. Here's the payment link in case it slipped through. Thanks!</p>
+              <p class="reminder__sig">— Sam</p>
+            </div>
+          </article>
+
+          <article class="feature">
+            <h3>Recurring retainers</h3>
+            <p>Monthly clients get billed on the same day, every month, without you lifting a finger.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Get paid your way</h3>
+            <p>Card, bank transfer, or both. Clients pay from the invoice link; no account needed on their end.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Multi-currency</h3>
+            <p>Invoice in the client's currency, see everything in yours. Exchange rates are locked on the day you send.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Tax-season ready</h3>
+            <p>Export income by quarter, client, or category as CSV or PDF. Hand it to your accountant and get on with your day.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Client portal</h3>
+            <p>Each client gets one link with every invoice, receipt and quote you've ever sent them.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Quotes → invoices</h3>
+            <p>Send a quote, get it approved, and convert it into an invoice without retyping a line.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section">
+      <div class="wrap narrow">
+        <blockquote class="pull">
+          <p>“The worst part of freelancing isn't finding clients. It's emailing them for the third time about money you've already earned.”</p>
+          <footer class="mono">Why we built Remit</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section--paper" id="pricing">
+      <div class="wrap">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">Pricing</p>
+          <h2>Cheaper than one late invoice.</h2>
+          <div class="toggle" role="group" aria-label="Billing period">
+            <button type="button" class="toggle__opt is-active" data-period="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="toggle__opt" data-period="yearly" aria-pressed="false">Yearly <span class="toggle__save">−20%</span></button>
+          </div>
+        </header>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Starter</h3>
+            <p class="plan__price"><span class="mono">$0</span></p>
+            <p class="plan__desc">For getting started or freelancing on the side.</p>
+            <ul>
+              <li>Up to 3 active clients</li>
+              <li>Unlimited invoices</li>
+              <li>Card &amp; bank payments</li>
+              <li>Manual reminders</li>
+            </ul>
+            <a href="#start" class="btn btn--ghost btn--block">Start free</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <p class="plan__tag mono">Most freelancers</p>
+            <h3>Solo</h3>
+            <p class="plan__price"><span class="mono" data-monthly="$12" data-yearly="$9.60">$12</span><small>/mo</small></p>
+            <p class="plan__desc">Everything you need to run the money side of a one-person business.</p>
+            <ul>
+              <li>Unlimited clients</li>
+              <li>Automatic reminders</li>
+              <li>Recurring invoices</li>
+              <li>Time tracking</li>
+              <li>Custom branding</li>
+            </ul>
+            <a href="#start" class="btn btn--ink btn--block">Try Solo free for 30 days</a>
+          </article>
+
+          <article class="plan">
+            <h3>Studio</h3>
+            <p class="plan__price"><span class="mono" data-monthly="$24" data-yearly="$19.20">$24</span><small>/mo</small></p>
+            <p class="plan__desc">For small collectives sharing clients and subcontractors.</p>
+            <ul>
+              <li>Everything in Solo</li>
+              <li>Up to 5 team members</li>
+              <li>Expense &amp; mileage tracking</li>
+              <li>Accounting exports</li>
+            </ul>
+            <a href="#start" class="btn btn--ghost btn--block">Choose Studio</a>
+          </article>
+        </div>
+        <p class="fineprint center">Remit never takes a cut of your invoices. Standard payment processor fees apply.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap narrow">
+        <header class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, answered.</h2>
+        </header>
+
+        <div class="faq">
+          <details>
+            <summary>Do my clients need a Remit account?</summary>
+            <p>No. They receive an email with a link to the invoice, where they can view it, download a PDF, and pay by card or bank transfer.</p>
+          </details>
+          <details>
+            <summary>Can I turn off automatic reminders for a specific client?</summary>
+            <p>Yes. Reminders can be set globally, per client, or per invoice — and you can pause them any time.</p>
+          </details>
+          <details>
+            <summary>Does Remit take a percentage of payments?</summary>
+            <p>No. You pay a flat subscription. Card and bank payments carry the payment processor's standard fees, shown before you enable them.</p>
+          </details>
+          <details>
+            <summary>Can I import clients and past invoices?</summary>
+            <p>Upload a CSV, or import directly from most popular invoicing and accounting tools. Past invoices keep their original numbers.</p>
+          </details>
+          <details>
+            <summary>What happens if I cancel?</summary>
+            <p>You keep read-only access to every invoice and can export everything as PDF and CSV. Your data is yours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="start">
+      <div class="wrap narrow cta__inner">
+        <h2>Your next invoice could be the last one you chase.</h2>
+        <form class="cta__form" id="signup" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" name="email" placeholder="you@yourstudio.com" autocomplete="email" required>
+          <button type="submit" class="btn btn--paper">Get started</button>
+        </form>
+        <p class="cta__msg" id="signupMsg" role="status"></p>
+        <p class="fineprint">Free for 3 clients, forever. Upgrade when you outgrow it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a href="#" class="logo"><span class="logo__mark" aria-hidden="true">R</span>Remit</a>
+      <ul class="footer__links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+      <p class="muted mono">© 2026 Remit</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

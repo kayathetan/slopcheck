@@ -1,0 +1,16 @@
+I built the landing page for **Net 7**, an invoicing tool for freelancers. It's three files in this folder (`index.html`, `styles.css`, `script.js`) and opens straight from `index.html` with no build step. Fonts load from Google Fonts, so it needs a connection to look right; without one it falls back to system fonts.
+
+I haven't seen it in a browser. The Chrome screenshot and the `node --check` syntax check both needed permissions that weren't granted, so I checked the code by reading it and removed some dead CSS. Open it once to confirm before relying on it.
+
+**Design direction:** the page is based on the carbon-copy invoice book (a pad that makes white, yellow and pink copies as you write).
+- **Colours:** blue-grey for the page background, white for the top copy, yellow (`#F4EA98`) and pink (`#F2C6CE`) for the copies underneath, and ballpoint blue (`#2134A6`) for buttons, the stamp and progress. This avoids the cream-and-terracotta and black-and-neon looks that generated pages tend to have.
+- **Type:** Bricolage Grotesque in a narrow, heavy cut for headlines and amounts, and Schibsted Grotesk for body text, with numbers set in even widths so they line up.
+- **The standout element:** the hero has a working invoice torn from the pad, with the yellow and pink copies showing beneath it. You can edit the hours and rates and the total updates. Pressing **Send invoice** fills in a status bar (Sent, Opened, Reminder sent, Paid) with real dates counted from today, then a "Paid" stamp lands on the invoice. That's the only animation on the page, and it only runs when you press the button.
+- **The rest stays plain:**
+  - A yellow section shows what happens after you send, as a timeline labelled by day (Day 0, 1, 5, 8, Paid), with pink marking the overdue step. It's a real sequence, so the day labels carry information.
+  - Features are a simple two-column list rather than cards.
+  - Then a customer quote, two pricing plans with the payment fees spelled out, a question-and-answer section that expands on click, and a blue closing section with an email sign-up.
+
+**Accessibility and layout:** it works down to phone width (on phones the invoice hides its Rate column), there's a "skip to content" link and visible keyboard focus everywhere, and animation is turned off for people who've asked their system to reduce motion.
+
+The name "Net 7" is a play on "Net 30" payment terms. The customer quote (Mara Okafor), the numbers in it, the prices and the fees are all placeholders I made up. Replace them with real ones before using the page.

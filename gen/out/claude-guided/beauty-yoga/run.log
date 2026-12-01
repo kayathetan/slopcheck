@@ -1,0 +1,24 @@
+I built the site for **Plumb Line**, a yoga and pilates studio I made up for this brief, along with its copy, teachers and prices. It opens directly from `index.html` with no build step. I couldn't run any checks, though: approval was needed to take browser screenshots and to run a syntax check on `script.js`, so I haven't seen it rendered at any screen size.
+
+**Files**
+- `index.html`: the page content
+- `styles.css`: all the styling
+- `script.js`: the interactive timetable
+
+**The design idea.** A plumb line is the weighted string pilates teachers use to check posture, and the whole layout is built around one. A vertical line runs down the page with a brass weight on the end. When the page loads, the weight swings and comes to rest; that is the only automatic animation, and it's turned off for people who have reduced motion set. Section headings sit to the left of the line and their content starts on its right. Above the weight the line is solid like a cord, and below it it's dashed. On phones the line moves to the left edge and everything sits to its right.
+
+**Look.** The background is a pale grey-green, the text is dark slate, and brass is used only for the weight and small markers. The only typeface is Archivo; headings use its wide setting and body text its normal width. In the hero, the line passes between the words "Plumb" and "Line".
+
+**Sections**
+- **Timetable:** buttons for each day of the week (today is selected first) and a filter for Pilates or Yoga. Each class shows how many places are left. You can book, cancel, or join a waitlist when a class is full, and a message confirms each action. The bookings are only stored in the visitor's own browser, so nothing reaches the studio. A real booking system would need to be connected before launch.
+- **Classes:** six class types, with length, equipment and maximum class size.
+- **First visit:** four numbered steps. They're numbered because they really are done in that order.
+- **Prices:** a £39 offer of three classes for new students, plus a table of single classes, 10-class packs and monthly memberships.
+- **Teachers, address, opening hours and contact details.**
+
+It also has a skip link, visible keyboard focus, arrow-key movement between days, text contrast meant to meet accessibility guidelines, and layouts for both desktop and mobile.
+
+**Before you use it:**
+- **Font:** Archivo loads from Google Fonts, so it needs an internet connection. Offline it falls back to Helvetica or Arial.
+- **Hero heading:** "Plumb" is sized to fit the left of the line by my estimate, not by looking at it. Please check it doesn't overflow on a wide screen.
+- **Placeholder details:** the email address and phone number are not real.

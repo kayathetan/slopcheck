@@ -1,0 +1,19 @@
+I've built the landing page for a made-up brand, **Morrow**, and its product, **Daybreak Serum**. It's three files in this folder: `index.html`, `styles.css` and `script.js`. Opening `index.html` works with no build step. I haven't opened it in a browser, so the layout and the interactive parts are untested.
+
+**Page sections, top to bottom:**
+- **Header:** a navigation bar that stays at the top as you scroll, with a buy button.
+- **Hero:** the headline "Vitamin C that's still potent on the last drop," three quick facts (pH 3.2, fragrance-free, 90-day returns), and an amber bottle drawn in code against an orange sun.
+- **Problem statement:** most vitamin C serums break down and turn orange within weeks, and this one is built to stay stable.
+- **Formula:** the four main ingredients with their percentages, plus a full ingredient list that expands on click.
+- **Packaging:** a dark band on why the airless pump and amber glass matter.
+- **How to use:** three steps for the morning, and a note on starting slowly and what not to combine it with.
+- **Customer reviews:** three short quotes.
+- **Buy section:** a choice between one bottle ($48) or a refill every 10 weeks (15% off), a quantity picker, and a running total. "Add to bag" shows a confirmation message but doesn't connect to a real cart or checkout.
+- **FAQ:** six questions that expand on click.
+- **Footer:** an email signup form, which also isn't connected to anything.
+
+**Design:** warm cream background, near-black text and one orange accent, with a serif font for headings. It adjusts for tablet and phone screens, and the floating bottle animation turns off for people who've set their device to reduce motion.
+
+**Things to know:**
+- **Placeholder content:** the brand, prices, reviews and ingredient list are all invented and need replacing before real use.
+- **Fonts:** the headings use Google Fonts (Fraunces and Instrument Sans). Without an internet connection the page falls back to Georgia and the system font.

@@ -1,0 +1,16 @@
+I've built the landing page as three files in `fin-business-bank/`. It opens straight from `index.html` with no build step, no external fonts and no CDN, so it also works offline. I haven't seen it rendered or run the JavaScript: the request to take screenshots in headless Chrome and the `node --check` syntax check both weren't approved. Open `index.html` and look at it before using it.
+
+**Files:**
+- `index.html`: the page content.
+- `styles.css`: all the styling, with layouts for desktop, tablet and phone.
+- `script.js`: the email form, the runway calculator and a small scroll effect on the top menu.
+
+**What's on the page:**
+- **Brand:** I made up a startup bank called "Keel". The colours are off-white and near-black with one green accent. Headings use a serif font, body text a plain sans-serif, and all money figures use a monospace font with even-width digits so columns line up.
+- **Top section:** a headline about knowing how long your money lasts, an email signup form that checks the address is valid, and three key numbers ($0 monthly fees, 3.81% interest on idle cash, $5M deposit insurance). Next to it is a sample account screen built in HTML, showing total cash, months of runway, a cash chart and recent transactions.
+- **Product:** a large feature showing spare cash moving automatically into short-term government bonds, plus four smaller features: cards, approvals, bill pay and accounting sync.
+- **Runway calculator** (the one interactive section): two sliders, for cash in the bank and monthly spending. It works out how many months the money lasts, how much interest it would earn, and how much extra time that interest buys.
+- **Pricing:** a free plan, a $45/month plan, and a table comparing costs with a traditional bank.
+- **Also:** a customer quote, a security section, five FAQs that open and close, a final sign-up banner, and a footer with banking-style legal notes. Footnote markers next to the interest rate and insurance figures link to those notes.
+
+Everything in the copy is invented: the company, the customer quote, the 3.81% rate and the other figures. The footer says Keel is fictional. Replace these with real details before it goes anywhere public.

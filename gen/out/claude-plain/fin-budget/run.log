@@ -1,0 +1,17 @@
+I've built the landing page, but I haven't opened it in a browser or run any checks on it. My attempt to syntax-check the JavaScript was blocked at the permission prompt, so that check didn't run either. It's three plain files with no build step and no external fonts or libraries, so it should work by opening `index.html` directly.
+
+I called the app **Runway**. The whole pitch is that the app gives you one number each morning: how much you can spend today before payday.
+
+**What's on the page:**
+- **Opening section with a working calculator.** You enter your balance, the bills still due before payday, days until payday and how much you want to keep aside. It shows your daily spending number, which turns green, amber or red with a matching message. It all runs in the browser and nothing is sent anywhere.
+- **How it works**, in three steps.
+- **Four features about real problems people this age hit:** rent coming out right before payday, splitting costs with roommates, forgotten subscriptions, and saving only on days you came in under your number. Each has a small mock of what the app would show.
+- **Quotes, pricing, FAQ and download buttons.** Pricing is Free vs Plus at $3/month, with a student offer. The FAQ covers bank connection safety, data selling, debt and irregular pay. The App Store and Google Play buttons are at the bottom.
+- **Works on phones and tablets**, can be used with a keyboard, and turns off animation for people who've set their device to reduce motion.
+
+**Placeholders to replace before this goes live:** the stats strip (180k users, 4.8★ rating, $212 in fees avoided), the three customer quotes, the prices and the "Runway Money, Inc." company name are all made up. The download and footer links don't go anywhere real yet.
+
+Files are in `fin-budget/`:
+- `index.html`
+- `styles.css`
+- `script.js`

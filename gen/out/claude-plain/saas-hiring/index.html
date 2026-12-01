@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tally — Screen candidates on the work, not the résumé</title>
+  <meta name="description" content="Tally screens applicants with short, role-specific work samples and gives your team a ranked shortlist with the evidence behind every score.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="logo" aria-label="Tally home">
+      <span class="logo__mark" aria-hidden="true">||||</span> Tally
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav__links">
+      <a href="#how">How it works</a>
+      <a href="#evidence">The evidence</a>
+      <a href="#fairness">Fairness</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#demo" class="btn btn--small">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Candidate screening for hiring teams</p>
+        <h1>Read 40 work samples, not 400 résumés.</h1>
+        <p class="lede">
+          Tally sends every applicant a short task built for the role, scores it against
+          your rubric, and hands you a shortlist with the reasoning attached. You make the call —
+          with the evidence in front of you.
+        </p>
+        <div class="hero__actions">
+          <a href="#demo" class="btn">Book a demo</a>
+          <a href="#evidence" class="link-arrow">See a sample report →</a>
+        </div>
+        <p class="hero__note">Works with Greenhouse, Lever, Ashby and Workable. Setup takes an afternoon.</p>
+      </div>
+
+      <figure class="card report" aria-label="Example candidate report">
+        <div class="report__head">
+          <div>
+            <p class="report__role">Backend Engineer · Payments</p>
+            <p class="report__name">Candidate #0417</p>
+          </div>
+          <div class="score">
+            <span class="score__num">82</span>
+            <span class="score__label">rubric score</span>
+          </div>
+        </div>
+
+        <ol class="criteria">
+          <li>
+            <span class="criteria__name">Handles idempotent retries</span>
+            <span class="meter"><span style="--v: 95%"></span></span>
+            <span class="tag tag--good">Strong</span>
+          </li>
+          <li>
+            <span class="criteria__name">Explains trade-offs in writing</span>
+            <span class="meter"><span style="--v: 80%"></span></span>
+            <span class="tag tag--good">Strong</span>
+          </li>
+          <li>
+            <span class="criteria__name">Test coverage of edge cases</span>
+            <span class="meter"><span style="--v: 55%"></span></span>
+            <span class="tag tag--mid">Partial</span>
+          </li>
+          <li>
+            <span class="criteria__name">Schema migration safety</span>
+            <span class="meter"><span style="--v: 70%"></span></span>
+            <span class="tag tag--good">Solid</span>
+          </li>
+        </ol>
+
+        <blockquote class="report__quote">
+          <span class="report__quote-label">Evidence · line 48</span>
+          “Used an idempotency key on the charge request and stored it before calling the
+          provider, so a timeout followed by a retry can't double-charge.”
+        </blockquote>
+
+        <div class="report__foot">
+          <span>Name, school and photo hidden until you advance</span>
+          <button class="btn btn--small btn--ghost" type="button" data-advance>Advance to interview</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Proof strip -->
+  <section class="stats" aria-label="Results">
+    <div class="wrap stats__grid">
+      <div><strong>71%</strong><span>less time spent on first-round screening</span></div>
+      <div><strong>2.3×</strong><span>more onsite interviews that end in an offer</span></div>
+      <div><strong>14 min</strong><span>median time a candidate spends on a task</span></div>
+      <div><strong>4.6 / 5</strong><span>candidate rating of the experience</span></div>
+    </div>
+    <p class="wrap stats__fine">Averages across Tally customers, Jan–Oct 2026.</p>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps between “we're hiring” and a shortlist you trust.</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3>Describe the job you actually need done</h3>
+          <p>Paste a job description or pick from 120+ role templates. Tally drafts a short task and a scoring rubric — you edit both until they match how your team really works.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3>Every applicant gets the same fair shot</h3>
+          <p>Candidates receive the task automatically from your ATS. It's timed to under 20 minutes, works on a phone, and nobody is filtered out by a keyword match first.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3>Review a ranked shortlist with receipts</h3>
+          <p>Each submission is scored criterion by criterion, with quotes from the work that justify each score. Disagree? Override it, and the rubric learns from you.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Evidence -->
+  <section id="evidence" class="section section--tint">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The evidence</p>
+        <h2>A score you can argue with.</h2>
+        <p>Black-box “fit scores” ask you to trust a number. Tally shows its work: which rubric line each point came from, and the exact part of the submission that earned it.</p>
+        <ul class="checks">
+          <li><strong>Criterion-level scores.</strong> See where someone is strong and where they'd need support.</li>
+          <li><strong>Quoted evidence.</strong> Every judgment links back to what the candidate wrote, built or said.</li>
+          <li><strong>Reviewer overrides.</strong> Your team's corrections are logged and fed back into the rubric.</li>
+          <li><strong>Calibration checks.</strong> Two reviewers disagree by more than 15 points? Tally flags it.</li>
+        </ul>
+      </div>
+
+      <div class="compare">
+        <div class="compare__col compare__col--old">
+          <p class="compare__title">Résumé keyword filter</p>
+          <ul>
+            <li>“5+ years Go” — <em>rejected, has 4</em></li>
+            <li>No referral — <em>deprioritised</em></li>
+            <li>Gap in 2023 — <em>flagged</em></li>
+            <li>Why? <em>Unclear.</em></li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--new">
+          <p class="compare__title">Tally work sample</p>
+          <ul>
+            <li>Retry logic — <em>strong, see line 48</em></li>
+            <li>Written trade-offs — <em>strong, see notes</em></li>
+            <li>Edge-case tests — <em>partial, 3 of 6</em></li>
+            <li>Why? <em>Every point is cited.</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fairness -->
+  <section id="fairness" class="section">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Fairness &amp; compliance</p>
+        <h2>Built to be audited, not just to be fast.</h2>
+      </header>
+      <div class="features">
+        <article class="feature">
+          <h3>Blind by default</h3>
+          <p>Names, photos, schools, addresses and graduation years are hidden until a reviewer chooses to advance a candidate.</p>
+        </article>
+        <article class="feature">
+          <h3>Adverse-impact reporting</h3>
+          <p>Pass rates by voluntarily self-reported group, checked against the four-fifths rule, refreshed for every open role.</p>
+        </article>
+        <article class="feature">
+          <h3>Independent bias audits</h3>
+          <p>Annual third-party audits support NYC Local Law 144 and EU AI Act obligations. Reports are available to customers on request.</p>
+        </article>
+        <article class="feature">
+          <h3>A human makes every decision</h3>
+          <p>Tally ranks and explains. It never auto-rejects. Candidates can request a human review of their score at any time.</p>
+        </article>
+        <article class="feature">
+          <h3>Accommodations built in</h3>
+          <p>Extended time, screen-reader-friendly tasks and alternate formats can be granted per candidate without a support ticket.</p>
+        </article>
+        <article class="feature">
+          <h3>Your data stays yours</h3>
+          <p>SOC 2 Type II, GDPR-ready, EU or US data residency. Candidate submissions are never used to train shared models.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section section--dark">
+    <div class="wrap quote">
+      <blockquote>
+        <p>“We used to phone-screen thirty people to find three worth bringing in. Now we read the top ten samples on Monday morning and we're usually right about all of them. Two of our best hires this year had résumés we'd have skipped.”</p>
+        <footer>
+          <span class="quote__avatar" aria-hidden="true">MO</span>
+          <span><strong>Maya Okafor</strong><br>Head of Talent, Fernbrook Logistics</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="wrap">
+      <header class="section__head section__head--center">
+        <p class="eyebrow">Pricing</p>
+        <h2>Priced per open role, not per applicant.</h2>
+        <p>Get 10 applicants or 2,000 — the price doesn't change.</p>
+        <div class="billing" role="group" aria-label="Billing period">
+          <button type="button" class="billing__opt is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="billing__opt" data-billing="annual" aria-pressed="false">Annual <span class="billing__save">save 20%</span></button>
+        </div>
+      </header>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="plan__for">For small teams hiring occasionally.</p>
+          <p class="plan__price"><span data-monthly="$149" data-annual="$119">$149</span><small>/ open role / month</small></p>
+          <ul>
+            <li>Up to 3 open roles</li>
+            <li>40 role templates</li>
+            <li>Blind review</li>
+            <li>Email support</li>
+          </ul>
+          <a href="#demo" class="btn btn--ghost btn--block">Start free trial</a>
+        </article>
+
+        <article class="plan plan--featured">
+          <p class="plan__badge">Most teams pick this</p>
+          <h3>Team</h3>
+          <p class="plan__for">For companies hiring every month.</p>
+          <p class="plan__price"><span data-monthly="$119" data-annual="$95">$119</span><small>/ open role / month</small></p>
+          <ul>
+            <li>Unlimited open roles</li>
+            <li>All 120+ templates + custom tasks</li>
+            <li>ATS integrations</li>
+            <li>Adverse-impact reporting</li>
+            <li>Reviewer calibration</li>
+          </ul>
+          <a href="#demo" class="btn btn--block">Start free trial</a>
+        </article>
+
+        <article class="plan">
+          <h3>Enterprise</h3>
+          <p class="plan__for">For high-volume and regulated hiring.</p>
+          <p class="plan__price"><span>Custom</span></p>
+          <ul>
+            <li>Everything in Team</li>
+            <li>SSO &amp; SCIM</li>
+            <li>Data residency options</li>
+            <li>Bias audit reports</li>
+            <li>Dedicated success manager</li>
+          </ul>
+          <a href="#demo" class="btn btn--ghost btn--block">Talk to sales</a>
+        </article>
+      </div>
+      <p class="plans__fine">14-day free trial on every plan. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section--tint">
+    <div class="wrap faq">
+      <header class="section__head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions hiring teams ask us.</h2>
+      </header>
+      <div class="faq__list">
+        <details>
+          <summary>Won't candidates drop off if we ask them to do a task?</summary>
+          <p>Some do — usually those who weren't serious about the role. Tasks are capped at 20 minutes and explained up front, and completion rates average 68%. Candidates consistently rate it above a cold phone screen because they get to show what they can do.</p>
+        </details>
+        <details>
+          <summary>Can candidates just use AI to complete the task?</summary>
+          <p>Tasks are designed around judgment and context from your role, not trivia. Many customers explicitly allow AI tools and score how candidates use them. Tally also flags submissions with signs of copy-paste from known sources for a human to look at.</p>
+        </details>
+        <details>
+          <summary>Does Tally reject candidates automatically?</summary>
+          <p>No. Tally ranks and explains; a person on your team decides who advances and who doesn't. Every candidate can request a human review of their score.</p>
+        </details>
+        <details>
+          <summary>Which roles does it work for?</summary>
+          <p>Engineering, support, sales, operations, finance, design, marketing and most hourly roles. If the job involves work you can describe, we can build a short task for it.</p>
+        </details>
+        <details>
+          <summary>How long does setup take?</summary>
+          <p>Most teams connect their ATS and launch their first role in an afternoon. Our team will help you tune your first rubric on a call.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="demo" class="section cta">
+    <div class="wrap cta__inner">
+      <div>
+        <h2>See your next shortlist before you commit.</h2>
+        <p>Send us one open role. We'll build the task and rubric, and walk you through a sample report in 30 minutes.</p>
+      </div>
+      <form class="cta__form" novalidate>
+        <label for="email" class="visually-hidden">Work email</label>
+        <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+        <button type="submit" class="btn">Book a demo</button>
+        <p class="cta__msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a href="#" class="logo"><span class="logo__mark" aria-hidden="true">||||</span> Tally</a>
+    <nav aria-label="Footer">
+      <a href="#how">Product</a>
+      <a href="#fairness">Trust &amp; compliance</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p>© 2026 Tally Hiring, Inc.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

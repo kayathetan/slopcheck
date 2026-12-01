@@ -1,0 +1,27 @@
+I built the landing page in this folder. Open `index.html` directly; there's no build step. I couldn't take screenshots because this session can't run Chrome, so I haven't checked the page in a browser. Give it a look at desktop and phone widths before using it.
+
+**The brand.** You didn't name a product, so I made one up: **Lowlight**, a warm drink mix you stir into water about 40 minutes before bed. It has glycine, magnesium bisglycinate, L-theanine and tart cherry, and no melatonin. The main pitch is "no foggy mornings."
+
+**The design idea: the page gets darker as you scroll, like a room at bedtime.**
+- Each section is one step darker than the one before. It goes from a pale lilac to a near-black indigo.
+- A small slider in the top bar drops as you scroll down.
+- The headline fades out line by line, like someone falling asleep: "Stir it in. / Drink it warm. / Lights down. / *Out.*" Each line is lighter than the one above it, and the lines appear one after another when the page loads. That's the only animation that runs without you clicking anything, apart from steam rising from the mug.
+- A warm amber, like a bedside lamp, is the only accent colour. I kept it for buttons and the selected price option.
+- The only font is Petrona, a serif, loaded from Google Fonts. Everything is left-aligned.
+
+**Sections, top to bottom:**
+1. **Hero:** the headline, a short description, the "Start a 30-night trial" button, and a drawing of a sachet beside a mug.
+2. **How to take it:** a 9:40, 9:45, 10:20 timeline of the three steps.
+3. **What's in it:** a table of the four ingredients with amounts and what each does, plus a list of what's left out.
+4. **Reviews:** three customer quotes about their first week.
+5. **Price:** $38 a month or $46 for one box, with a 30-night refund. Clicking "Add 30 nights to bag" shows a confirmation, but nothing is actually ordered. Below that are four questions and answers.
+6. **Footer:** the required FDA disclaimer.
+
+The page works on phones and with the keyboard, and the load animation turns off for people who've set their device to reduce motion.
+
+**Placeholders to replace:** the brand name, all copy and prices, and the three reviews (I made them up). The ingredient amounts are typical figures from published studies, but you'd need to confirm any health claims before going live.
+
+Files are in `beauty-supplements/`:
+- index.html
+- styles.css
+- main.js

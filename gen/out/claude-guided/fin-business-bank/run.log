@@ -1,0 +1,17 @@
+I've built the landing page in `fin-business-bank/` as three files: `index.html`, `styles.css` and `script.js`. Opening `index.html` directly works with no build step. I haven't seen it rendered or run it. Screenshot capture and a Node syntax check were both blocked, so I only reviewed the code by reading it. Open it in a browser once before relying on it.
+
+**The concept:** I made up a product called *Keel*, a business account for venture-backed startups. The page centers on runway, the number founders watch most closely.
+
+- **Hero:** a short headline, followed by a dark band you can interact with. Two sliders set cash in the bank and monthly burn. A switch turns treasury yield on or off.
+- **Runway diagram:** it looks like an airfield runway. Each dash is one month of cash, in amber, and the extra months from treasury yield show in moss green. A white marker shows when to start fundraising, six months before the cash runs out.
+- **Readout:** a large months figure and two dates, when the cash runs out and when to start raising, which update as you move the sliders.
+- **The rest of the page:** a list of what the account does, three numbered steps to open an account, every fee in one table, a questions section, an email signup form with clear error messages, and a regulatory disclosure in the footer.
+
+**Visual choices:** the colors come from airfield signage (pale apron grey, dark tarmac, runway amber, moss green) rather than the usual fintech dark-and-neon look. Every amount uses one typeface (Schibsted Grotesk) with evenly spaced digits. The runway band is the one bold element, and everything else is kept plain and left-aligned.
+
+**Quality basics:** the layout adapts down to phone width, keyboard focus is visible, animation is turned off for people who ask for reduced motion, and the diagram has a text description for screen readers.
+
+**Things to know:**
+- The font loads from Google Fonts, so offline the page falls back to Helvetica or Arial.
+- Everything about the business is invented: the name Keel, the partner bank "Harbor National Bank", the 4.12% yield, the fees and the $5M FDIC coverage. Replace it all before real use.
+- The signup form doesn't send anything. It only shows a confirmation message.

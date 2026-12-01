@@ -1,0 +1,24 @@
+I built the landing page in this folder, for a made-up brand called **Nightjar** and its product **Wind-Down**. It opens straight from `index.html` with no build step. I haven't opened it in a browser, and my attempt to syntax-check the JavaScript needed your approval, so it didn't run.
+
+**Files**
+- `index.html`: the page itself
+- `styles.css`: all the styling
+- `script.js`: small amount of plain JavaScript for the interactive parts
+
+**Look and feel:** deep night-blue sections alternate with a warm paper colour, with amber "lamplight" as the accent. Headings use a serif font (Fraunces) and body text a sans-serif (Instrument Sans). The bottle and capsule pictures are drawn in code, so there are no image files.
+
+**Sections**
+1. **Opening:** headline "Turn the lights down on the *whole* day.", a drawn bottle with a soft glow, and a small "9:30pm · take two" card.
+2. **Standards strip:** low 0.5 mg melatonin dose, every dose on the label, batch-tested.
+3. **The ritual:** a timeline from 9:30 to 6:45 showing that it's taken an hour before bed.
+4. **What's inside:** four ingredients with their doses. A switch between Original and Melatonin-free swaps melatonin for lemon balm.
+5. **Shop:** choose a formula and either a subscription ($28) or one bottle ($35). The button price updates, the formula stays in step with the switch above, and adding to the bag updates the bag count in the top bar.
+6. **Reviews:** three customer quotes.
+7. **FAQ**, a closing call to action, then a footer with a newsletter sign-up and the standard FDA disclaimer.
+
+It works on phones and tablets, the switches can be used from the keyboard, and the glow animation stops for people who have reduced motion turned on.
+
+**Before you use it:**
+- **Made-up content:** the brand name, the three reviews, the prices and the `hello@nightjar.example` address are all placeholders. Replace the reviews with real ones before anything goes live.
+- **Health claims:** I kept the wording cautious and added the FDA disclaimer. Product copy for supplements should still get a regulatory check.
+- **Offline:** the fonts load from Google Fonts, so without internet the page falls back to Georgia and the system sans-serif.

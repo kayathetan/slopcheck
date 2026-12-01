@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuppence — Invest the change you'd never miss</title>
+  <meta name="description" content="Tuppence rounds up everyday purchases and invests the spare change in a diversified portfolio. Start with £1.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f3d2b'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' text-anchor='middle' fill='%23f4efe4'%3E2%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="logo" aria-label="Tuppence home">
+        <span class="logo__coin" aria-hidden="true">2</span>
+        Tuppence
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#portfolios">Portfolios</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a href="#get" class="btn btn--small">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Micro-investing, without the jargon</p>
+          <h1>Invest the change<br>you'd never <em>miss.</em></h1>
+          <p class="lede">
+            Tuppence rounds up every card purchase to the nearest pound and
+            puts the difference into a diversified portfolio. A £2.60 coffee
+            becomes 40p invested. Quietly, every day.
+          </p>
+          <div class="hero__cta" id="get">
+            <a href="#" class="btn">Download for iOS</a>
+            <a href="#" class="btn btn--ghost">Download for Android</a>
+          </div>
+          <p class="fineprint">Start with £1. Withdraw any time. Capital at risk.</p>
+        </div>
+
+        <aside class="calc" aria-labelledby="calc-title">
+          <div class="calc__head">
+            <h2 id="calc-title">What could your change become?</h2>
+            <p>Drag to match your habits.</p>
+          </div>
+
+          <label class="calc__field">
+            <span>Card purchases per week</span>
+            <output id="out-purchases">15</output>
+            <input id="in-purchases" type="range" min="3" max="40" value="15">
+          </label>
+
+          <label class="calc__field">
+            <span>Round-up multiplier</span>
+            <output id="out-mult">1×</output>
+            <input id="in-mult" type="range" min="1" max="5" value="1">
+          </label>
+
+          <label class="calc__field">
+            <span>Years</span>
+            <output id="out-years">10</output>
+            <input id="in-years" type="range" min="1" max="30" value="10">
+          </label>
+
+          <div class="calc__result">
+            <div>
+              <span class="calc__label">You'd put in</span>
+              <strong id="res-contrib" class="num">£3,900</strong>
+            </div>
+            <div>
+              <span class="calc__label">Could grow to</span>
+              <strong id="res-value" class="num num--big">£5,380</strong>
+            </div>
+          </div>
+
+          <svg class="calc__chart" id="chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <path id="chart-contrib" class="chart__contrib" d=""/>
+            <path id="chart-value" class="chart__value" d=""/>
+          </svg>
+
+          <p class="calc__note">
+            Illustration only. Assumes an average round-up of 50p and a 5% annual
+            return after fees. Returns are not guaranteed and the value of investments
+            can go down as well as up.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RECEIPT / HOW IT WORKS -->
+    <section class="how" id="how">
+      <div class="wrap how__grid">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. Then you forget about it.</h2>
+          <ol class="steps">
+            <li>
+              <span class="steps__n">01</span>
+              <div>
+                <h3>Link a card</h3>
+                <p>Connect your debit card through open banking. We see transaction amounts, never your login.</p>
+              </div>
+            </li>
+            <li>
+              <span class="steps__n">02</span>
+              <div>
+                <h3>Spend as usual</h3>
+                <p>Every purchase is rounded up to the next pound. Set a multiplier if you want to go faster.</p>
+              </div>
+            </li>
+            <li>
+              <span class="steps__n">03</span>
+              <div>
+                <h3>We invest weekly</h3>
+                <p>Every Monday, we sweep the week's round-ups into your chosen portfolio. No minimum.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="receipt" aria-label="Example week of round-ups">
+          <div class="receipt__paper">
+            <p class="receipt__title">TUPPENCE<br><span>week of 23 Nov</span></p>
+            <table>
+              <thead>
+                <tr><th>Purchase</th><th>Spent</th><th>Saved</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Flat white</td><td>£3.20</td><td>£0.80</td></tr>
+                <tr><td>Bus fare</td><td>£1.75</td><td>£0.25</td></tr>
+                <tr><td>Groceries</td><td>£23.41</td><td>£0.59</td></tr>
+                <tr><td>Paperback</td><td>£8.99</td><td>£0.01</td></tr>
+                <tr><td>Lunch</td><td>£6.35</td><td>£0.65</td></tr>
+                <tr><td>Cinema</td><td>£11.50</td><td>£0.50</td></tr>
+                <tr><td>Takeaway</td><td>£17.10</td><td>£0.90</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="2">Invested Monday</td><td>£3.70</td></tr>
+              </tfoot>
+            </table>
+            <p class="receipt__foot">* * * thank you * * *</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PORTFOLIOS -->
+    <section class="portfolios" id="portfolios">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Portfolios</p>
+          <h2>Pick a temperament. We handle the rest.</h2>
+          <p>Each portfolio is built from low-cost index funds and rebalanced automatically. Switch whenever you like, free.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Portfolio risk level">
+          <button role="tab" aria-selected="false" data-p="0">Steady</button>
+          <button role="tab" aria-selected="true" data-p="1">Balanced</button>
+          <button role="tab" aria-selected="false" data-p="2">Adventurous</button>
+        </div>
+
+        <div class="portfolio" role="tabpanel" aria-live="polite">
+          <div class="portfolio__info">
+            <h3 id="p-name">Balanced</h3>
+            <p id="p-desc">An even mix for people investing for five years or more who can sit through the odd wobble.</p>
+            <dl class="portfolio__stats">
+              <div><dt>Risk level</dt><dd id="p-risk">4 / 7</dd></div>
+              <div><dt>Fund costs</dt><dd id="p-ocf">0.14%</dd></div>
+              <div><dt>Holdings</dt><dd id="p-hold">~6,800 companies</dd></div>
+            </dl>
+          </div>
+          <div class="portfolio__alloc">
+            <div class="bar" id="p-bar"></div>
+            <ul class="legend" id="p-legend"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>One flat fee. No percentage skimming.</h2>
+          <p>Small balances get eaten alive by percentage fees. So we don't charge them.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Pocket</h3>
+            <p class="plan__price"><span class="num">£0</span>/month</p>
+            <p class="plan__for">While your balance is under £100.</p>
+            <ul>
+              <li>Round-ups on one card</li>
+              <li>All three portfolios</li>
+              <li>Withdraw any time</li>
+            </ul>
+          </article>
+          <article class="plan plan--main">
+            <p class="plan__tag">Most people</p>
+            <h3>Jar</h3>
+            <p class="plan__price"><span class="num">£1.50</span>/month</p>
+            <p class="plan__for">Once you pass £100. That's it.</p>
+            <ul>
+              <li>Round-ups on up to three cards</li>
+              <li>Multipliers up to 5×</li>
+              <li>Recurring top-ups</li>
+              <li>Stocks &amp; Shares ISA wrapper</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <h3>Family</h3>
+            <p class="plan__price"><span class="num">£3</span>/month</p>
+            <p class="plan__for">Everything in Jar, plus kids.</p>
+            <ul>
+              <li>Junior ISA for up to four children</li>
+              <li>Relatives can gift round-ups</li>
+              <li>Shared goals</li>
+            </ul>
+          </article>
+        </div>
+        <p class="fineprint center">Fund costs (0.12–0.18% a year) are charged by fund providers and are included in fund prices.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__grid">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>The sensible ones.</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>Is my money protected?</summary>
+            <p>Your investments are held in your name by an independent custodian, separate from Tuppence's own money. If we went out of business, your holdings would be returned to you. Eligible investments are also covered by the FSCS up to £85,000. Investment losses from market movements are not covered.</p>
+          </details>
+          <details>
+            <summary>Can I lose money?</summary>
+            <p>Yes. Investing is not saving: prices move, and you could get back less than you put in. That's why we suggest keeping an emergency cash buffer first and investing for at least five years.</p>
+          </details>
+          <details>
+            <summary>How fast can I get my money out?</summary>
+            <p>Withdrawals usually reach your bank in two to four working days, as we need to sell your fund units first. There are no withdrawal fees.</p>
+          </details>
+          <details>
+            <summary>What if I go overdrawn?</summary>
+            <p>Set a safety floor and we'll pause round-ups whenever your current account drops below it. You can also pause manually with one tap.</p>
+          </details>
+          <details>
+            <summary>Can I pick individual shares?</summary>
+            <p>No, on purpose. Tuppence is built for people who want diversified, hands-off investing. If you want to trade single stocks, a traditional broker will suit you better.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta__inner">
+        <h2>Your next coffee could start it.</h2>
+        <a href="#get" class="btn btn--light">Get Tuppence</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a href="#" class="logo logo--light"><span class="logo__coin" aria-hidden="true">2</span>Tuppence</a>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Help</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+      </div>
+      <p class="footer__legal">
+        Capital at risk. The value of your investments can go down as well as up, and you may get back
+        less than you invest. Past performance is not a reliable indicator of future results. Tax treatment
+        depends on your individual circumstances and may change. Tuppence does not provide financial advice;
+        if you are unsure whether investing is right for you, speak to a financial adviser.
+        Tuppence is a fictional product shown for demonstration purposes.
+      </p>
+      <p class="footer__legal">© <span id="year">2026</span> Tuppence.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

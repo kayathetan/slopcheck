@@ -1,0 +1,32 @@
+# Reference cohort: SaaS / developer tools. Curated quality examples, NOT
+# verified high-converters - "credible and well-made" is the claim, nothing more.
+linear.app
+stripe.com
+notion.so
+figma.com
+raycast.com
+resend.com
+posthog.com
+supabase.com
+railway.com
+clerk.com
+cursor.com
+loom.com
+superhuman.com
+pitch.com
+retool.com
+airtable.com
+mercury.com
+attio.com
+cal.com
+framer.com
+arc.net
+craft.do
+readwise.io
+things.app
+granola.ai
+height.app
+tldraw.com
+mintlify.com
+plain.com
+replit.com

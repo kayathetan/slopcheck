@@ -1,0 +1,16 @@
+# Reference cohort: fintech / money. Curated quality examples, NOT verified
+# high-converters.
+ramp.com
+brex.com
+wise.com
+monzo.com
+revolut.com
+robinhood.com
+wealthsimple.com
+public.com
+chime.com
+plaid.com
+up.com.au
+airwallex.com
+pleo.io
+copilot.money

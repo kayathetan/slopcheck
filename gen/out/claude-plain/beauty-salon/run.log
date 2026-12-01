@@ -1,0 +1,17 @@
+I built the site in this folder as three files: `index.html`, `styles.css` and `script.js`. It opens directly from `index.html` with no build step. I haven't opened it in a browser, and the JavaScript syntax check needed permission I didn't have, so nothing has been tested yet.
+
+**What's on the page** (all one page):
+- **Hero:** a short introduction for a made-up salon called "Hollis Hair" on Smith Street, Collingwood, with a simple animated line drawing in place of a photo.
+- **Approach:** three short points: the consultation, finishing cuts dry, and quoting prices up front.
+- **Services and prices:** in AUD including GST, split into three tabs (Cutting, Colour, Treatments & styling). The tabs work with arrow keys too, and there's a note about the patch test new colour clients need.
+- **Team:** four stylists, shown with coloured initials instead of photos.
+- **One client quote.**
+- **Visit:** the address, the tram route, accessibility details and a weekly hours table. The table highlights today and shows "Open now" or "Closed now" based on Melbourne time, wherever the visitor is.
+- **Booking request form:** it checks that required fields are filled in and won't accept past dates or Sundays and Mondays, when the salon is closed. Because there's no server, sending it opens the visitor's email app with the request filled in. If their email app doesn't open, the request goes nowhere, so the page also gives a phone number to call.
+- **Footer:** includes an Acknowledgement of Country.
+
+The layout adjusts for phones, with a collapsible menu below about 760px wide. The fonts (Fraunces and Karla) load from Google Fonts; offline, the page falls back to standard system fonts.
+
+**Before this goes live, replace:**
+- **Made-up details:** the salon name, address, phone `(03) 9000 0000`, email `hello@hollishair.com.au`, stylists, prices and hours. The hours appear in both `index.html` and the `hours` object in `script.js`, so change both.
+- **Placeholder visuals:** the coloured initials could become real staff photos.

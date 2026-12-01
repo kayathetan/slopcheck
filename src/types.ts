@@ -20,6 +20,36 @@ export interface PageFacts {
   gradientTextCount: number;
   elementCount: number;
   webfonts: string[];
+  /** composition facts: hero, badge, cards, accent colour, copy */
+  layout: LayoutFacts;
+}
+
+export interface LayoutFacts {
+  h1Text: string;
+  h1Centered: boolean;
+  h1SizePx: number;
+  h1Gradient: boolean;
+  /** a short fully-rounded pill directly above the H1 */
+  pillAboveH1: boolean;
+  gradientBgCount: number;
+  /** elements with backdrop-filter (glassmorphism) */
+  blurCount: number;
+  lucideIcons: number;
+  svgCount: number;
+  imgInFold: number;
+  cardLike: number;
+  threeColGrids: number;
+  /** hue (0-360) of each saturated button/link background */
+  accentHues: number[];
+  bodyBg: string;
+  sectionCount: number;
+  h2Count: number;
+  emojiHeadings: number;
+  pageHeight: number;
+  /** first 8000 chars of visible text, for copy patterns */
+  text: string;
+  generator: string;
+  scripts: string[];
 }
 
 export type Verdict = 'human' | 'leaning-human' | 'unclear' | 'leaning-generated' | 'generated';

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latchkey — Renters insurance priced by what you actually own</title>
+<meta name="description" content="Tap what's in your apartment, see what it's worth, and cover it from about $9 a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Darker+Grotesque:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <a class="logo" href="#top" aria-label="Latchkey home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="13" r="4" fill="currentColor"/><rect x="14.5" y="15" width="3" height="9" fill="currentColor"/></svg>
+    Latchkey
+  </a>
+  <nav aria-label="Main">
+    <a href="#covered">What's covered</a>
+    <a href="#claims">Claims</a>
+    <a href="#price">Price</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <a class="btn btn-small" href="#quote">Get a quote</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Your stuff is worth more than you think.</h1>
+      <p class="lede">Your landlord's policy covers the building, not your laptop, your couch, or the jacket hanging by the door. Tap what you own and see what it would take to replace it.</p>
+      <div class="tally" aria-live="polite">
+        <div class="tally-row">
+          <span class="tally-label">Cost to replace</span>
+          <span class="tally-value" id="worth">$0</span>
+        </div>
+        <div class="tally-row">
+          <span class="tally-label">Coverage we'd suggest</span>
+          <span class="tally-value" id="coverage">$15,000</span>
+        </div>
+        <div class="tally-row tally-price">
+          <span class="tally-label">Your price</span>
+          <span class="tally-value"><span id="price">$9</span><small>/month</small></span>
+        </div>
+      </div>
+      <a class="btn" href="#quote" id="hero-cta">Get my quote</a>
+      <p class="fineprint">Includes $100,000 in liability. Cancel anytime.</p>
+    </div>
+
+    <div class="plan-wrap">
+      <p class="plan-hint" id="plan-hint">Tap what's in your place</p>
+      <div class="plan" role="group" aria-label="Floor plan: choose what you own">
+        <div class="room room-living">
+          <h2 class="room-name">Living room</h2>
+          <div class="items">
+            <button class="item" aria-pressed="true" data-value="1400">Sofa <span>$1,400</span></button>
+            <button class="item" aria-pressed="true" data-value="900">TV <span>$900</span></button>
+            <button class="item" aria-pressed="false" data-value="600">Speakers <span>$600</span></button>
+            <button class="item" aria-pressed="false" data-value="350">Rug <span>$350</span></button>
+            <button class="item" aria-pressed="false" data-value="500">Game console <span>$500</span></button>
+            <button class="item" aria-pressed="true" data-value="1800">Books &amp; records <span>$1,800</span></button>
+          </div>
+        </div>
+        <div class="room room-kitchen">
+          <h2 class="room-name">Kitchen</h2>
+          <div class="items">
+            <button class="item" aria-pressed="true" data-value="700">Pots &amp; pans <span>$700</span></button>
+            <button class="item" aria-pressed="false" data-value="450">Espresso machine <span>$450</span></button>
+            <button class="item" aria-pressed="true" data-value="400">Dishes <span>$400</span></button>
+            <button class="item" aria-pressed="false" data-value="300">Stand mixer <span>$300</span></button>
+          </div>
+        </div>
+        <div class="room room-bed">
+          <h2 class="room-name">Bedroom</h2>
+          <div class="items">
+            <button class="item" aria-pressed="true" data-value="1600">Bed &amp; mattress <span>$1,600</span></button>
+            <button class="item" aria-pressed="true" data-value="3500">Clothes &amp; shoes <span>$3,500</span></button>
+            <button class="item" aria-pressed="true" data-value="1900">Laptop <span>$1,900</span></button>
+            <button class="item" aria-pressed="false" data-value="1200">Jewelry <span>$1,200</span></button>
+            <button class="item" aria-pressed="false" data-value="800">Desk &amp; chair <span>$800</span></button>
+          </div>
+        </div>
+        <div class="room room-bath">
+          <h2 class="room-name">Bath</h2>
+          <div class="items">
+            <button class="item" aria-pressed="true" data-value="250">Towels <span>$250</span></button>
+            <button class="item" aria-pressed="false" data-value="300">Hair tools <span>$300</span></button>
+          </div>
+        </div>
+        <div class="room room-hall">
+          <h2 class="room-name">Hall</h2>
+          <div class="items">
+            <button class="item" aria-pressed="false" data-value="1100">Bike <span>$1,100</span></button>
+            <button class="item" aria-pressed="true" data-value="600">Coats <span>$600</span></button>
+          </div>
+        </div>
+        <span class="door door-front" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="covered" id="covered">
+    <div class="section-head">
+      <h2>What's covered, in plain words</h2>
+      <p>Every Latchkey policy has the same three parts. You choose how much coverage and your deductible; the rest is the same for everyone.</p>
+    </div>
+    <div class="cover-grid">
+      <div class="cover">
+        <h3>Your belongings</h3>
+        <p>If they're stolen, or damaged by fire, smoke, a burst pipe, or a neighbor's overflowing tub, we pay what it costs to buy them new. That includes things outside your home, like a bike taken from outside the café or a laptop stolen from your car.</p>
+      </div>
+      <div class="cover">
+        <h3>Somewhere to stay</h3>
+        <p>If your apartment can't be lived in after a covered loss, we pay for a hotel or short-term rental, plus the extra you spend on meals, until you can move back in.</p>
+      </div>
+      <div class="cover">
+        <h3>Accidents you cause</h3>
+        <p>If your dog bites a guest or your bathwater ruins the ceiling below, liability coverage pays for their medical bills, the repairs, and your legal costs, up to $100,000.</p>
+      </div>
+    </div>
+    <div class="not-covered">
+      <h3>What isn't covered</h3>
+      <p>Floods and earthquakes need separate policies. We also don't cover wear and tear, pests, or your roommate's things unless they're named on your policy.</p>
+    </div>
+  </section>
+
+  <section class="claims" id="claims">
+    <div class="section-head">
+      <h2>If something happens</h2>
+      <p>Most claims under $2,500 are paid within two days.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Tell us what happened</h3>
+        <p>Open the app, pick what was lost or damaged, and add a photo if you have one. A police report helps with theft.</p>
+      </li>
+      <li>
+        <h3>We review it</h3>
+        <p>An adjuster looks at your claim the same day. If we need anything else, we'll ask in a text, not a phone tree.</p>
+      </li>
+      <li>
+        <h3>You get paid</h3>
+        <p>We send money to your bank account, minus your deductible. Buy the replacement and send the receipt; we pay the rest.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="pricing" id="price">
+    <div class="section-head">
+      <h2>What it costs</h2>
+      <p>Price depends on your ZIP code and how much coverage you choose. These are typical monthly prices with a $500 deductible.</p>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr><th scope="col">Belongings coverage</th><th scope="col">Studio or 1-bed</th><th scope="col">2-bed or larger</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">$15,000</th><td>$9</td><td>$11</td></tr>
+        <tr><th scope="row">$30,000</th><td>$15</td><td>$17</td></tr>
+        <tr><th scope="row">$50,000</th><td>$22</td><td>$25</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">Prices include $100,000 liability and $500 for a hotel per night. Raise your deductible to $1,000 to save about 15%.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <h2>Questions people ask</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>My landlord asked for proof of insurance. How do I send it?</summary>
+        <p>Add your landlord's email when you buy and we'll send them the certificate. You can also download it from the app anytime.</p>
+      </details>
+      <details>
+        <summary>Does it cover my roommate?</summary>
+        <p>Only if you add them to your policy. Adding a roommate costs about $4 a month and covers their things and their liability too.</p>
+      </details>
+      <details>
+        <summary>What's a deductible?</summary>
+        <p>It's the part of a claim you pay yourself. With a $500 deductible and a $1,900 laptop claim, we pay $1,400.</p>
+      </details>
+      <details>
+        <summary>Can I cancel?</summary>
+        <p>Yes, anytime, in the app. We refund any unused days. There's no fee.</p>
+      </details>
+      <details>
+        <summary>Will my price go up if I file a claim?</summary>
+        <p>One claim in three years won't change your price. After that, it may go up at renewal, and we'll tell you by how much 30 days ahead.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="quote-inner">
+      <h2>Get your price in about two minutes</h2>
+      <p>We'll ask for your address, what you own, and when you'd like coverage to start. No phone call.</p>
+      <form class="quote-form" id="quote-form" novalidate>
+        <label for="zip">Your ZIP code</label>
+        <div class="field-row">
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 11216" aria-describedby="zip-msg">
+          <button class="btn btn-tape" type="submit">See my price</button>
+        </div>
+        <p class="form-msg" id="zip-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Latchkey Insurance Agency, LLC. Policies are underwritten by our insurance partners and are not available in every state. Coverage is subject to the terms of your policy. Prices shown are examples, not offers.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnow: read 8 applications, not 340</title>
+  <meta name="description" content="Winnow gives every applicant the same short work sample, has it scored blind against your rubric, and hands you a shortlist with the evidence attached.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="wordmark" href="#" aria-label="Winnow home">winnow</a>
+    <nav aria-label="Main">
+      <a href="#how">How a screen runs</a>
+      <a href="#shortlist">The shortlist</a>
+      <a href="#fair">Candidates</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="link" href="#">Sign in</a>
+      <a class="btn btn-small" href="#start">Start a screen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Read 8 applications, not&nbsp;340.</h1>
+        <p class="lede">Winnow gives every applicant the same 45-minute work sample. Your reviewers score it against your rubric without seeing names. You get a short list of people who can do the job, along with the work that shows it.</p>
+        <div class="actions">
+          <a class="btn" href="#start">Start a screen</a>
+          <a class="btn btn-quiet" href="#shortlist">See a sample shortlist</a>
+        </div>
+        <p class="fineprint">Your first role is free. No card needed.</p>
+      </div>
+
+      <figure class="screen" aria-labelledby="screen-caption">
+        <div class="screen-head">
+          <p id="screen-caption"><strong>Senior Backend Engineer</strong> at Ledgerly, screened in March</p>
+          <button class="replay" type="button" hidden>Replay</button>
+        </div>
+        <div class="field" id="field" role="group" aria-label="Each dot is one applicant"></div>
+        <ol class="funnel" aria-live="polite">
+          <li data-stage="0"><span class="n">340</span> applied</li>
+          <li data-stage="1"><span class="n">212</span> finished the work sample</li>
+          <li data-stage="2"><span class="n">41</span> met the rubric bar</li>
+          <li data-stage="3"><span class="n">8</span> recommended by the review panel</li>
+        </ol>
+        <div class="pick" id="pick" aria-live="polite">
+          <p class="pick-empty">Select a blue dot to see why that candidate made the list.</p>
+        </div>
+      </figure>
+    </section>
+
+    <!-- How -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How a screen runs</h2>
+        <p>Most roles go from posting to shortlist in about a week. You spend about an hour of that week on setup.</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <p class="when">Day 1</p>
+          <h3>Write the rubric</h3>
+          <p>Choose a work sample from our library or write your own. Then decide what good looks like, criterion by criterion, before you see a single applicant.</p>
+        </li>
+        <li>
+          <p class="when">Days 1–5</p>
+          <h3>Applicants do the work</h3>
+          <p>Each applicant gets the same task with the same time limit and can do it whenever suits them. There are no CV filters and no keyword matching.</p>
+        </li>
+        <li>
+          <p class="when">Days 3–6</p>
+          <h3>Reviewers score it blind</h3>
+          <p>Two reviewers score each submission against the rubric without seeing names, schools or employers. If their scores differ by more than a point, a third reviewer is brought in.</p>
+        </li>
+        <li>
+          <p class="when">Day 7</p>
+          <h3>You get the shortlist</h3>
+          <p>You get the candidates who cleared your bar, ranked, with every score tied to a passage from their work. Names are shown only after you've read the work.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Shortlist sample -->
+    <section class="sample" id="shortlist" aria-labelledby="sample-title">
+      <div class="section-head">
+        <h2 id="sample-title">What lands on your desk</h2>
+        <p>Each candidate on the shortlist has a single page. Every score comes with the part of their work it was based on, so you can disagree with a reviewer for a concrete reason.</p>
+      </div>
+
+      <article class="sheet" aria-labelledby="cand-name">
+        <header class="sheet-head">
+          <div>
+            <h3 id="cand-name" class="cand-name" data-blind="Candidate 0412" data-name="Amara Okafor">Candidate 0412</h3>
+            <p class="cand-meta">Rank 1 of 8. Submitted in 41 of 45 minutes.</p>
+          </div>
+          <div class="sheet-total">
+            <span class="total-n">15</span><span class="total-of">/16</span>
+          </div>
+        </header>
+
+        <ul class="rubric">
+          <li>
+            <div class="crit">
+              <h4>Finds the actual bottleneck</h4>
+              <meter min="0" max="4" value="4" aria-label="4 out of 4"></meter>
+              <span class="score">4</span>
+            </div>
+            <blockquote>“The p99 spike lines up with the nightly reconciliation job holding a lock on <code>ledger_entries</code>, not with traffic. I'd move the job to a replica before touching the API.”</blockquote>
+          </li>
+          <li>
+            <div class="crit">
+              <h4>Weighs trade-offs out loud</h4>
+              <meter min="0" max="4" value="4" aria-label="4 out of 4"></meter>
+              <span class="score">4</span>
+            </div>
+            <blockquote>“Replica lag means reconciliation could read data that's up to two seconds stale. For an end-of-day job that's fine, but it isn't for the balance endpoint, which is why I left that one alone.”</blockquote>
+          </li>
+          <li>
+            <div class="crit">
+              <h4>Code a teammate could maintain</h4>
+              <meter min="0" max="4" value="3" aria-label="3 out of 4"></meter>
+              <span class="score">3</span>
+            </div>
+            <blockquote>Clear names and a small diff. Reviewer note: the retry logic has no test, but the candidate's README says so and explains why.</blockquote>
+          </li>
+          <li>
+            <div class="crit">
+              <h4>Writes for the reader</h4>
+              <meter min="0" max="4" value="4" aria-label="4 out of 4"></meter>
+              <span class="score">4</span>
+            </div>
+            <blockquote>The README opens with the conclusion, then gives the evidence, then lists what they'd check next. It's readable in under two minutes.</blockquote>
+          </li>
+        </ul>
+
+        <footer class="sheet-foot">
+          <p>Scored by two reviewers, who agreed on every criterion.</p>
+          <button class="btn btn-quiet" type="button" id="reveal" aria-pressed="false">Show name</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Fairness -->
+    <section class="fair" id="fair" aria-labelledby="fair-title">
+      <div class="section-head">
+        <h2 id="fair-title">Fair to the 332 you don't hire</h2>
+        <p>Most applicants hear nothing back. With Winnow, every applicant who submits work gets their rubric scores back, whether or not they're shortlisted.</p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Everyone does the same task</dt>
+          <dd>Every applicant gets the same prompt, the same time limit and the same rubric, so a referral doesn't get a head start.</dd>
+        </div>
+        <div>
+          <dt>Names are hidden until the end</dt>
+          <dd>Reviewers don't see names, photos, schools or employers. You see them only after you've read the work.</dd>
+        </div>
+        <div>
+          <dt>Every applicant hears back</dt>
+          <dd>Within 48 hours of a decision, each applicant gets their score on each criterion and a short reviewer note.</dd>
+        </div>
+        <div>
+          <dt>You can audit every decision</dt>
+          <dd>Export every score, reviewer and timestamp for a role. This helps when someone asks how a decision was made.</dd>
+        </div>
+      </dl>
+      <p class="quote">“We used to spend 31 hours a role reading CVs. Now it's about six, and I trust the shortlist more.”<span>Priya Raman, Head of Engineering at Ledgerly</span></p>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <h2 id="pricing-title">Priced per role, not per applicant</h2>
+        <p>The price doesn't change with the number of applicants. A role with 40 applicants and a role with 900 cost the same.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>One role</h3>
+          <p class="price"><span>$240</span> per role</p>
+          <ul>
+            <li>Unlimited applicants</li>
+            <li>Use your own reviewers, or add ours at $9 per submission</li>
+            <li>Scores sent back to every applicant</li>
+          </ul>
+          <a class="btn btn-quiet" href="#start">Start a screen</a>
+        </div>
+        <div class="plan plan-main">
+          <h3>Team</h3>
+          <p class="price"><span>$1,400</span> a month</p>
+          <ul>
+            <li>Up to 10 open roles at a time</li>
+            <li>Shared rubric library across your company</li>
+            <li>Sync with Greenhouse, Ashby and Lever</li>
+            <li>Audit export and reviewer calibration reports</li>
+          </ul>
+          <a class="btn" href="#start">Start a screen</a>
+        </div>
+      </div>
+      <p class="aside">Hiring for more than 10 roles at once? <a href="#">Talk to us about volume pricing.</a></p>
+    </section>
+
+    <!-- CTA -->
+    <section class="close" id="start" aria-labelledby="close-title">
+      <h2 id="close-title">Your next role is a good place to try it.</h2>
+      <form class="signup" onsubmit="return false;" novalidate>
+        <label for="email">Work email</label>
+        <div class="signup-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          <button class="btn btn-invert" type="submit">Start a screen</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+      <p class="fineprint">Your first role is free. Setup takes about an hour.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="wordmark">winnow</span>
+    <nav aria-label="Footer">
+      <a href="#">Work sample library</a>
+      <a href="#">For candidates</a>
+      <a href="#">Security</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <p>© 2026 Winnow Labs</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+I've built the landing page as three files: `index.html`, `styles.css` and `script.js`. It opens straight from `index.html` with no build step; the only thing it loads from the internet is two Google Fonts, and it falls back to system fonts offline. I haven't viewed it in a browser or run the script yet: the screenshot and syntax-check commands needed permissions this session didn't have. Open `index.html` once to check how it looks and that the slider works.
+
+**The concept.** Vitamin C serums go off once they're opened. They turn from pale straw to amber to brown over a few weeks. I invented a brand, **Twofold**, around that problem. It sells four small vials where the vitamin C powder sits in the cap and only mixes with the liquid when you press it, and each vial lasts 21 days.
+
+**What's on the page:**
+- **Interactive hero:** a slider for "days since you started," from day 1 to day 84. It shows a typical 30 ml bottle next to a Twofold vial. As you drag, the bottle darkens to brown and empties, while the vial is replaced with a fresh one every 21 days. The slider's track uses the same oxidation colours, and the caption says it's an illustration, not lab data.
+- **How it works:** three numbered steps (press the cap, shake, use it for three weeks). They're numbered because they really are a sequence.
+- **Formula:** a table of all six ingredients with their percentages and what each one does.
+- **What to expect:** plain notes on what happens over the first days and weeks, and a reminder to use sunscreen.
+- **Buy panel:** a choice between one box at $58 or a box every 12 weeks at $49. The button price updates with the choice, and pressing it shows an "Added to bag" confirmation.
+- **Questions:** four FAQs that expand when clicked, then the footer.
+
+**Design choices:**
+- **Colours:** a cool chalk background with bottle-green text. Pale straw marks fresh serum and brown marks oxidised serum. I avoided the usual orange citrus look.
+- **Fonts:** Young Serif for headings, which has an old-pharmacy feel, and Hanken Grotesk for body text.
+- **Accessibility:** the layout works down to phone width, keyboard focus is visible, the page respects reduced-motion settings, and the form uses proper labels.
+
+The brand name, prices, ingredient amounts, "made in Portugal" and the contact email (`hello@twofold.example`) are all placeholders I made up. Replace them before this goes anywhere real.

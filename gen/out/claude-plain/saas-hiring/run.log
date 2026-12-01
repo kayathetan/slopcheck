@@ -1,0 +1,24 @@
+I built the landing page as three plain files. Open `index.html` directly in a browser; there's no build step and nothing loads from the internet. I haven't opened it in a browser myself, so I haven't checked how it renders or tried the interactive parts.
+
+**Files**
+- `index.html`: the page content.
+- `styles.css`: the styling, including layouts for tablet and phone widths.
+- `script.js`: the few interactive bits.
+
+**Product name:** I named the product "Tally". Its pitch is that it screens applicants with short, role-specific tasks instead of keyword-matching résumés, then gives the hiring team a ranked shortlist with the reasons for each score.
+
+**Page sections, in order**
+1. **Top bar:** stays visible while scrolling and collapses into a "Menu" button on phones.
+2. **Opening section:** headline "Read 40 work samples, not 400 résumés." next to a mock candidate report showing scores per criterion, a quoted line from the candidate's work, and an "Advance to interview" button you can click.
+3. **Results strip:** four headline numbers.
+4. **How it works:** three numbered steps.
+5. **The evidence:** a side-by-side comparison of a résumé keyword filter and Tally's scored work sample.
+6. **Fairness & compliance:** six points, including hiding names until a candidate is advanced, reporting on pass rates by group, third-party bias audits, and a person making every decision.
+7. **Customer quote.**
+8. **Pricing:** three plans charged per open role, with a monthly/annual switch that updates the prices.
+9. **FAQ:** expandable questions that work without any script.
+10. **Demo sign-up form:** checks the email address and shows a confirmation, but there's no backend, so nothing is actually sent anywhere.
+
+**Look:** off-white background, dark text and one deep-green accent. It uses fonts already on the computer, so nothing needs downloading. Keyboard focus is clearly outlined, and animations are switched off for visitors who ask their system to reduce motion.
+
+**Before using it publicly:** the statistics, the customer quote and the company "Fernbrook Logistics" are all made up. The integrations, certifications (SOC 2, NYC Local Law 144, EU AI Act) and prices are placeholders too. Replace them with real ones first.

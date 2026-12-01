@@ -1,0 +1,21 @@
+I built a landing page for a made-up wallet called **Keel** in `fin-crypto/`. Open `index.html` directly; there's no build step and nothing to install. I haven't opened it in a browser, and the JavaScript syntax check needed a permission that wasn't granted, so nothing has been tested yet. Please give it a quick look.
+
+**Files**
+- `index.html`: the page itself.
+- `styles.css`: cream paper background, dark green and a red-orange accent. It uses system serif, sans and mono fonts, so it needs no internet connection.
+- `script.js`: about 80 lines of plain JavaScript for the interactive parts.
+
+**Sections**
+1. **Hero:** "Know exactly what you're signing." Beside it is a phone mockup built in CSS, showing a balance, three coins and a plain-English summary of a transaction. The eye icon hides and shows the balance.
+2. **Supported networks:** a strip listing BTC, ETH, Solana, the major add-on networks and Ledger/Trezor.
+3. **Signing:** a side-by-side of a confusing raw approval request versus Keel's plain-English warning, then three short feature notes.
+4. **Recovery:** your wallet is split into three backup pieces and any two restore it. Clicking two of the three cards shows the wallet being restored.
+5. **Fees:** a fee table plus a swap calculator. You set the amount with a text box or slider, and it compares Keel's 0.35% fee with a typical 0.875%.
+6. **"What we won't do":** four commitments.
+7. **FAQ:** five questions that expand and collapse, with no JavaScript needed.
+8. **Download:** iPhone / Android / Desktop tabs that change the button text and the note under it.
+9. **Footer:** links and a risk disclaimer.
+
+On phones and narrow screens the layout drops to a single column and the nav links are hidden. It includes keyboard focus outlines, a skip-to-content link, and turns off animation for people who've asked their system to reduce motion.
+
+**Placeholders to replace:** the name Keel, the fee numbers, the OS requirements and the audit claims are all invented. Every download and footer link points to `#`.

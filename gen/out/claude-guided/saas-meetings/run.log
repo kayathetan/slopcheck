@@ -1,0 +1,21 @@
+I built the landing page in this folder as `index.html`, `styles.css` and `script.js`. Opening `index.html` directly should be all it needs, with no build step. I haven't seen it rendered: running headless Chrome for screenshots and running `node --check` on the script both needed permission this session, so I couldn't do either. I reviewed the code by reading it instead, so it's worth opening the page once in a browser.
+
+**The idea:** I named the product *Afterword*. It's built around the real problem for remote teams: the meeting time that suits half the team is the middle of the night for the other half. The page shows that instead of "AI notes for everyone."
+
+- **Opening section:** two headline lines, each starting with a small clock: "17:00 The call ends in Lisbon." / "08:00 Manila reads what was decided over breakfast." Next to it is a realistic example of the meeting notes. On page load, yellow highlighter sweeps across the decisions. That's the only animation that plays without user input.
+- **Time-zone slider:** the main interactive piece, on a dark navy band. You move the meeting time and five teammates (Denver to Manila) update. It shows who is inside their working hours and joins the call, and for everyone else, when their notes arrive at 08:00 local time. A summary sentence underneath updates too.
+- **Where the notes come from:** a transcript sits beside the notes made from it. Hovering, tabbing to or clicking a note highlights the transcript lines it came from. One remark that nobody agreed to is deliberately left out of the notes, to show what doesn't get written up.
+- **Rest of the page:** the tools it works with, written as a plain list with no logos; a privacy section; three pricing plans with Team in the middle; FAQ items that open and close; a closing call to action.
+
+**Design choices:**
+- **Colors:** cool blue-grey paper, navy ink, and highlighter yellow for the meaning of "this matters." I deliberately avoided the cream-and-terracotta and near-black-with-neon looks common on generated pages.
+- **Typefaces:** Familjen Grotesk for the interface, and Newsreader (a serif) for anything that's notes or transcript, so they read as a document.
+- **Avoided on purpose:** all-caps labels, numbered markers on content that isn't a sequence, and a grid of identical feature cards.
+
+**Also checked:**
+- **Phones:** the layout collapses down to phone width.
+- **Keyboard:** focus outlines are visible, including on dark sections.
+- **Reduced motion:** turning it on in system settings stops the highlighter animation and transitions.
+- **Screen readers:** the time-zone slider reads out the meeting time, and its results are announced when they change.
+
+The fonts load from Google Fonts, so the page needs an internet connection to look as intended. Offline, it falls back to system fonts.

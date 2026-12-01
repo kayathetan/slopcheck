@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollis Hair — Colour &amp; Cutting, Collingwood, Melbourne</title>
+  <meta name="description" content="Hollis Hair is a small, appointment-led hair salon on Smith Street, Collingwood. Precision cuts, lived-in colour and honest advice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo" aria-label="Hollis Hair, home">Hollis<span>Hair</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#visit">Visit</a>
+        <a href="#book" class="nav-cta">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Smith Street, Collingwood · Since 2014</p>
+          <h1>Haircuts that still look good <em>in week six.</em></h1>
+          <p class="lede">We're a six-chair salon that cuts for the way your hair actually falls — not just how it looks under the blow-dryer. Unhurried appointments, colour that grows out softly, and straight answers about what will work.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-solid">Request an appointment</a>
+            <a href="#services" class="btn btn-line">See prices</a>
+          </div>
+        </div>
+        <figure class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 500" class="strands">
+            <path d="M60 0 C 90 140, 20 260, 110 500" />
+            <path d="M110 0 C 150 160, 60 280, 170 500" />
+            <path d="M160 0 C 200 150, 120 300, 230 500" />
+            <path d="M210 0 C 250 170, 170 290, 290 500" />
+            <path d="M260 0 C 300 150, 230 310, 340 500" />
+            <path d="M310 0 C 350 160, 280 300, 390 500" />
+          </svg>
+          <figcaption class="hero-tag">
+            <strong>Next free chair</strong>
+            <span id="next-slot">Ask us — we keep gaps for walk-ins on Wednesdays.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="approach">
+      <div class="wrap approach-grid">
+        <div>
+          <span class="num">01</span>
+          <h2>A proper consult, every time</h2>
+          <p>Ten minutes before the scissors come out, talking through how you style it, how often you'll come back, and what your hair has been through.</p>
+        </div>
+        <div>
+          <span class="num">02</span>
+          <h2>Dry-cut finishing</h2>
+          <p>Curls, cowlicks and fine hair get refined dry, so the shape you leave with is the one you'll see at home.</p>
+        </div>
+        <div>
+          <span class="num">03</span>
+          <h2>Prices on the wall</h2>
+          <p>Every quote is given before we start. If a colour needs more product or time, we tell you first — no surprises at the counter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Services &amp; prices</p>
+          <h2 class="section-title">The menu</h2>
+          <p class="section-note">Prices in AUD and include GST. "From" prices vary with length, density and stylist level — we'll confirm at your consult.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Service categories">
+          <button role="tab" aria-selected="true" aria-controls="tab-cut" id="t-cut">Cutting</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-colour" id="t-colour" tabindex="-1">Colour</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-care" id="t-care" tabindex="-1">Treatments &amp; styling</button>
+        </div>
+
+        <div class="menu" id="tab-cut" role="tabpanel" aria-labelledby="t-cut">
+          <dl>
+            <div class="item"><dt>Restyle cut &amp; blow-dry <small>Big change, longer consult · 75 min</small></dt><dd>from $125</dd></div>
+            <div class="item"><dt>Cut &amp; blow-dry <small>Maintaining your shape · 60 min</small></dt><dd>from $98</dd></div>
+            <div class="item"><dt>Short cut <small>Crops, pixies, clipper work · 45 min</small></dt><dd>from $72</dd></div>
+            <div class="item"><dt>Curly cut <small>Dry-cut, curl-by-curl, includes diffuse · 90 min</small></dt><dd>from $140</dd></div>
+            <div class="item"><dt>Fringe tidy <small>Between appointments · 15 min</small></dt><dd>$20</dd></div>
+            <div class="item"><dt>Kids (under 12) <small>20 min</small></dt><dd>$40</dd></div>
+          </dl>
+        </div>
+
+        <div class="menu" id="tab-colour" role="tabpanel" aria-labelledby="t-colour" hidden>
+          <dl>
+            <div class="item"><dt>Balayage <small>Hand-painted, includes toner &amp; blow-dry · 3 hrs</small></dt><dd>from $320</dd></div>
+            <div class="item"><dt>Half head foils <small>Includes toner · 2 hrs</small></dt><dd>from $190</dd></div>
+            <div class="item"><dt>Full head foils <small>Includes toner · 2.5 hrs</small></dt><dd>from $250</dd></div>
+            <div class="item"><dt>Root touch-up <small>Up to 2 cm regrowth · 75 min</small></dt><dd>from $105</dd></div>
+            <div class="item"><dt>Gloss &amp; tone <small>Refresh between colours · 45 min</small></dt><dd>$85</dd></div>
+            <div class="item"><dt>Colour correction <small>Consult required first</small></dt><dd>by quote</dd></div>
+          </dl>
+          <p class="menu-note">New colour clients need a patch test at least 48 hours before their appointment. It's free and takes five minutes — drop in any time we're open.</p>
+        </div>
+
+        <div class="menu" id="tab-care" role="tabpanel" aria-labelledby="t-care" hidden>
+          <dl>
+            <div class="item"><dt>Bond repair treatment <small>Add to any service · 20 min</small></dt><dd>$45</dd></div>
+            <div class="item"><dt>Scalp detox &amp; massage <small>30 min</small></dt><dd>$60</dd></div>
+            <div class="item"><dt>Blow-dry <small>Smooth or textured · 40 min</small></dt><dd>from $65</dd></div>
+            <div class="item"><dt>Up-style <small>Events &amp; weddings · 60 min</small></dt><dd>from $120</dd></div>
+            <div class="item"><dt>Bridal trial <small>Includes notes &amp; photos for the day</small></dt><dd>$150</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">The team</p>
+          <h2 class="section-title">Who'll be behind the chair</h2>
+        </header>
+        <ul class="team-grid">
+          <li class="person">
+            <div class="portrait p1" aria-hidden="true"><span>NH</span></div>
+            <h3>Nell Hollis</h3>
+            <p class="role">Owner · Senior stylist</p>
+            <p>Twenty years cutting in Melbourne and London. Known for heavy, blunt bobs and convincing people to grow out their layers.</p>
+          </li>
+          <li class="person">
+            <div class="portrait p2" aria-hidden="true"><span>DA</span></div>
+            <h3>Dimitri Andreou</h3>
+            <p class="role">Colour director</p>
+            <p>Blondes, coppers and corrections. Will happily talk you out of bleach if your hair isn't ready for it.</p>
+          </li>
+          <li class="person">
+            <div class="portrait p3" aria-hidden="true"><span>TW</span></div>
+            <h3>Tahlia Walker</h3>
+            <p class="role">Stylist · Curl specialist</p>
+            <p>Trained in dry-cutting for curly and coily hair. Bring your hair as you normally wear it — no need to wash.</p>
+          </li>
+          <li class="person">
+            <div class="portrait p4" aria-hidden="true"><span>MO</span></div>
+            <h3>Min-jun Oh</h3>
+            <p class="role">Stylist</p>
+            <p>Short hair, fades and textured crops. Quick, precise, and good company if you'd rather not chat.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote">
+      <div class="wrap">
+        <blockquote>
+          <p>"First salon where I've been asked how I actually do my hair in the morning. The cut has grown out better than any I've had."</p>
+          <cite>— Client, Fitzroy North</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 class="section-title">Find us</h2>
+          <address>
+            Hollis Hair<br>
+            214 Smith Street<br>
+            Collingwood VIC 3066
+          </address>
+          <p class="contact">
+            <a href="tel:+61390000000">(03) 9000 0000</a><br>
+            <a href="mailto:hello@hollishair.com.au">hello@hollishair.com.au</a>
+          </p>
+          <p class="getting-here"><strong>Getting here:</strong> Tram 86 to stop 20 (Smith St/Johnston St). Two-hour street parking on side streets; bike hoops out front. Step-free entry.</p>
+        </div>
+        <div>
+          <h3 class="hours-title">Opening hours <span id="open-status" class="status"></span></h3>
+          <table class="hours">
+            <tbody>
+              <tr data-day="1"><th>Monday</th><td>Closed</td></tr>
+              <tr data-day="2"><th>Tuesday</th><td>9:00 – 5:30</td></tr>
+              <tr data-day="3"><th>Wednesday</th><td>9:00 – 5:30</td></tr>
+              <tr data-day="4"><th>Thursday</th><td>10:00 – 8:00</td></tr>
+              <tr data-day="5"><th>Friday</th><td>9:00 – 6:00</td></tr>
+              <tr data-day="6"><th>Saturday</th><td>8:30 – 4:00</td></tr>
+              <tr data-day="0"><th>Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Closed public holidays. Late nights on Thursdays are popular — book a week or two ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="book" id="book">
+      <div class="wrap book-grid">
+        <div class="book-intro">
+          <p class="eyebrow">Book</p>
+          <h2 class="section-title">Request an appointment</h2>
+          <p>Tell us what you're after and when suits. We'll reply within one business day to confirm a time — nothing is booked until you hear back from us.</p>
+          <p class="small">Need to cancel? Give us 24 hours' notice and there's no charge. Late cancellations and no-shows may be charged 50% of the booked service.</p>
+        </div>
+
+        <form class="book-form" id="book-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="">Choose one…</option>
+                <option>Cut &amp; blow-dry</option>
+                <option>Restyle cut</option>
+                <option>Short cut</option>
+                <option>Curly cut</option>
+                <option>Balayage</option>
+                <option>Foils</option>
+                <option>Root touch-up</option>
+                <option>Gloss &amp; tone</option>
+                <option>Colour correction consult</option>
+                <option>Treatment / blow-dry</option>
+                <option>Event or bridal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stylist">Stylist</label>
+              <select id="stylist" name="stylist">
+                <option>No preference</option>
+                <option>Nell</option>
+                <option>Dimitri</option>
+                <option>Tahlia</option>
+                <option>Min-jun</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <fieldset class="field">
+            <legend>Time of day</legend>
+            <div class="chips">
+              <label><input type="radio" name="time" value="Morning" checked> Morning</label>
+              <label><input type="radio" name="time" value="Afternoon"> Afternoon</label>
+              <label><input type="radio" name="time" value="Evening (Thu)"> Thu evening</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="notes">Anything we should know? <span class="opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="e.g. growing out a fringe, last coloured in March"></textarea>
+          </div>
+          <button class="btn btn-solid" type="submit">Send request</button>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="logo">Hollis<span>Hair</span></p>
+      <p>214 Smith Street, Collingwood VIC 3066 · <a href="tel:+61390000000">(03) 9000 0000</a></p>
+      <p class="small">We acknowledge the Wurundjeri Woi-wurrung people of the Kulin Nation, the Traditional Owners of the land on which we work.</p>
+      <p class="small">© <span id="year">2026</span> Hollis Hair</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

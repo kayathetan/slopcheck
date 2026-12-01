@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steady — API uptime monitoring</title>
+  <meta name="description" content="Steady checks your API endpoints every 30 seconds from 12 regions and pages the right person when one fails.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav wrap">
+    <a class="brand" href="#" aria-label="Steady home">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <rect x="2" y="12" width="4" height="8" rx="1" fill="currentColor"/>
+        <rect x="8" y="8" width="4" height="12" rx="1" fill="currentColor"/>
+        <rect x="14" y="10" width="4" height="10" rx="1" fill="currentColor"/>
+        <rect x="20" y="6" width="4" height="14" rx="1" fill="var(--up)"/>
+      </svg>
+      Steady
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#checks">How checks work</a></li>
+        <li><a href="#alerts">Alerts</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="link-quiet">Sign in</a>
+      <a href="#start" class="btn btn-small">Start monitoring</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <h1>Every endpoint, checked every&nbsp;30&nbsp;seconds, from twelve regions.</h1>
+      <div class="hero-sub">
+        <p>Steady sends real requests to your API, measures how long each step takes, and pages whoever is on call the moment a check fails from more than one place.</p>
+        <div class="hero-cta">
+          <a href="#start" class="btn">Start monitoring free</a>
+          <a href="#checks" class="btn btn-ghost">See what we measure</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-wrap wrap" aria-label="Live example of monitored endpoints">
+      <div class="board" id="board">
+        <div class="board-head">
+          <span class="board-title">api.northwind.dev</span>
+          <span class="board-meta"><span class="live-dot" aria-hidden="true"></span> Last 90 checks per endpoint. Bar height is response time.</span>
+        </div>
+        <div class="rows" id="rows"><!-- filled by app.js --></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw up"></i>Passed</span>
+          <span><i class="sw slow"></i>Slower than your threshold</span>
+          <span><i class="sw down"></i>Failed</span>
+        </div>
+      </div>
+      <p class="board-note">An example dashboard. Hover or tap any bar to read that check.</p>
+    </section>
+
+    <!-- WATERFALL -->
+    <section class="checks wrap" id="checks">
+      <div class="section-intro">
+        <h2>A check is more than a ping.</h2>
+        <p>Each request is timed phase by phase, so when latency creeps up you can see whether it's DNS, the TLS handshake, or your own code. Then the response is tested against the assertions you wrote.</p>
+      </div>
+
+      <figure class="waterfall">
+        <figcaption>
+          <code>POST /v1/charges</code> from Frankfurt, 214&nbsp;ms total
+        </figcaption>
+        <ol class="phases">
+          <li style="--start:0;  --len:9">  <span class="ph-name">DNS lookup</span><span class="ph-bar"></span><span class="ph-ms">19 ms</span></li>
+          <li style="--start:9;  --len:12"> <span class="ph-name">TCP connect</span><span class="ph-bar"></span><span class="ph-ms">26 ms</span></li>
+          <li style="--start:21; --len:17"> <span class="ph-name">TLS handshake</span><span class="ph-bar"></span><span class="ph-ms">36 ms</span></li>
+          <li style="--start:38; --len:55" class="hot"><span class="ph-name">Waiting for first byte</span><span class="ph-bar"></span><span class="ph-ms">118 ms</span></li>
+          <li style="--start:93; --len:7">  <span class="ph-name">Body download</span><span class="ph-bar"></span><span class="ph-ms">15 ms</span></li>
+        </ol>
+        <ul class="asserts">
+          <li class="pass"><span aria-hidden="true">✓</span> status is <code>201</code></li>
+          <li class="pass"><span aria-hidden="true">✓</span> <code>$.charge.status</code> equals <code>"pending"</code></li>
+          <li class="pass"><span aria-hidden="true">✓</span> response under <code>400 ms</code></li>
+          <li class="pass"><span aria-hidden="true">✓</span> certificate valid for 61 more days</li>
+        </ul>
+      </figure>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="alerts wrap" id="alerts">
+      <div class="section-intro">
+        <h2>One failure is noise. Three regions agreeing is an incident.</h2>
+        <p>Steady retries from other regions before it wakes anyone up. You get fewer alerts, and every one of them is real.</p>
+      </div>
+
+      <ol class="timeline" aria-label="Example incident timeline">
+        <li class="t-down">
+          <time>14:02:31</time>
+          <div><strong>Check failed from Frankfurt.</strong> <code>GET /v1/orders</code> returned <code>503</code> after 30.0&nbsp;s.</div>
+        </li>
+        <li class="t-down">
+          <time>14:02:36</time>
+          <div><strong>Confirmed from Virginia and Singapore.</strong> Incident opened.</div>
+        </li>
+        <li class="t-page">
+          <time>14:02:37</time>
+          <div><strong>Paged Priya Raman</strong>, on call for Payments, by phone and in <span class="tag">#payments-oncall</span>.</div>
+        </li>
+        <li class="t-page">
+          <time>14:02:38</time>
+          <div><strong>Status page updated:</strong> “Orders API is returning errors. We're investigating.”</div>
+        </li>
+        <li class="t-up">
+          <time>14:11:04</time>
+          <div><strong>Passing from all twelve regions.</strong> Incident closed after 8&nbsp;min&nbsp;33&nbsp;s. Timeline saved for your postmortem.</div>
+        </li>
+      </ol>
+
+      <ul class="integrations" aria-label="Alert destinations">
+        <li>Slack</li><li>PagerDuty</li><li>Opsgenie</li><li>Microsoft Teams</li><li>SMS and phone</li><li>Email</li><li>Webhooks</li>
+      </ul>
+    </section>
+
+    <!-- CONFIG AS CODE -->
+    <section class="code wrap" id="code">
+      <div class="section-intro">
+        <h2>Monitors live in your repo.</h2>
+        <p>Describe checks in a YAML file next to the service they test. Steady applies changes on every deploy, so a new endpoint gets monitored in the same pull request that ships it.</p>
+        <p class="cli"><code>npx steady apply</code></p>
+      </div>
+      <pre class="codeblock" aria-label="Example steady.yml"><code><span class="c"># steady.yml</span>
+<span class="k">monitor</span>: create-charge
+<span class="k">request</span>:
+  <span class="k">method</span>: POST
+  <span class="k">url</span>: https://api.northwind.dev/v1/charges
+  <span class="k">headers</span>:
+    <span class="k">Authorization</span>: Bearer <span class="s">${{ secrets.TEST_KEY }}</span>
+  <span class="k">body</span>: { <span class="k">amount</span>: 100, <span class="k">currency</span>: <span class="s">"eur"</span> }
+<span class="k">every</span>: 30s
+<span class="k">regions</span>: [fra, iad, sin, gru, syd]
+<span class="k">expect</span>:
+  - <span class="k">status</span>: 201
+  - <span class="k">json</span>: { <span class="k">path</span>: $.charge.status, <span class="k">equals</span>: <span class="s">pending</span> }
+  - <span class="k">latency_under</span>: 400ms
+<span class="k">alert</span>:
+  <span class="k">confirm_from</span>: 3 regions
+  <span class="k">page</span>: payments-oncall</code></pre>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing wrap" id="pricing">
+      <div class="section-intro">
+        <h2>Priced by monitor, not by seat.</h2>
+        <p>Invite your whole team. Every plan includes all twelve regions, status pages, and the CLI.</p>
+      </div>
+      <table class="plans">
+        <caption class="visually-hidden">Plan comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Feature</span></th>
+            <th scope="col">Hobby<span class="price">Free</span></th>
+            <th scope="col" class="featured">Team<span class="price">$29<small> / month</small></span></th>
+            <th scope="col">Scale<span class="price">$149<small> / month</small></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Monitors</th><td>10</td><td class="featured">75</td><td>500</td></tr>
+          <tr><th scope="row">Shortest interval</th><td>3 min</td><td class="featured">30 s</td><td>10 s</td></tr>
+          <tr><th scope="row">History kept</th><td>7 days</td><td class="featured">1 year</td><td>3 years</td></tr>
+          <tr><th scope="row">Phone and SMS alerts</th><td>—</td><td class="featured">100 / month</td><td>Unlimited</td></tr>
+          <tr><th scope="row">On-call schedules</th><td>—</td><td class="featured">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">SSO and audit log</th><td>—</td><td class="featured">—</td><td>Yes</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td><a href="#start" class="btn btn-ghost btn-small">Start free</a></td>
+            <td class="featured"><a href="#start" class="btn btn-small">Start 14-day trial</a></td>
+            <td><a href="#" class="btn btn-ghost btn-small">Talk to us</a></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- CTA -->
+    <section class="final wrap" id="start">
+      <h2>Add your first endpoint. It takes about a minute.</h2>
+      <form class="signup" onsubmit="event.preventDefault(); this.classList.add('sent'); this.querySelector('output').textContent = 'Check your inbox for a sign-in link.';">
+        <label for="email" class="visually-hidden">Work email</label>
+        <input id="email" type="email" required placeholder="you@company.com" autocomplete="email">
+        <button class="btn" type="submit">Start monitoring free</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p class="fine">No card needed. Ten monitors free, for as long as you like.</p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span class="brand brand-small">Steady</span>
+    <ul>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Status</a></li>
+      <li><a href="#">Changelog</a></li>
+      <li><a href="#">Security</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <span class="fine">Our own status page has been green for 412 days.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

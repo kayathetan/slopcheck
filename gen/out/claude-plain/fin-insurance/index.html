@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyring — Renters insurance that covers what's actually in your apartment</title>
+  <meta name="description" content="Renters insurance from about $11 a month. Covers your belongings, your liability, and a hotel if your place becomes unlivable. Quote in two minutes.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <a class="logo" href="#top" aria-label="Keyring home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13.5 13.5 L23 23 M19 19 l2.5 -2.5 M16.5 16.5 l2 -2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Keyring
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#covered">What's covered</a>
+    <a href="#tally">Count your stuff</a>
+    <a href="#claims">Claims</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-small" href="#quote">Get a quote</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Renters insurance · Available in 46 states</p>
+      <h1>Your landlord's policy covers the building. <em>Not your couch.</em></h1>
+      <p class="lede">Keyring covers the things you own, the accidents you cause, and a place to sleep if a fire or burst pipe puts your apartment out of commission. Most renters pay between $9 and $16 a month.</p>
+      <ul class="hero-facts">
+        <li><strong>2 min</strong> to a real price, no phone call</li>
+        <li><strong>Monthly</strong> billing, cancel anytime, prorated refund</li>
+        <li><strong>48 hrs</strong> median time to pay a straightforward claim</li>
+      </ul>
+    </div>
+
+    <form class="quote" id="quote" aria-labelledby="quote-title" novalidate>
+      <div class="quote-head">
+        <h2 id="quote-title">Estimate your price</h2>
+        <span class="tag">No signup</span>
+      </div>
+
+      <label class="field">
+        <span>ZIP code</span>
+        <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 60614" autocomplete="postal-code">
+      </label>
+
+      <div class="field">
+        <div class="field-row">
+          <label for="property">Your belongings</label>
+          <output id="propertyOut" for="property">$25,000</output>
+        </div>
+        <input id="property" type="range" min="10000" max="100000" step="5000" value="25000">
+        <small>Not sure? <a href="#tally">Add it up below</a> — most one-bedrooms land between $20k and $35k.</small>
+      </div>
+
+      <fieldset class="field">
+        <legend>Liability</legend>
+        <div class="segmented">
+          <label><input type="radio" name="liability" value="100000" checked><span>$100k</span></label>
+          <label><input type="radio" name="liability" value="300000"><span>$300k</span></label>
+          <label><input type="radio" name="liability" value="500000"><span>$500k</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Deductible</legend>
+        <div class="segmented">
+          <label><input type="radio" name="deductible" value="250"><span>$250</span></label>
+          <label><input type="radio" name="deductible" value="500" checked><span>$500</span></label>
+          <label><input type="radio" name="deductible" value="1000"><span>$1,000</span></label>
+        </div>
+      </fieldset>
+
+      <div class="price" aria-live="polite">
+        <div>
+          <span class="price-label">Estimated</span>
+          <span class="price-num"><span id="priceMonthly">$12</span><small>/mo</small></span>
+        </div>
+        <span class="price-year" id="priceYearly">or $131/yr paid upfront</span>
+      </div>
+
+      <button class="btn btn-block" type="submit">See my exact price →</button>
+      <p class="fineprint" id="quoteNote">Estimate only. Your final price depends on your address, building type, and claims history.</p>
+    </form>
+  </section>
+
+  <!-- STRIP -->
+  <section class="strip" aria-label="At a glance">
+    <p><span>1 in 15</span> rental units has a property claim each year</p>
+    <p><span>$0</span> fee to cancel or change coverage</p>
+    <p><span>A+</span> AM Best rating from our underwriter</p>
+  </section>
+
+  <!-- COVERED -->
+  <section class="covered" id="covered">
+    <div class="section-head">
+      <p class="kicker">What's covered</p>
+      <h2>Three things a policy actually does</h2>
+    </div>
+
+    <div class="cover-grid">
+      <article class="cover-card">
+        <span class="num">01</span>
+        <h3>Your stuff</h3>
+        <p>Furniture, clothes, laptop, bike, kitchen gear — at <strong>replacement cost</strong>, meaning we pay for a new one, not what your four-year-old sofa would sell for.</p>
+        <p class="eg">Covers it at home, in your car, in a storage unit, or in your bag on vacation.</p>
+      </article>
+      <article class="cover-card">
+        <span class="num">02</span>
+        <h3>Your liability</h3>
+        <p>If your bathtub overflows into the unit below, or a guest trips on your rug and needs stitches, we cover their damages and your legal defense.</p>
+        <p class="eg">Includes accidental damage to your landlord's property — the thing most security deposits don't stretch to.</p>
+      </article>
+      <article class="cover-card">
+        <span class="num">03</span>
+        <h3>Somewhere to stay</h3>
+        <p>If a covered loss makes your place unlivable, we pay the <strong>extra</strong> cost of living elsewhere: hotel, short-term rental, takeout because you have no kitchen.</p>
+        <p class="eg">Up to 30% of your belongings coverage, with no daily cap.</p>
+      </article>
+    </div>
+
+    <div class="perils">
+      <div>
+        <h3>Covered causes</h3>
+        <ul class="check">
+          <li>Fire and smoke</li>
+          <li>Theft and break-ins</li>
+          <li>Burst pipes and appliance leaks</li>
+          <li>Windstorm and hail</li>
+          <li>Vandalism</li>
+          <li>Power surges</li>
+          <li>Weight of snow or ice</li>
+          <li>Falling objects</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not covered <span class="muted">(we'd rather say it now)</span></h3>
+        <ul class="cross">
+          <li>Floods from outside — needs a separate flood policy</li>
+          <li>Earthquakes — available as an add-on in CA, OR, WA</li>
+          <li>Bed bugs and pest damage</li>
+          <li>Your roommate's belongings, unless they're named on the policy</li>
+          <li>Wear and tear, or things that break on their own</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TALLY -->
+  <section class="tally" id="tally">
+    <div class="section-head">
+      <p class="kicker">Count your stuff</p>
+      <h2>You probably own more than you think</h2>
+      <p>Tick what's in your place. We'll use typical replacement prices to suggest a coverage amount — then send it up to the quote.</p>
+    </div>
+
+    <div class="tally-wrap">
+      <div class="tally-list" id="tallyList" role="group" aria-label="Belongings"></div>
+
+      <aside class="receipt" aria-live="polite">
+        <p class="receipt-title">Replacement estimate</p>
+        <ol id="receiptLines" class="receipt-lines"></ol>
+        <div class="receipt-total">
+          <span>Total</span>
+          <span id="tallyTotal">$0</span>
+        </div>
+        <p class="receipt-suggest">Suggested coverage: <strong id="tallySuggest">$10,000</strong></p>
+        <button class="btn btn-block btn-ghost" id="useTally" type="button">Use this in my quote ↑</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CLAIMS -->
+  <section class="claims" id="claims">
+    <div class="section-head">
+      <p class="kicker">Claims</p>
+      <h2>What happens after something goes wrong</h2>
+    </div>
+
+    <ol class="timeline">
+      <li>
+        <span class="when">Minute 0</span>
+        <h3>Tell us from your phone</h3>
+        <p>Describe what happened, add photos if you have them. For theft, include the police report number. No need to have receipts for everything — bank statements and photos work.</p>
+      </li>
+      <li>
+        <span class="when">Within 1 business day</span>
+        <h3>A real adjuster calls you</h3>
+        <p>A licensed person, with a name and direct number, reviews your claim. If you need a hotel tonight, they can approve it on that call.</p>
+      </li>
+      <li>
+        <span class="when">Median 48 hours</span>
+        <h3>You get paid</h3>
+        <p>Direct deposit, minus your deductible. Larger or more complicated claims take longer, and your adjuster will tell you what's holding it up.</p>
+      </li>
+    </ol>
+
+    <figure class="story">
+      <blockquote>
+        “Someone took my bike, my laptop bag, and a jacket out of the hallway closet. I filed on a Sunday night with a police report and my Amazon order history. Money was in my account Wednesday.”
+      </blockquote>
+      <figcaption>Priya R., Keyring member since 2024 · Philadelphia, PA<br><span>$2,140 claim, $500 deductible</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare">
+    <div class="section-head">
+      <p class="kicker">The math</p>
+      <h2>Why it's worth $12 a month</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">If this happens…</th><th scope="col">Without coverage</th><th scope="col">With Keyring</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kitchen fire, belongings lost, 3 weeks displaced</th><td>$28,400</td><td>$500</td></tr>
+          <tr><th scope="row">Your washer leaks into the apartment below</th><td>$9,200</td><td>$0</td></tr>
+          <tr><th scope="row">Laptop and bike stolen from your car</th><td>$2,600</td><td>$500</td></tr>
+          <tr><th scope="row">A year of nothing happening</th><td>$0</td><td>$131</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Illustrative examples using a $500 deductible. Liability claims carry no deductible.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>Things people ask before buying</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>My landlord requires renters insurance. Can you send them proof?</summary>
+        <p>Yes. Add your landlord or property manager as an "interested party" during checkout and we'll email them a certificate the moment your policy starts. You can also download it from your account anytime.</p>
+      </details>
+      <details>
+        <summary>Can my roommate and I share one policy?</summary>
+        <p>In most states, yes — you can add one roommate to your policy. Keep in mind a claim on a shared policy shows up on both your records, and you'll share one coverage limit. Many roommates prefer separate policies for that reason.</p>
+      </details>
+      <details>
+        <summary>Does it cover my expensive engagement ring / camera / guitar?</summary>
+        <p>Standard coverage caps jewelry at $1,500 and some categories at $2,500 for theft. You can "schedule" specific items for their full value for a few dollars a month each — and scheduled items have no deductible.</p>
+      </details>
+      <details>
+        <summary>When does coverage start?</summary>
+        <p>As early as 12:01 a.m. the day after you buy. You can also pick a future date, like your move-in day.</p>
+      </details>
+      <details>
+        <summary>What if I move?</summary>
+        <p>Update your address in the app. Your price may change based on the new location, and your belongings are covered while they're in transit during the move.</p>
+      </details>
+      <details>
+        <summary>Who actually underwrites this?</summary>
+        <p>Keyring is a licensed insurance agency. Policies are underwritten by Harborline Mutual Insurance Company, rated A+ (Superior) by AM Best. Your policy documents name the underwriter on page one.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Two minutes now beats a very bad week later.</h2>
+    <a class="btn btn-light" href="#quote">Get my price</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <a class="logo" href="#top">Keyring</a>
+      <p>Renters insurance for people who'd rather not think about renters insurance.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#covered">Coverage</a>
+      <a href="#claims">Claims</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="#">File a claim</a>
+      <a href="#">Contact us</a>
+      <a href="#">Licenses</a>
+    </div>
+  </div>
+  <p class="legal">Keyring Insurance Agency, LLC. Coverage is subject to policy terms, conditions, and exclusions, and may not be available in all states. Prices shown are estimates for illustration; actual premiums vary. Customer story shared with permission. © 2026 Keyring.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

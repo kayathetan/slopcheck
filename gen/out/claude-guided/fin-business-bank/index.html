@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keel: the business account built for startup runway</title>
+<meta name="description" content="Keel is a business bank account for venture-backed startups. No monthly fees, up to $5M in FDIC coverage, and treasury yield that extends your runway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#" aria-label="Keel home">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M3 9h22L14 25z" fill="currentColor"/><rect x="12.5" y="2" width="3" height="7" fill="currentColor"/></svg>
+      Keel
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#account">Account</a></li>
+        <li><a href="#open">Opening</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="link-quiet">Sign in</a>
+      <a href="#apply" class="btn btn-small">Open an account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap">
+    <h1>Banking that tells you how long the money lasts.</h1>
+    <div class="intro-side">
+      <p>Keel is a business account for venture-backed startups. Hold your raise, pay your team, and see your runway every time you log in. There are no monthly fees, and idle cash earns treasury yield.</p>
+      <div class="intro-cta">
+        <a href="#apply" class="btn">Open an account</a>
+        <span class="note">Takes about 10 minutes. Most accounts are approved within one business day.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="airfield" aria-labelledby="runway-title">
+    <div class="wrap">
+      <div class="airfield-head">
+        <h2 id="runway-title">Your runway</h2>
+        <p>Set your balance and monthly burn. Each dash is one month of cash.</p>
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          <span class="control-label">Cash in the bank</span>
+          <output id="balance-out" for="balance">$2,400,000</output>
+          <input type="range" id="balance" min="250000" max="10000000" step="50000" value="2400000">
+        </label>
+        <label class="control">
+          <span class="control-label">Monthly net burn</span>
+          <output id="burn-out" for="burn">$140,000</output>
+          <input type="range" id="burn" min="20000" max="800000" step="5000" value="140000">
+        </label>
+        <label class="control control-toggle">
+          <input type="checkbox" id="yield" checked>
+          <span class="switch" aria-hidden="true"></span>
+          <span>Keep idle cash in Keel Treasury at <b class="tnum">4.12%</b> APY</span>
+        </label>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <p class="months"><span id="months" class="tnum">18.9</span><span class="unit">months</span></p>
+        <p class="readout-detail" id="readout-detail">Cash runs out in <strong id="zero-date">July 2028</strong>. Start your next raise by <strong id="raise-date">January 2028</strong>.</p>
+      </div>
+
+      <div class="runway" id="runway" role="img" aria-label="Runway diagram">
+        <div class="threshold" aria-hidden="true"></div>
+        <div class="dashes" id="dashes"></div>
+        <div class="runway-axis" id="axis" aria-hidden="true"></div>
+      </div>
+      <ul class="legend">
+        <li><span class="key key-cash"></span>Covered by your cash</li>
+        <li><span class="key key-yield"></span>Added by treasury yield</li>
+        <li><span class="key key-raise"></span>Fundraising usually takes about six months, so start before this mark</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="account wrap" id="account" aria-labelledby="account-title">
+    <h2 id="account-title">What the account does</h2>
+    <dl class="features">
+      <div>
+        <dt>Up to $5M in FDIC coverage</dt>
+        <dd>Deposits are spread across our network of partner banks automatically, so a large raise isn't sitting above the $250K limit at a single bank.</dd>
+      </div>
+      <div>
+        <dt>Treasury yield on idle cash</dt>
+        <dd>Move cash you won't need for months into short-term US Treasuries. Withdrawals reach your checking account the next business day.</dd>
+      </div>
+      <div>
+        <dt>Free ACH and domestic wires</dt>
+        <dd>Pay vendors, contractors and payroll as often as you need. Domestic transfers have no per-transaction fees.</dd>
+      </div>
+      <div>
+        <dt>Cards with limits for each person</dt>
+        <dd>Issue virtual or physical cards to anyone on the team. Set limits by person, vendor or category, and freeze a card in one tap.</dd>
+      </div>
+      <div>
+        <dt>Approvals before money leaves</dt>
+        <dd>Require a second founder or your finance lead to approve payments above an amount you set.</dd>
+      </div>
+      <div>
+        <dt>Syncs with your accounting</dt>
+        <dd>Transactions flow into QuickBooks, Xero and NetSuite with receipts attached. Your accountant gets read-only access at no cost.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="open" id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <h2 id="open-title">Opening an account</h2>
+      <ol class="steps">
+        <li>
+          <h3>Tell us about the company</h3>
+          <p>Your EIN, certificate of incorporation, and the name of your lead investor if you've raised. A Delaware C-corp is most common, but LLCs are welcome.</p>
+        </li>
+        <li>
+          <h3>Verify each founder</h3>
+          <p>Anyone who owns 25% or more confirms their identity with a photo ID. Each person can do this from their own phone.</p>
+        </li>
+        <li>
+          <h3>Fund the account</h3>
+          <p>Send the wiring instructions to your investors, or move your balance from your current bank. We'll take care of the transfer paperwork for you.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fees wrap" id="fees" aria-labelledby="fees-title">
+    <div class="fees-intro">
+      <h2 id="fees-title">What it costs</h2>
+      <p>One account, no tiers, and no minimum balance. Here is every fee we charge.</p>
+    </div>
+    <table class="fee-table">
+      <caption class="visually-hidden">Keel fee schedule</caption>
+      <tbody>
+        <tr><th scope="row">Monthly account fee</th><td class="tnum">$0</td></tr>
+        <tr><th scope="row">ACH transfers, sent or received</th><td class="tnum">$0</td></tr>
+        <tr><th scope="row">Domestic wires, sent or received</th><td class="tnum">$0</td></tr>
+        <tr><th scope="row">Physical and virtual cards</th><td class="tnum">$0</td></tr>
+        <tr><th scope="row">International wires, sent</th><td class="tnum">$15 each</td></tr>
+        <tr><th scope="row">Foreign exchange</th><td class="tnum">0.5% above mid-market</td></tr>
+        <tr><th scope="row">Keel Treasury management</th><td class="tnum">0.15% a year, taken from yield</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions founders ask</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Is Keel a bank?</summary>
+        <p>No. Keel is a financial technology company. Your deposits are held at Harbor National Bank and our network of partner banks, each a Member FDIC.</p>
+      </details>
+      <details>
+        <summary>We haven't raised yet. Can we still open an account?</summary>
+        <p>Yes. Pre-seed and bootstrapped companies can open an account. We ask for your incorporation documents and may ask a few questions about how you're funded.</p>
+      </details>
+      <details>
+        <summary>How is the runway figure calculated?</summary>
+        <p>We divide your total balance across checking and Treasury by your average net burn over the last three months, then add the projected yield. You can replace the burn figure with your own forecast at any time.</p>
+      </details>
+      <details>
+        <summary>Can I get my money out of Treasury quickly?</summary>
+        <p>Withdrawals requested before 2pm Eastern reach your checking account on the next business day. Your Treasury balance is never locked up.</p>
+      </details>
+      <details>
+        <summary>What happens to our account if the company shuts down?</summary>
+        <p>We'll help you wind it down: final payments, returning remaining capital to investors, and closing statements for your accountant. There's no fee for closing.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="wrap apply-inner">
+      <h2 id="apply-title">Open your account</h2>
+      <form class="apply-form" id="apply-form" novalidate>
+        <label for="email">Work email</label>
+        <div class="field-row">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="email-msg">
+          <button type="submit" class="btn">Start application</button>
+        </div>
+        <p class="field-msg" id="email-msg">We'll send a link to continue your application. Applying doesn't affect anyone's credit score.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="logo" href="#" aria-label="Keel home">
+        <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M3 9h22L14 25z" fill="currentColor"/><rect x="12.5" y="2" width="3" height="7" fill="currentColor"/></svg>
+        Keel
+      </a>
+      <ul class="footer-links">
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Contact support</a></li>
+      </ul>
+    </div>
+    <p class="disclosure">Keel is a financial technology company, not a bank. Banking services are provided by Harbor National Bank, Member FDIC. FDIC coverage above $250,000 comes from our network of partner banks and applies only if the banks you are swept to are FDIC-insured. Keel Treasury is offered by Keel Advisers LLC, an SEC-registered investment adviser. Treasury holdings are not FDIC-insured, are not bank deposits, and may lose value. The APY shown is the current 7-day yield after fees and may change. Runway figures are estimates and don't predict actual results.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

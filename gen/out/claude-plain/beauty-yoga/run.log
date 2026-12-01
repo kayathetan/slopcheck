@@ -1,0 +1,18 @@
+I've built a website for a fictional studio called **Linden House**, as three files in `beauty-yoga/`: `index.html`, `styles.css` and `script.js`. It opens straight from `index.html` with no build step. I couldn't run a syntax check on the JavaScript because the command needed permission I didn't have, and I haven't opened the page in a browser, so it's untested.
+
+**Sections:**
+- **Hero:** a headline, a free-first-class button, three quick facts about the studio, and a simple drawing of a figure in tree pose. A small tag shows the next class, based on the real current time.
+- **Classes:** six cards, three yoga and three pilates, each with a length and level.
+- **Timetable:** day tabs for the current week (opening on today), plus All / Yoga / Pilates filters. Each class shows its time, teacher and spots left. You can book and cancel, and bookings are remembered in the browser after a reload. Classes that have already happened are greyed out, and full classes offer a waitlist.
+- **Teachers:** four profiles, using coloured initials instead of photos.
+- **Pricing:** drop-in, unlimited (marked as most popular) and a 10-class pack.
+- **First-visit FAQ:** five questions that open and close.
+- **Visit:** address, opening hours and contact details, plus a free-pass sign-up form that checks the name and email.
+
+**Design:** warm off-white, terracotta and deep olive, with a serif font for headings. On phones the menu collapses behind a button and the layout stacks into one column. It also works with a keyboard: there's a skip link, visible focus outlines, and arrow keys move between day tabs.
+
+**Things to know:**
+- Everything is placeholder content: the studio name, address, prices, teachers and timetable. The prices are in pounds and the address is in London.
+- The headings use Google Fonts, which need an internet connection. Offline, the page falls back to standard system fonts.
+- Neither the sign-up form nor the booking buttons send anything anywhere. Bookings are stored only in that browser.
+- The "spots left" numbers are invented, though they stay the same between reloads.

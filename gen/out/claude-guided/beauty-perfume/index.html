@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenn — perfume made on the Suffolk coast</title>
+<meta name="description" content="Fenn is a two-person perfume house in Walberswick, Suffolk, making small batches of saltmarsh and hedgerow scents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <a class="wordmark" href="#top">Fenn</a>
+  <nav aria-label="Main">
+    <a href="#scents">Scents</a>
+    <a href="#making">How we make them</a>
+    <a href="#visit">Visit</a>
+    <a class="nav-cta" href="#samples">Order samples</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Perfume that changes the way a tide does.</h1>
+      <p class="lede">We make five scents in a converted net loft in Walberswick, from plants we can walk to. Each one opens bright and settles into something quieter. Drag the slider to see how <em>Saltings</em> wears through a day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#samples">Order the sample set, £24</a>
+        <a class="btn btn-line" href="#scents">See all five scents</a>
+      </div>
+    </div>
+
+    <figure class="strip-wrap">
+      <div class="strip" id="strip" aria-hidden="true">
+        <div class="strip-tip"></div>
+        <ul class="notes">
+          <li class="note top" data-life="1.2"   style="--y:8%">sea fennel</li>
+          <li class="note top" data-life="0.8"   style="--y:17%">bergamot</li>
+          <li class="note top" data-life="1.6"   style="--y:26%">samphire</li>
+          <li class="note heart" data-life="4.5" style="--y:39%">sea kale</li>
+          <li class="note heart" data-life="3.8" style="--y:48%">gorse flower</li>
+          <li class="note heart" data-life="5.2" style="--y:57%">orris</li>
+          <li class="note base" data-life="12"   style="--y:70%">ambrette</li>
+          <li class="note base" data-life="10"   style="--y:79%">oakmoss</li>
+          <li class="note base" data-life="14"   style="--y:88%">driftwood</li>
+        </ul>
+      </div>
+      <figcaption>
+        <label for="hours">Time on skin</label>
+        <output id="hours-out" for="hours">Just sprayed</output>
+        <input type="range" id="hours" min="0" max="10" step="0.25" value="0"
+               aria-describedby="hours-desc">
+        <p id="hours-desc" class="strip-desc">Saltings, eau de parfum. What you'd notice at this point: <span id="present">sea fennel, bergamot, samphire, and the rest underneath</span>.</p>
+        <ul class="legend">
+          <li><i class="sw top"></i>Top notes, gone within two hours</li>
+          <li><i class="sw heart"></i>Heart notes, four to five hours</li>
+          <li><i class="sw base"></i>Base notes, into the next morning</li>
+        </ul>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="scents" id="scents" aria-labelledby="scents-title">
+    <div class="section-head">
+      <h2 id="scents-title">Five scents, each from a place within four miles of the loft</h2>
+      <p>All are eau de parfum at 18–22% concentration. 50 ml bottles are £118; 10 ml travel bottles are £34.</p>
+    </div>
+
+    <ol class="scent-list">
+      <li class="scent">
+        <h3>Saltings</h3>
+        <p class="where">The marsh at Dingle, at low water</p>
+        <p class="desc">Green and briny at first, then a soft, powdery orris that sits close to the skin.</p>
+        <p class="notes-line"><span class="t">sea fennel</span> <span class="h">orris</span> <span class="b">driftwood</span></p>
+        <a class="buy" href="#samples" aria-label="Buy Saltings">Buy, £118</a>
+      </li>
+      <li class="scent">
+        <h3>Hedge Week</h3>
+        <p class="where">Blackthorn lanes toward Blythburgh, in April</p>
+        <p class="desc">Bitter almond from the blossom, crushed leaves, and a warm honeyed hay underneath.</p>
+        <p class="notes-line"><span class="t">blackthorn leaf</span> <span class="h">hawthorn</span> <span class="b">tonka, hay</span></p>
+        <a class="buy" href="#samples" aria-label="Buy Hedge Week">Buy, £118</a>
+      </li>
+      <li class="scent">
+        <h3>Reedcutter</h3>
+        <p class="where">The reedbeds after the winter harvest</p>
+        <p class="desc">Dry and smoky. Cut stems, a little woodsmoke, and vetiver that lasts for days on wool.</p>
+        <p class="notes-line"><span class="t">pink pepper</span> <span class="h">dried reed, cade</span> <span class="b">vetiver</span></p>
+        <a class="buy" href="#samples" aria-label="Buy Reedcutter">Buy, £118</a>
+      </li>
+      <li class="scent">
+        <h3>Ferry Rope</h3>
+        <p class="where">The hand-pulled ferry across the Blyth</p>
+        <p class="desc">Wet hemp, tar, and salted skin. Our most divisive scent, and the one people reorder most.</p>
+        <p class="notes-line"><span class="t">ozone, lime</span> <span class="h">hemp, birch tar</span> <span class="b">labdanum</span></p>
+        <a class="buy" href="#samples" aria-label="Buy Ferry Rope">Buy, £118</a>
+      </li>
+      <li class="scent">
+        <h3>Common Heath</h3>
+        <p class="where">Westleton heath in late August</p>
+        <p class="desc">Hot heather, coconut-sweet gorse, and resinous pine. Warm without being heavy.</p>
+        <p class="notes-line"><span class="t">gorse</span> <span class="h">heather, honey</span> <span class="b">pine resin</span></p>
+        <a class="buy" href="#samples" aria-label="Buy Common Heath">Buy, £118</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="making" id="making" aria-labelledby="making-title">
+    <div class="making-intro">
+      <h2 id="making-title">Each batch takes eleven weeks</h2>
+      <p>We make 300 bottles of a scent at a time. When a batch sells out, the next one starts with the season, so Hedge Week is only ever made in spring.</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">Week 1</span><h3>Gather</h3><p>We pick and tincture what grows locally, with permission from the landowners and the Suffolk Wildlife Trust. Everything else, like orris and labdanum, comes from two growers we've worked with since 2017.</p></li>
+      <li><span class="when">Weeks 2–7</span><h3>Macerate</h3><p>Tinctures rest in glass for six weeks and are shaken by hand every morning. This is where the marsh notes lose their rawness.</p></li>
+      <li><span class="when">Weeks 8–10</span><h3>Blend and age</h3><p>We weigh the formula, add the alcohol, and let it age in the cool back room. We smell it on paper every few days until it stops changing.</p></li>
+      <li><span class="when">Week 11</span><h3>Fill and number</h3><p>Chilled, filtered, and bottled by hand. Each label carries its batch and bottle number, so you can tell us exactly which one you loved.</p></li>
+    </ol>
+  </section>
+
+  <section class="samples" id="samples" aria-labelledby="samples-title">
+    <div class="samples-copy">
+      <h2 id="samples-title">Not sure yet? Wear all five for a week.</h2>
+      <p>The sample set has five 2 ml vials, enough for about ten wears each. If you then buy a 50 ml bottle, we take the £24 off with the code printed inside the lid.</p>
+      <ul class="facts">
+        <li>Free UK delivery, posted within two working days</li>
+        <li>Sent in recycled card with no plastic</li>
+        <li>EU and US shipping from £8</li>
+      </ul>
+    </div>
+    <form class="order" id="order" novalidate>
+      <p class="order-price"><span>Sample set</span><strong>£24</strong></p>
+      <label for="email">Email for your order confirmation</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-solid" type="submit">Order the sample set</button>
+    </form>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <h2 id="visit-title">Come and smell them at the loft</h2>
+    <div class="visit-grid">
+      <address>
+        The Net Loft<br>
+        Ferry Road, Walberswick<br>
+        Suffolk IP18 6TH
+      </address>
+      <p>Open Thursday to Sunday, 10am to 4pm. Come in muddy boots if you like; the floor's stone. Book a private hour with Orra, our perfumer, by emailing <a href="mailto:loft@fenn.example">loft@fenn.example</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p class="wordmark big" aria-hidden="true">Fenn</p>
+  <div class="foot-row">
+    <p>Made by Orra Fenn and Tom Ashe, Walberswick, since 2017.</p>
+    <nav aria-label="Footer">
+      <a href="#scents">Scents</a>
+      <a href="#samples">Delivery and returns</a>
+      <a href="mailto:loft@fenn.example">Email us</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

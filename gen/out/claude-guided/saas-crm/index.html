@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardfile: the client file for small agencies</title>
+  <meta name="description" content="Cardfile is a lightweight CRM for agencies of 2 to 20 people. One card per client: who you talk to, what they pay, what you promised, and when to follow up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Kalam:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Cardfile home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="3" y="9" width="26" height="18" rx="2" fill="#FCFCF8"/>
+        <rect x="6" y="5" width="9" height="6" rx="1.5" fill="#FCFCF8"/>
+        <line x1="3" y1="14" x2="29" y2="14" stroke="#C8423A" stroke-width="1.5"/>
+        <line x1="6" y1="19" x2="26" y2="19" stroke="#A9C1DE" stroke-width="1"/>
+        <line x1="6" y1="23" x2="26" y2="23" stroke="#A9C1DE" stroke-width="1"/>
+      </svg>
+      Cardfile
+    </a>
+    <nav aria-label="Primary">
+      <a href="#card">What's on a card</a>
+      <a href="#monday">Monday view</a>
+      <a href="#pricing">Pricing</a>
+      <a class="nav-cta" href="#start">Start free</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Know where every client stands.</h1>
+        <p class="lede">Cardfile is a CRM for agencies of 2 to 20 people. One card per client: who you talk to, what they pay, what you promised, and when you said you'd follow up.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#start">Start free</a>
+          <a class="btn btn-quiet" href="#card">See what's on a card</a>
+        </div>
+        <p class="fine">Free for up to 15 clients. Import from a spreadsheet in about two minutes.</p>
+      </div>
+
+      <div class="file" aria-label="Sample client file">
+        <div class="tabs" role="tablist" aria-label="Clients">
+          <button role="tab" id="t-0" aria-controls="c-0" aria-selected="true" tabindex="0">Halden Coffee</button>
+          <button role="tab" id="t-1" aria-controls="c-1" aria-selected="false" tabindex="-1">Northgate Dental</button>
+          <button role="tab" id="t-2" aria-controls="c-2" aria-selected="false" tabindex="-1">Pell &amp; Ruiz</button>
+          <button role="tab" id="t-3" aria-controls="c-3" aria-selected="false" tabindex="-1">Okafor Studio</button>
+        </div>
+
+        <div class="stack">
+          <article class="card" role="tabpanel" id="c-0" aria-labelledby="t-0" data-i="0">
+            <header class="card-head">
+              <h2>Halden Coffee</h2>
+              <span class="status status-warm">Retainer</span>
+            </header>
+            <dl class="card-body">
+              <div><dt>Talk to</dt><dd>Maya Halden, owner</dd></div>
+              <div><dt>Pays</dt><dd>$3,200 / month, since March</dd></div>
+              <div><dt>We owe them</dt><dd>Spring menu photos by Fri 14 Mar</dd></div>
+              <div><dt>Follow up</dt><dd>Tue 11 Mar, ask about the second location</dd></div>
+            </dl>
+            <p class="note">Hates long decks. Send 3 options, max.</p>
+          </article>
+
+          <article class="card" role="tabpanel" id="c-1" aria-labelledby="t-1" data-i="1" hidden>
+            <header class="card-head">
+              <h2>Northgate Dental</h2>
+              <span class="status status-cool">Proposal out</span>
+            </header>
+            <dl class="card-body">
+              <div><dt>Talk to</dt><dd>Dr. Sam Arends, practice lead</dd></div>
+              <div><dt>Quoted</dt><dd>$18,500 website rebuild</dd></div>
+              <div><dt>We owe them</dt><dd>Nothing. Ball is in their court.</dd></div>
+              <div><dt>Follow up</dt><dd>Thu 13 Mar, if no reply by then</dd></div>
+            </dl>
+            <p class="note">Board meets 2nd Wednesday. Decision after that.</p>
+          </article>
+
+          <article class="card" role="tabpanel" id="c-2" aria-labelledby="t-2" data-i="2" hidden>
+            <header class="card-head">
+              <h2>Pell &amp; Ruiz</h2>
+              <span class="status status-hot">Overdue</span>
+            </header>
+            <dl class="card-body">
+              <div><dt>Talk to</dt><dd>Jo Pell, partner; Leo Ruiz, ops</dd></div>
+              <div><dt>Pays</dt><dd>$950 / month hosting and care</dd></div>
+              <div><dt>We owe them</dt><dd>Invoice correction, promised Mon 3 Mar</dd></div>
+              <div><dt>Follow up</dt><dd>Today</dd></div>
+            </dl>
+            <p class="note">Leo approves invoices, not Jo.</p>
+          </article>
+
+          <article class="card" role="tabpanel" id="c-3" aria-labelledby="t-3" data-i="3" hidden>
+            <header class="card-head">
+              <h2>Okafor Studio</h2>
+              <span class="status status-quiet">Past client</span>
+            </header>
+            <dl class="card-body">
+              <div><dt>Talk to</dt><dd>Ada Okafor, founder</dd></div>
+              <div><dt>Paid</dt><dd>$12,000 brand identity, 2025</dd></div>
+              <div><dt>We owe them</dt><dd>Nothing open</dd></div>
+              <div><dt>Follow up</dt><dd>June, their one-year rebrand check-in</dd></div>
+            </dl>
+            <p class="note">Referred Halden to us. Say thanks.</p>
+          </article>
+        </div>
+        <p class="file-hint">Pick a tab, or use the arrow keys.</p>
+      </div>
+    </section>
+
+    <section class="anatomy" id="card">
+      <div class="section-intro">
+        <h2>Four lines that keep an agency honest.</h2>
+        <p>Most CRMs are built for sales teams chasing hundreds of leads. You have twenty clients and a group chat. Cardfile keeps only what you actually need to look up, and nothing you'll stop filling in by week three.</p>
+      </div>
+
+      <ol class="lines">
+        <li>
+          <h3>Talk to</h3>
+          <p>The people who actually decide, approve and pay, with their email and phone. Not every name that was ever cc'd.</p>
+        </li>
+        <li>
+          <h3>Pays</h3>
+          <p>Retainers, project fees and quotes in one place, so you can see what a client is worth before you say yes to scope creep.</p>
+        </li>
+        <li>
+          <h3>We owe them</h3>
+          <p>Every promise with a date on it. Forward an email to your file address and Cardfile turns "we'll send it Friday" into a dated line.</p>
+        </li>
+        <li>
+          <h3>Follow up</h3>
+          <p>One next date per client. When it passes, the card moves to the front of your file and stays there until someone deals with it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="monday" id="monday">
+      <div class="section-intro">
+        <h2>The Monday view.</h2>
+        <p>Open Cardfile at the start of the week and you get one list: what's overdue, what's due, and who hasn't heard from you in a while. Read it out at stand-up and you're done.</p>
+      </div>
+
+      <div class="week" role="table" aria-label="Example Monday view">
+        <div class="week-row week-head" role="row">
+          <span role="columnheader">Client</span>
+          <span role="columnheader">What's next</span>
+          <span role="columnheader">When</span>
+          <span role="columnheader">Owner</span>
+        </div>
+        <div class="week-row is-overdue" role="row">
+          <span role="cell">Pell &amp; Ruiz</span>
+          <span role="cell">Send corrected invoice to Leo</span>
+          <span role="cell">7 days late</span>
+          <span role="cell">Priya</span>
+        </div>
+        <div class="week-row" role="row">
+          <span role="cell">Halden Coffee</span>
+          <span role="cell">Ask about the second location</span>
+          <span role="cell">Tue</span>
+          <span role="cell">Tom</span>
+        </div>
+        <div class="week-row" role="row">
+          <span role="cell">Northgate Dental</span>
+          <span role="cell">Chase the rebuild proposal</span>
+          <span role="cell">Thu</span>
+          <span role="cell">Priya</span>
+        </div>
+        <div class="week-row" role="row">
+          <span role="cell">Halden Coffee</span>
+          <span role="cell">Deliver spring menu photos</span>
+          <span role="cell">Fri</span>
+          <span role="cell">Ines</span>
+        </div>
+        <div class="week-row is-quiet" role="row">
+          <span role="cell">Brightwater Yoga</span>
+          <span role="cell">No contact in 41 days</span>
+          <span role="cell">Anytime</span>
+          <span role="cell">Tom</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <blockquote>
+        <p>We tried two big CRMs and went back to a spreadsheet both times. Cardfile is the first one the whole team still opens on a Friday.</p>
+        <footer>Ines Varga, co-founder of Field Notes, a seven-person design studio</footer>
+      </blockquote>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="section-intro">
+        <h2>Priced for a small team.</h2>
+        <p>Monthly billing, cancel whenever. Export everything to CSV at any time.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Solo</h3>
+          <p class="price"><span>$0</span></p>
+          <p class="plan-for">For freelancers and two-person shops.</p>
+          <ul>
+            <li>Up to 15 client cards</li>
+            <li>2 people</li>
+            <li>Monday view and reminders</li>
+            <li>Spreadsheet import</li>
+          </ul>
+          <a class="btn btn-quiet" href="#start">Start free</a>
+        </div>
+        <div class="plan plan-main">
+          <h3>Studio</h3>
+          <p class="price"><span>$12</span> per person a month</p>
+          <p class="plan-for">For agencies up to about 20 people.</p>
+          <ul>
+            <li>Unlimited client cards</li>
+            <li>Email forwarding to cards</li>
+            <li>Owners and shared Monday view</li>
+            <li>Calendar and Slack reminders</li>
+          </ul>
+          <a class="btn btn-primary" href="#start">Try Studio free for 30 days</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Questions agencies ask</h2>
+      <details>
+        <summary>Can I bring my existing spreadsheet?</summary>
+        <p>Yes. Upload a CSV or paste from Google Sheets. Cardfile matches your columns to card lines and shows you a preview before anything is saved.</p>
+      </details>
+      <details>
+        <summary>Does it do invoicing or time tracking?</summary>
+        <p>No. Cardfile records what a client pays so you have context, but billing stays in the tool you already use. It links to Harvest, Xero and QuickBooks invoices if you paste the URL.</p>
+      </details>
+      <details>
+        <summary>What happens to my data if I leave?</summary>
+        <p>Export every card, note and promise to CSV from Settings. Your data stays readable for 90 days after you cancel, then it's deleted.</p>
+      </details>
+      <details>
+        <summary>Can clients see their cards?</summary>
+        <p>No. Cards are internal to your team. Nothing is shared with clients unless you copy it into an email yourself.</p>
+      </details>
+    </section>
+
+    <section class="start" id="start">
+      <h2>Start your file this afternoon.</h2>
+      <p>Add your first five clients before the kettle boils. No card needed.</p>
+      <form class="signup" novalidate>
+        <label for="email">Work email</label>
+        <div class="signup-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@youragency.com" required>
+          <button class="btn btn-primary" type="submit">Start free</button>
+        </div>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Cardfile is made by a small team for small teams.</p>
+    <nav aria-label="Footer">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Status</a>
+      <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

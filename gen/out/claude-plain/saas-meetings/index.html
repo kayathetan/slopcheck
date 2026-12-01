@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afterword — Meeting notes for the people who weren't there</title>
+  <meta name="description" content="Afterword joins your calls, writes the notes, and sends a two-minute catch-up to every teammate in every time zone. Decisions, owners and open questions, not a transcript dump.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#" aria-label="Afterword home">
+        <span class="logo-mark" aria-hidden="true">¶</span> Afterword
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#async">Time zones</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="link-quiet" href="#">Sign in</a>
+        <a class="btn btn-small" href="#start">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AI meeting notes for remote teams</p>
+          <h1>Notes for the people who <em>weren't</em> in the meeting.</h1>
+          <p class="lede">
+            Afterword joins your Zoom, Meet or Teams call, then writes what actually
+            matters: what was decided, who owns what, and what's still open. Teammates
+            in other time zones get a two-minute catch-up instead of a 58-minute recording.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#start">Try it on your next call</a>
+            <a class="link-arrow" href="#sample">Read a sample recap →</a>
+          </div>
+          <p class="fine">Free for 10 meetings a month. No credit card. Works without installing anything.</p>
+        </div>
+
+        <!-- Notes artifact -->
+        <figure class="artifact" id="sample" aria-label="Example Afterword recap">
+          <div class="artifact-head">
+            <div>
+              <p class="artifact-kicker">Recap · Tue 14 Oct · 41 min</p>
+              <p class="artifact-title">Checkout redesign — weekly sync</p>
+            </div>
+            <ul class="attendees" aria-label="Attendees">
+              <li title="Priya (Berlin)" style="--c:#c2462b">PK</li>
+              <li title="Marcus (Austin)" style="--c:#2f5d50">MO</li>
+              <li title="Jun (Taipei) — absent" class="absent" style="--c:#6b5b95">JL</li>
+              <li title="Ade (Lagos)" style="--c:#8a6d1f">AA</li>
+            </ul>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Recap sections">
+            <button role="tab" id="tab-tldr" aria-controls="panel-tldr" aria-selected="true">Catch-up</button>
+            <button role="tab" id="tab-decisions" aria-controls="panel-decisions" aria-selected="false" tabindex="-1">Decisions</button>
+            <button role="tab" id="tab-actions" aria-controls="panel-actions" aria-selected="false" tabindex="-1">Actions <span class="count">3</span></button>
+            <button role="tab" id="tab-open" aria-controls="panel-open" aria-selected="false" tabindex="-1">Open</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-tldr" aria-labelledby="tab-tldr">
+            <p class="for-you">Written for <strong>Jun</strong>, who was asleep in Taipei.</p>
+            <p>
+              The team agreed to ship the one-page checkout to 10% of EU traffic on
+              <strong>Oct 21</strong>. Address autocomplete is out of scope for v1 —
+              Marcus found it adds 340 KB to the bundle. Your Stripe webhook PR is the
+              last blocker; Priya left two comments on it.
+            </p>
+            <p class="cite">Jump to discussion: <a href="#" class="ts">12:04</a> <a href="#" class="ts">27:51</a></p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-decisions" aria-labelledby="tab-decisions" hidden>
+            <ol class="decisions">
+              <li><span>Roll out to 10% of EU traffic on Oct 21, behind <code>checkout_v2</code>.</span> <a href="#" class="ts">08:17</a></li>
+              <li><span>Drop address autocomplete from v1; revisit after the bundle audit.</span> <a href="#" class="ts">12:04</a></li>
+              <li><span>Keep PayPal as a secondary button, not a tab.</span> <a href="#" class="ts">19:40</a></li>
+            </ol>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-actions" aria-labelledby="tab-actions" hidden>
+            <ul class="actions">
+              <li><input type="checkbox" aria-label="Done"><span><b>Jun</b> — address review comments on webhook PR #482</span><em>Thu</em></li>
+              <li><input type="checkbox" aria-label="Done" checked><span><b>Marcus</b> — post bundle-size numbers in #checkout</span><em>Done</em></li>
+              <li><input type="checkbox" aria-label="Done"><span><b>Ade</b> — draft rollback runbook</span><em>Mon</em></li>
+            </ul>
+            <p class="cite">Synced to Linear · 2 issues created</p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-open" aria-labelledby="tab-open" hidden>
+            <ul class="open-qs">
+              <li>Do we need legal sign-off for the new consent checkbox in Germany? <span class="who">No owner yet</span></li>
+              <li>Should the 10% be random or new customers only? <span class="who">Priya to decide by Fri</span></li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="proof" aria-label="Teams using Afterword">
+      <div class="wrap">
+        <p>Used by distributed teams at</p>
+        <ul class="logos">
+          <li>Northwind</li><li>Halcyon Labs</li><li>Paperplane</li><li>Oxbow&nbsp;&amp;&nbsp;Co</li><li>Tessellate</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROBLEM / ASYNC -->
+    <section class="async" id="async">
+      <div class="wrap async-grid">
+        <div>
+          <p class="eyebrow">The time-zone problem</p>
+          <h2>Somebody is always asleep during the meeting.</h2>
+          <p>
+            When your team spans Austin to Taipei, there's no meeting time that works for
+            everyone. The usual fix — "just watch the recording" — means nobody does.
+            Afterword writes a separate catch-up for each absent teammate, focused on
+            what changed for <em>them</em>.
+          </p>
+        </div>
+
+        <div class="clock-strip" aria-label="Local times for a 5pm Berlin meeting">
+          <p class="strip-label">A 5:00 pm Berlin sync in October, in everyone's local time</p>
+          <ul>
+            <li><span class="city">Austin</span><span class="time">10:00 am</span><span class="state ok">In the call</span></li>
+            <li><span class="city">Berlin</span><span class="time">5:00 pm</span><span class="state ok">In the call</span></li>
+            <li><span class="city">Lagos</span><span class="time">4:00 pm</span><span class="state ok">In the call</span></li>
+            <li class="miss"><span class="city">Taipei</span><span class="time">11:00 pm</span><span class="state">Recap at 9:00 am</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Connect a calendar. That's the setup.</h2>
+
+        <ol class="steps">
+          <li>
+            <span class="step-n">01</span>
+            <h3>It joins the calls you choose</h3>
+            <p>Pick which calendar events Afterword attends — all of them, only ones with a certain tag, or none until someone types <code>/afterword</code> in chat. It shows up as a named participant, never silently.</p>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <h3>It listens for outcomes, not just words</h3>
+            <p>Transcription handles accents, crosstalk and 40+ languages. Then it pulls out decisions, owners, deadlines and unanswered questions — each linked to the exact second it was said.</p>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <h3>It delivers at a sensible hour</h3>
+            <p>Recaps land in Slack, email or Notion at the start of each person's working day. Action items go straight to Linear, Jira or Asana with the right assignee.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="wrap feature-list">
+        <article>
+          <h3>Ask the archive</h3>
+          <p>"When did we decide to drop SSO from the starter plan?" gets you the answer, the meeting, and the timestamp — across every call your team has recorded.</p>
+        </article>
+        <article>
+          <h3>Edits that stick</h3>
+          <p>If the notes get something wrong, fix it once. Corrections are shown to everyone and Afterword learns your team's names, acronyms and product terms.</p>
+        </article>
+        <article>
+          <h3>Recurring-meeting memory</h3>
+          <p>Weekly syncs open with last week's unfinished actions, so "did anyone follow up on that?" has an answer before anyone asks.</p>
+        </article>
+        <article>
+          <h3>Works where you already are</h3>
+          <p>Zoom, Google Meet, Microsoft Teams. Slack, Notion, Confluence, Linear, Jira, Asana, HubSpot. No new tab to remember.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote">
+      <div class="wrap">
+        <blockquote>
+          <p>“We cut our standing meetings from five a week to two. The other three became an Afterword recap and a Slack thread, and nobody has asked to bring them back.”</p>
+          <footer>
+            <span class="q-name">Leila Haddad</span>
+            <span class="q-role">Head of Engineering, Paperplane · 38 people across 11 time zones</span>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="privacy" id="privacy">
+      <div class="wrap privacy-grid">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h2>Your meetings are not training data.</h2>
+          <p>We don't use customer audio, transcripts or notes to train any model — ours or anyone else's. That's in the contract, not just the FAQ.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Recording consent</dt><dd>Announces itself on join; anyone can remove it with one click.</dd></div>
+          <div><dt>Retention</dt><dd>Audio deleted after 7 days by default. Notes kept until you delete them.</dd></div>
+          <div><dt>Data residency</dt><dd>Choose EU (Frankfurt) or US (Virginia) storage.</dd></div>
+          <div><dt>Compliance</dt><dd>SOC 2 Type II, GDPR, SSO/SAML and SCIM on Business.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <p class="eyebrow">Pricing</p>
+        <h2>Pay for the people who host meetings.</h2>
+        <p class="sub">Everyone who just reads recaps is free, on every plan.</p>
+
+        <div class="billing" role="group" aria-label="Billing period">
+          <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+          <button type="button" data-period="yearly" aria-pressed="true">Yearly <span class="save">2 months free</span></button>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="price"><span class="amt">$0</span></p>
+            <p class="plan-desc">For trying it on a few calls.</p>
+            <ul>
+              <li>10 meetings / month</li>
+              <li>Recaps by email and Slack</li>
+              <li>30-day note history</li>
+            </ul>
+            <a class="btn btn-ghost" href="#start">Start free</a>
+          </div>
+          <div class="plan plan-main">
+            <p class="plan-tag">Most teams</p>
+            <h3>Team</h3>
+            <p class="price"><span class="amt" data-monthly="$14" data-yearly="$12">$12</span><span class="per">per host / month</span></p>
+            <p class="plan-desc">For distributed teams running on async.</p>
+            <ul>
+              <li>Unlimited meetings</li>
+              <li>Per-person catch-ups, timed to local hours</li>
+              <li>Linear, Jira, Asana, Notion sync</li>
+              <li>Ask-the-archive search</li>
+            </ul>
+            <a class="btn" href="#start">Start 14-day trial</a>
+          </div>
+          <div class="plan">
+            <h3>Business</h3>
+            <p class="price"><span class="amt" data-monthly="$26" data-yearly="$22">$22</span><span class="per">per host / month</span></p>
+            <p class="plan-desc">For security reviews and bigger orgs.</p>
+            <ul>
+              <li>Everything in Team</li>
+              <li>SSO/SAML, SCIM, audit log</li>
+              <li>EU data residency, custom retention</li>
+            </ul>
+            <a class="btn btn-ghost" href="#">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="wrap faq-grid">
+        <h2>Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does everyone in the call need an account?</summary>
+            <p>No. Only the person whose calendar is connected needs one. Guests and external participants see Afterword in the participant list and can ask it to leave.</p>
+          </details>
+          <details>
+            <summary>How accurate is it?</summary>
+            <p>Transcription is very good on clear audio and noticeably worse on bad microphones, like any system. Summaries cite timestamps for every decision so you can check in a click rather than trust blindly.</p>
+          </details>
+          <details>
+            <summary>Can it skip sensitive meetings?</summary>
+            <p>Yes. Exclude by calendar, keyword ("1:1", "interview", "HR") or attendee. You can also pause it mid-call and that portion is never processed.</p>
+          </details>
+          <details>
+            <summary>What languages does it support?</summary>
+            <p>Over 40 for transcription, including mixed-language calls. Recaps can be written in each reader's preferred language.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="start">
+      <div class="wrap cta-inner">
+        <h2>Let your next meeting write itself up.</h2>
+        <form class="signup" onsubmit="event.preventDefault(); this.classList.add('sent');">
+          <label for="email" class="sr-only">Work email</label>
+          <input id="email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <button class="btn" type="submit">Start free</button>
+          <p class="sent-msg" role="status">Check your inbox — we've sent a link to connect your calendar.</p>
+        </form>
+        <p class="fine">Connects to Google or Microsoft calendar. Takes about a minute.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="logo"><span class="logo-mark" aria-hidden="true">¶</span> Afterword</p>
+      <ul>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Changelog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+      <p class="copy">© 2026 Afterword, Inc.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
