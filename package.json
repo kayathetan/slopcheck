@@ -10,7 +10,8 @@
     "label": "tsx bin/label.ts",
     "rank": "tsx bin/rank.ts",
     "collect": "tsx bin/collect.ts",
-    "patterns": "tsx bin/patterns.ts"
+    "patterns": "tsx bin/patterns.ts",
+    "app": "tsx bin/app.ts"
   },
   "keywords": [],
   "author": "",

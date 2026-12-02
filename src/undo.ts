@@ -1,0 +1,306 @@
+import type { Browser, Page } from 'playwright';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { collectFacts } from './extract.js';
+import { scoreFacts } from './signals.js';
+import { FEATURES, firstFace, type Row } from './features.js';
+import type { PageFacts, Report } from './types.js';
+
+/**
+ * The undo step. Given a page, the tool that generated it and its industry:
+ *
+ *   1. find the features that are TELLS FOR THAT TOOL (from data/patterns.json:
+ *      common in that tool's output, rare in good sites);
+ *   2. replace each with a choice SAMPLED from what good sites in the same
+ *      industry do - never one fixed "tasteful" answer, and never one of the
+ *      tool's own favourite faces, or the fix becomes the next default;
+ *   3. re-render with the patch injected, re-measure, report before/after.
+ *
+ * Fixes are CSS only, applied over the live page. Anything CSS cannot honestly
+ * fix (a missing product photo, stock copy) is returned as advice instead.
+ */
+
+export const TOOLS: Record<string, { label: string; cohorts: string[]; note?: string }> = {
+  lovable: { label: 'Lovable', cohorts: ['vibe-lovable'] },
+  v0: { label: 'v0', cohorts: ['vibe-v0'] },
+  bolt: { label: 'Bolt', cohorts: ['vibe-bolt'], note: 'Bolt is judged on 15 showcase sites, so its tells are indicative.' },
+  'claude-code': { label: 'Claude Code', cohorts: ['vibe-react-plain', 'vibe-claude-plain'] },
+  cursor: { label: 'Cursor', cohorts: [], note: 'No Cursor data yet, so this uses the tells shared by every tool we have measured.' },
+  other: { label: 'Something else', cohorts: [], note: 'Using the tells shared by every tool we have measured.' },
+};
+export const INDUSTRIES: Record<string, string> = { saas: 'SaaS', 'beauty-wellness': 'Beauty & wellness', fintech: 'Fintech' };
+
+type Rate = { k: number; n: number; p: number };
+type PatternFeature = { id: string; label: string; ref: Rate; vibe: Rate; byGenerator: Record<string, Rate> };
+type Patterns = {
+  features: PatternFeature[];
+  alternatives: Record<string, { h1Centered: string; heroImage: string; h1SizePx: { p10: number; p50: number; p90: number } }>;
+  toolFaces: Record<string, [string, number][]>;
+  refRaw: Record<string, { h1: number; centred: boolean; radii: string[] }[]>;
+};
+const loadPatterns = (): Patterns => JSON.parse(readFileSync('data/patterns.json', 'utf8'));
+
+// ---- Free analogues of the faces the reference sites actually use ----------
+// Grouped by industry from data/datasets/ref-*.jsonl. All are variable fonts
+// on Google Fonts, so off-step weights (the human tell) are available.
+type Face = { name: string; axis: string; role: 'text' | 'display' | 'both'; like: string };
+const POOL: Record<string, Face[]> = {
+  saas: [
+    { name: 'Hanken Grotesk', axis: '300..800', role: 'both', like: 'Söhne / Untitled Sans' },
+    { name: 'Public Sans', axis: '300..800', role: 'text', like: 'Favorit / Diatype' },
+    { name: 'Onest', axis: '300..800', role: 'both', like: 'Super Sans / Saans' },
+    { name: 'Albert Sans', axis: '300..800', role: 'both', like: 'Albert Sans (used by a reference)' },
+    { name: 'Urbanist', axis: '300..800', role: 'display', like: 'Eina / Mark Pro' },
+    { name: 'Figtree', axis: '300..800', role: 'text', like: 'Charlie Text' },
+  ],
+  'beauty-wellness': [
+    { name: 'Jost', axis: '300..700', role: 'both', like: 'Futura PT' },
+    { name: 'Red Hat Display', axis: '300..800', role: 'display', like: 'Brown / Circular' },
+    { name: 'Figtree', axis: '300..800', role: 'text', like: 'Apercu' },
+    { name: 'Golos Text', axis: '400..800', role: 'text', like: 'Suisse Int’l / Akkurat' },
+    { name: 'Cormorant Garamond', axis: '300..700', role: 'display', like: 'Ogg / Cambon' },
+    { name: 'Newsreader', axis: '300..700', role: 'display', like: 'Rhymes / Times' },
+    { name: 'Bodoni Moda', axis: '400..800', role: 'display', like: 'Diptyque / editorial serif' },
+  ],
+  fintech: [
+    { name: 'Manrope', axis: '300..800', role: 'both', like: 'Gellix / Matter' },
+    { name: 'Sora', axis: '300..800', role: 'display', like: 'Aeonik / Phonic' },
+    { name: 'Onest', axis: '300..800', role: 'both', like: 'Wise Sans / Lausanne' },
+    { name: 'Figtree', axis: '300..800', role: 'text', like: 'Circular' },
+    { name: 'Hanken Grotesk', axis: '300..800', role: 'text', like: 'Cern / Capsule Sans' },
+  ],
+};
+
+const TW_RADII = [0, 2, 4, 6, 8, 12, 16, 24, 9999];
+
+// Seeded so "try another" gives a different, but reproducible, sample.
+const rng = (seed: number) => () => {
+  seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+export type Tell = { id: string; label: string; toolRate: number; refRate: number; n: number };
+
+/** Features that are tells for this tool: >=25% of its pages, >=1.5x the reference rate. */
+export function toolTells(tool: string, P = loadPatterns()): Tell[] {
+  const cohorts = TOOLS[tool]?.cohorts.length ? TOOLS[tool].cohorts : null;
+  return P.features.map((f) => {
+    const rates = cohorts ? cohorts.map((c) => f.byGenerator[c]).filter(Boolean) : [f.vibe];
+    const k = rates.reduce((a, r) => a + r.k, 0), n = rates.reduce((a, r) => a + r.n, 0);
+    return { id: f.id, label: f.label, toolRate: n ? k / n : 0, refRate: f.ref.p, n };
+  }).filter((t) => t.toolRate >= 0.25 && (t.toolRate + 0.01) / (t.refRate + 0.01) >= 1.5)
+    .sort((a, b) => b.toolRate / (b.refRate + 0.01) - a.toolRate / (a.refRate + 0.01));
+}
+
+function favouriteFaces(tool: string, P: Patterns): string[] {
+  const cohorts = TOOLS[tool]?.cohorts.length ? TOOLS[tool].cohorts : Object.keys(P.toolFaces);
+  const counts: Record<string, number> = {};
+  for (const c of cohorts) for (const [f, n] of P.toolFaces[c] ?? []) counts[f] = (counts[f] || 0) + n;
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f]) => f);
+}
+
+// ---- In-page: tag the elements each fix targets ---------------------------
+// Plain JS string, evaluated in the page (avoids the tsx __name problem
+// described in analyse.ts).
+const TAG = `(() => {
+  const vh = innerHeight, out = {};
+  const cs = (e) => getComputedStyle(e);
+  const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const all = [...document.querySelectorAll('body *')].filter(vis);
+  const h1 = document.querySelector('h1');
+  if (h1) {
+    h1.setAttribute('data-sc', (h1.getAttribute('data-sc') || '') + ' h1');
+    let hero = h1.parentElement;
+    while (hero && hero.parentElement && hero.parentElement !== document.body &&
+      hero.parentElement.getBoundingClientRect().height < vh * 1.3) hero = hero.parentElement;
+    if (hero) hero.setAttribute('data-sc', (hero.getAttribute('data-sc') || '') + ' hero');
+    // a pill directly above the h1
+    let p = h1.previousElementSibling, hops = 0;
+    while (!p && hops < 3 && h1.parentElement) { p = h1.parentElement.previousElementSibling; hops++; }
+    if (p) { const r = p.getBoundingClientRect(), s = cs(p);
+      if (r.height < 56 && r.width < 520 && parseFloat(s.borderRadius) >= r.height / 2 - 1)
+        p.setAttribute('data-sc', (p.getAttribute('data-sc') || '') + ' pill'); }
+  }
+  let n = { glass: 0, card: 0, grid3: 0, grad: 0, round: 0 };
+  for (const e of all) {
+    const s = cs(e), r = e.getBoundingClientRect(), tags = [];
+    if (s.backdropFilter && s.backdropFilter !== 'none') { tags.push('glass'); n.glass++; }
+    if ((s.webkitBackgroundClip === 'text' || s.backgroundClip === 'text') && s.backgroundImage !== 'none') { tags.push('grad'); n.grad++; }
+    if (s.display === 'grid' && s.gridTemplateColumns.trim().split(/\\s+/).length === 3 && e.children.length >= 3) { tags.push('grid3'); n.grid3++; }
+    const rad = parseFloat(s.borderRadius) || 0;
+    const framed = (s.boxShadow !== 'none') || (parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0);
+    if (framed && rad > 0 && r.width > 120 && r.width < 720 && r.height > 80 && e.textContent.trim().length > 5) { tags.push('card'); n.card++; }
+    if (rad > 0 && rad < 40 && !(r.height <= 2 * rad + 1)) { tags.push('round'); n.round++; }
+    if (tags.length) e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' ' + tags.join(' ')).trim());
+  }
+  const bg = cs(document.body).backgroundColor;
+  return { ...n, bodyBg: bg === 'rgba(0, 0, 0, 0)' ? 'rgb(255, 255, 255)' : bg, h1Size: h1 ? parseFloat(cs(h1).fontSize) : 0 };
+})()`;
+
+export type Fix = { id: string; label: string; what: string };
+export type RunResult = {
+  id: string; url: string; tool: string; industry: string; seed: number; note?: string;
+  tells: Tell[];
+  before: { score: number; verdict: string; shot: string; present: string[] };
+  after: { score: number; verdict: string; shot: string; present: string[] };
+  fixes: Fix[]; advice: Fix[]; css: string; fonts: string[];
+};
+
+async function open(browser: Browser, url: string): Promise<Page> {
+  // bypassCSP: many generated sites ship a CSP that blocks Google Fonts, which
+  // would make the patched page fall back to Times and look broken.
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
+  const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+  await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
+  await page.evaluate('document.fonts && document.fonts.ready').catch(() => {});
+  await page.waitForTimeout(500);
+  return page;
+}
+async function measure(page: Page, url: string): Promise<Report> {
+  const facts = await page.evaluate<Omit<PageFacts, 'url'>>(
+    `(() => { const __name = (f) => f; return (${collectFacts.toString()})(); })()`);
+  return scoreFacts({ ...facts, url });
+}
+const present = (rep: Report) => FEATURES.filter((f) => f.test({ ...rep, cohort: '', tags: [] } as Row)).map((f) => f.id);
+
+export async function runUndo(browser: Browser, url: string, tool: string, industry: string, seed = Date.now() % 1e6): Promise<RunResult> {
+  const P = loadPatterns();
+  const rand = rng(seed);
+  const pick = <T,>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
+  const between = (a: number, b: number) => a + rand() * (b - a);
+  const id = randomUUID().slice(0, 8);
+  mkdirSync('data/app', { recursive: true });
+
+  const page = await open(browser, url);
+  try {
+    const before = await measure(page, url);
+    const beforePresent = present(before);
+    const shotB = `data/app/${id}-before.jpg`;
+    await page.screenshot({ path: shotB, type: 'jpeg', quality: 78 });
+
+    const tells = toolTells(tool, P);
+    const fav = favouriteFaces(tool, P);
+    const pageFaces = Object.keys(before.facts.fontFamilies).map(firstFace).map((f) => f.replace(/ variable$/, ''));
+    const usesFavourite = pageFaces.filter((f) => fav.includes(f));
+    const active = new Set(tells.map((t) => t.id).filter((t) => beforePresent.includes(t)));
+    // A tool's favourite faces are a tell even when no generic font feature fires.
+    if (usesFavourite.length) active.add('tool-faces');
+
+    const tag = await page.evaluate<any>(TAG);
+    const alt = P.alternatives[industry];
+    const fixes: Fix[] = [], advice: Fix[] = [];
+    let css = '';
+    const fonts: string[] = [];
+
+    // Typography: one coherent set (faces, weights, tracking, sizes) together.
+    const typeTells = ['font-generic-sans', 'font-single', 'weights-round', 'tool-faces'];
+    if (typeTells.some((t) => active.has(t))) {
+      const pool = (POOL[industry] ?? POOL.saas).filter((f) => !fav.includes(f.name.toLowerCase()) && !pageFaces.includes(f.name.toLowerCase()));
+      const display = pick(pool.filter((f) => f.role !== 'text'));
+      const text = rand() < 0.35 && display.role === 'both' ? display : pick(pool.filter((f) => f.role !== 'display' && f.name !== display.name));
+      const hw = Math.round(between(display.name.match(/Cormorant|Newsreader|Bodoni/) ? 380 : 520, display.name.match(/Cormorant|Newsreader|Bodoni/) ? 480 : 660) / 5) * 5;
+      const bw = Math.round(between(380, 430) / 5) * 5;
+      for (const f of [display, text]) if (!fonts.includes(f.name)) fonts.push(f.name);
+      css += `/* Type: ${display.name} (like ${display.like}) over ${text.name} (like ${text.like}); off-step weights */\n`;
+      css += `body, body * { font-family: "${text.name}", system-ui, sans-serif !important; font-weight: ${bw}; }\n`;
+      css += `:is(h1, h2, h3), :is(h1, h2, h3) * { font-family: "${display.name}", "${text.name}", serif !important; font-weight: ${hw} !important; }\n`;
+      css += `b, strong, button, a[class*="btn"], a[class*="button"] { font-weight: ${bw + 140} !important; }\n`;
+      const why = usesFavourite.length ? `swapped ${usesFavourite.join(', ')} (a ${TOOLS[tool]?.label ?? 'tool'} favourite)` : 'swapped the default face';
+      fixes.push({ id: 'type', label: 'Typeface and weights', what: `${why} for ${display.name === text.name ? display.name + ' throughout' : display.name + ' headings over ' + text.name + ' text'}, at weights ${hw}/${bw}. Drawn from what ${INDUSTRIES[industry]} references use (${display.like}).` });
+    }
+    if (active.has('tracking-default')) {
+      const t1 = between(-0.04, -0.018).toFixed(3), t2 = between(-0.022, -0.008).toFixed(3);
+      css += `/* Tracking tuned by size */\nh1, [data-sc~="h1"] { letter-spacing: ${t1}em !important; }\nh2, h3 { letter-spacing: ${t2}em !important; }\n`;
+      fixes.push({ id: 'tracking-default', label: 'Letter-spacing', what: `tightened headings to ${t1}em / ${t2}em instead of the stock value.` });
+    }
+    if (active.has('sizes-on-scale') && tag.h1Size) {
+      const lo = Math.max(alt.h1SizePx.p10, tag.h1Size * 0.75), hi = Math.min(alt.h1SizePx.p90, tag.h1Size * 1.3);
+      const h1 = +between(Math.min(lo, hi), Math.max(lo, hi)).toFixed(1);
+      const ratio = between(0.5, 0.62), body = pick([15.5, 16.5, 17]);
+      css += `/* Type scale off the framework steps */\nh1, [data-sc~="h1"] { font-size: ${h1}px !important; line-height: ${between(1.0, 1.1).toFixed(2)} !important; }\nh2 { font-size: ${(h1 * ratio).toFixed(1)}px !important; }\np { font-size: ${body}px; }\n`;
+      fixes.push({ id: 'sizes-on-scale', label: 'Type scale', what: `headline ${h1}px (references: ${alt.h1SizePx.p10}-${alt.h1SizePx.p90}px), section heads ${(h1 * ratio).toFixed(1)}px, body ${body}px - off the preset steps.` });
+    }
+    if (active.has('radii-on-scale') && tag.round) {
+      const refR = (P.refRaw[industry] ?? []).flatMap((r) => r.radii).map((v) => parseFloat(v)).filter((v) => v > 0 && v <= 20 && !TW_RADII.includes(v));
+      const r = refR.length ? pick(refR) : pick([3, 5, 10, 14]);
+      css += `/* Corner radius taken from a reference */\n[data-sc~="round"] { border-radius: ${r}px !important; }\n`;
+      fixes.push({ id: 'radii-on-scale', label: 'Corner radius', what: `${r}px, a value ${INDUSTRIES[industry]} references actually use, instead of a preset step.` });
+    }
+    if (active.has('h1-centered')) {
+      const refCentred = parseInt(alt.h1Centered) / 100;
+      if (rand() > refCentred) {
+        css += `/* Hero set left, as most ${industry} references do */\n[data-sc~="hero"], [data-sc~="hero"] * { text-align: left !important; }\n[data-sc~="hero"] { align-items: flex-start !important; }\n[data-sc~="hero"] > *, [data-sc~="hero"] [data-sc~="h1"] { margin-left: 0 !important; justify-content: flex-start !important; align-items: flex-start !important; }\n`;
+        fixes.push({ id: 'h1-centered', label: 'Hero alignment', what: `set the hero left-aligned; only ${alt.h1Centered} of ${INDUSTRIES[industry]} references centre it.` });
+      }
+    }
+    if (active.has('h1-gradient') && tag.grad) {
+      css += `/* Solid headline ink */\n[data-sc~="grad"] { background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }\n`;
+      fixes.push({ id: 'h1-gradient', label: 'Gradient headline', what: 'solid ink instead of gradient-filled text.' });
+    }
+    if (active.has('pill-above-h1')) {
+      css += `/* Pill badge becomes a plain kicker line */\n[data-sc~="pill"] { background: none !important; border: 0 !important; box-shadow: none !important; padding-left: 0 !important; border-radius: 0 !important; }\n`;
+      fixes.push({ id: 'pill-above-h1', label: 'Badge above headline', what: 'turned the pill into a plain line of text.' });
+    }
+    if (active.has('glass') && tag.glass) {
+      css += `/* Solid surfaces instead of backdrop blur */\n[data-sc~="glass"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: ${tag.bodyBg} !important; }\n`;
+      fixes.push({ id: 'glass', label: 'Glass blur', what: 'solid surfaces instead of backdrop blur.' });
+    }
+    if (active.has('many-cards') && tag.card) {
+      const style = pick(['rule', 'flat']);
+      css += style === 'rule'
+        ? `/* Cards become ruled blocks */\n[data-sc~="card"] { box-shadow: none !important; border-width: 1px 0 0 0 !important; border-radius: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }\n`
+        : `/* Cards lose their frames */\n[data-sc~="card"] { box-shadow: none !important; border-color: transparent !important; }\n`;
+      fixes.push({ id: 'many-cards', label: 'Card stacks', what: style === 'rule' ? 'replaced framed cards with ruled blocks.' : 'removed the card frames and shadows.' });
+    }
+    if (active.has('three-col-grid') && tag.grid3) {
+      const tpl = pick(['1.35fr 1fr 1fr', '1fr 1fr', '2fr 1fr 1fr', '1fr 1.2fr']);
+      css += `/* Break the even three-up grid */\n@media (min-width: 900px) { [data-sc~="grid3"] { grid-template-columns: ${tpl} !important; } }\n`;
+      fixes.push({ id: 'three-col-grid', label: 'Three-up grid', what: `columns ${tpl} instead of three equal ones.` });
+    }
+    if (active.has('lucide-icons')) {
+      const sw = between(1.2, 1.6).toFixed(2);
+      css += `/* Lighter icon stroke than the library default */\nsvg.lucide, svg[class*="lucide"] { stroke-width: ${sw} !important; }\n`;
+      fixes.push({ id: 'lucide-icons', label: 'Icons', what: `icon stroke ${sw} instead of the default 2. A different icon set would go further.` });
+    }
+
+    // Advice: tells CSS can't honestly fix.
+    if (active.has('no-hero-image')) advice.push({ id: 'no-hero-image', label: 'No image above the fold', what: `${alt.heroImage} of ${INDUSTRIES[industry]} references show a real product shot or photo up top. Add one; slopcheck won't invent it.` });
+    for (const t of ['copy-buzz', 'copy-stats', 'copy-rights', 'accent-purple', 'dark-page', 'emoji-headings', 'utility-css']) {
+      if (active.has(t)) advice.push({ id: t, label: tells.find((x) => x.id === t)!.label, what: 'a tell for this tool that needs a content or code change, not a style patch.' });
+    }
+
+    // Apply and re-measure.
+    if (fonts.length) {
+      const q = fonts.map((f) => `family=${f.replace(/ /g, '+')}:wght@${(Object.values(POOL).flat().find((x) => x.name === f) as Face).axis}`).join('&');
+      await page.addStyleTag({ url: `https://fonts.googleapis.com/css2?${q}&display=swap` }).catch(() => {});
+    }
+    if (css) await page.addStyleTag({ content: css });
+    await page.evaluate('document.fonts && document.fonts.ready').catch(() => {});
+    await page.waitForTimeout(900);
+    const after = await measure(page, url);
+    const shotA = `data/app/${id}-after.jpg`;
+    await page.screenshot({ path: shotA, type: 'jpeg', quality: 78 });
+
+    let afterPresent = present(after);
+    // h1-gradient also fires on class names containing "gradient", which a
+    // style patch can't remove. After patching, judge it on rendered pixels:
+    // gradient-clipped text that is still painted.
+    if (fixes.some((f) => f.id === 'h1-gradient') && after.facts.gradientTextCount === 0)
+      afterPresent = afterPresent.filter((p) => p !== 'h1-gradient');
+    if (usesFavourite.length && !fonts.length) afterPresent.push('tool-faces');
+    if (usesFavourite.length) beforePresent.push('tool-faces');
+    const tellIds = new Set([...tells.map((t) => t.id), 'tool-faces']);
+    return {
+      id, url, tool, industry, seed, note: TOOLS[tool]?.note,
+      tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : [])],
+      before: { score: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
+      after: { score: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
+      fixes, advice, css, fonts,
+    };
+  } finally {
+    await page.context().close();
+  }
+}

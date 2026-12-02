@@ -6,3 +6,4 @@ data/batch.log
 data/datasets/*.log
 gen/out/**/node_modules/
 gen/template/**/node_modules/
+data/app/

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>slopcheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="/">slopcheck</a>
+    <span class="top-note">Built on 354 measured sites</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Find what makes your site look generated, then undo it.</h1>
+      <p class="lede">Every AI site builder leaves its own fingerprints. Tell us which one you used and slopcheck checks your page against that tool's habits, then rewrites them using what well-made sites in your industry actually do.</p>
+    </section>
+
+    <form id="run" class="panel">
+      <label class="field">
+        <span class="field-label">Your site</span>
+        <input id="url" type="url" required placeholder="https://your-site.lovable.app" autocomplete="url">
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">What did you build it with?</legend>
+        <div class="choices" id="tools"></div>
+        <p class="hint" id="tool-hint"></p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">What's it for?</legend>
+        <div class="choices" id="industries"></div>
+      </fieldset>
+
+      <button class="go" type="submit">Check and undo</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <section id="result" class="result" hidden>
+      <div class="scores">
+        <div class="score"><span class="score-n" id="s-before">–</span><span class="score-l">before</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="score after"><span class="score-n" id="s-after">–</span><span class="score-l">after</span></div>
+        <p class="score-note">Slop score, 0 (clearly hand-tuned) to 100 (all defaults).<br><span id="tells-count"></span></p>
+      </div>
+
+      <div class="compare" id="compare">
+        <img id="img-after" alt="Your page after the undo">
+        <div class="before-wrap" id="before-wrap"><img id="img-before" alt="Your page as it is"></div>
+        <div class="handle" id="handle" aria-hidden="true"></div>
+        <input class="slider" id="slider" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+        <span class="tag tag-l">Before</span><span class="tag tag-r">After</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h2>Tells we found</h2>
+          <ul class="tells" id="tells"></ul>
+        </div>
+        <div>
+          <h2>What we changed</h2>
+          <ul class="fixes" id="fixes"></ul>
+          <div id="advice-wrap" hidden>
+            <h2>What you need to change yourself</h2>
+            <ul class="fixes" id="advice"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="ghost" id="again" type="button">Try another sample</button>
+        <button class="ghost" id="copy" type="button">Copy the CSS</button>
+      </div>
+      <details class="css"><summary>The patch</summary><pre id="css"></pre></details>
+    </section>
+  </main>
+
+  <footer class="foot">References are curated examples of well-made sites, not proven high-converters. Scores measure defaults, not authorship.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
