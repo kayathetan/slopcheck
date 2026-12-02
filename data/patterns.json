@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T10:48:52.599Z",
+  "generated": "2026-12-02T05:32:03.001Z",
   "cohorts": [
     [
       "vibe-lovable",
@@ -30,6 +30,14 @@
       15
     ],
     [
+      "vibe-react-guided",
+      15
+    ],
+    [
+      "vibe-react-plain",
+      15
+    ],
+    [
       "ref-fintech",
       13
     ]
@@ -40,8 +48,8 @@
       "label": "Lucide icon set (3+ icons)",
       "vibe": {
         "k": 177,
-        "n": 262,
-        "p": 0.6755725190839694
+        "n": 292,
+        "p": 0.6061643835616438
       },
       "strict": {
         "k": 54,
@@ -53,19 +61,19 @@
         "n": 62,
         "p": 0.08064516129032258
       },
-      "lift": 7.563255548613187,
+      "lift": 6.797543021498562,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "130/183",
+          "vibe": "130/193",
           "ref": "5/28"
         },
         "beauty-wellness": {
-          "vibe": "21/33",
+          "vibe": "21/43",
           "ref": "0/21"
         },
         "fintech": {
-          "vibe": "10/21",
+          "vibe": "10/31",
           "ref": "0/13"
         }
       }
@@ -74,9 +82,9 @@
       "id": "sizes-on-scale",
       "label": "Almost every font size is on the Tailwind scale",
       "vibe": {
-        "k": 118,
-        "n": 262,
-        "p": 0.45038167938931295
+        "k": 122,
+        "n": 292,
+        "p": 0.4178082191780822
       },
       "strict": {
         "k": 43,
@@ -88,54 +96,19 @@
         "n": 62,
         "p": 0.06451612903225806
       },
-      "lift": 6.178282277518919,
+      "lift": 5.741149261697208,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "88/183",
+          "vibe": "89/193",
           "ref": "2/28"
         },
         "beauty-wellness": {
-          "vibe": "10/33",
+          "vibe": "12/43",
           "ref": "1/21"
         },
         "fintech": {
-          "vibe": "6/21",
-          "ref": "1/13"
-        }
-      }
-    },
-    {
-      "id": "font-single",
-      "label": "One typeface on the whole page",
-      "vibe": {
-        "k": 73,
-        "n": 262,
-        "p": 0.2786259541984733
-      },
-      "strict": {
-        "k": 9,
-        "n": 65,
-        "p": 0.13846153846153847
-      },
-      "ref": {
-        "k": 4,
-        "n": 62,
-        "p": 0.06451612903225806
-      },
-      "lift": 3.8733353160834083,
-      "tell": true,
-      "byIndustry": {
-        "saas": {
-          "vibe": "49/183",
-          "ref": "2/28"
-        },
-        "beauty-wellness": {
-          "vibe": "7/33",
-          "ref": "1/21"
-        },
-        "fintech": {
-          "vibe": "4/21",
+          "vibe": "7/31",
           "ref": "1/13"
         }
       }
@@ -144,9 +117,9 @@
       "id": "no-hero-image",
       "label": "No image above the fold",
       "vibe": {
-        "k": 122,
-        "n": 262,
-        "p": 0.46564885496183206
+        "k": 151,
+        "n": 292,
+        "p": 0.5171232876712328
       },
       "strict": {
         "k": 34,
@@ -158,20 +131,55 @@
         "n": 62,
         "p": 0.11290322580645161
       },
-      "lift": 3.8701087936527023,
+      "lift": 4.288929637220005,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "79/183",
+          "vibe": "89/193",
           "ref": "4/28"
         },
         "beauty-wellness": {
-          "vibe": "19/33",
+          "vibe": "29/43",
           "ref": "0/21"
         },
         "fintech": {
-          "vibe": "15/21",
+          "vibe": "24/31",
           "ref": "3/13"
+        }
+      }
+    },
+    {
+      "id": "font-single",
+      "label": "One typeface on the whole page",
+      "vibe": {
+        "k": 81,
+        "n": 292,
+        "p": 0.2773972602739726
+      },
+      "strict": {
+        "k": 9,
+        "n": 65,
+        "p": 0.13846153846153847
+      },
+      "ref": {
+        "k": 4,
+        "n": 62,
+        "p": 0.06451612903225806
+      },
+      "lift": 3.8568463499970354,
+      "tell": true,
+      "byIndustry": {
+        "saas": {
+          "vibe": "54/193",
+          "ref": "2/28"
+        },
+        "beauty-wellness": {
+          "vibe": "7/43",
+          "ref": "1/21"
+        },
+        "fintech": {
+          "vibe": "7/31",
+          "ref": "1/13"
         }
       }
     },
@@ -179,9 +187,9 @@
       "id": "tracking-default",
       "label": "All letter-spacing is normal or a stock utility value",
       "vibe": {
-        "k": 136,
-        "n": 262,
-        "p": 0.5190839694656488
+        "k": 142,
+        "n": 292,
+        "p": 0.4863013698630137
       },
       "strict": {
         "k": 47,
@@ -193,19 +201,19 @@
         "n": 62,
         "p": 0.12903225806451613
       },
-      "lift": 3.805476346504667,
+      "lift": 3.569685026856943,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "97/183",
+          "vibe": "99/193",
           "ref": "4/28"
         },
         "beauty-wellness": {
-          "vibe": "12/33",
+          "vibe": "14/43",
           "ref": "2/21"
         },
         "fintech": {
-          "vibe": "8/21",
+          "vibe": "10/31",
           "ref": "2/13"
         }
       }
@@ -215,8 +223,8 @@
       "label": "Six or more bordered/shadowed cards",
       "vibe": {
         "k": 91,
-        "n": 262,
-        "p": 0.3473282442748092
+        "n": 292,
+        "p": 0.3116438356164384
       },
       "strict": {
         "k": 26,
@@ -228,19 +236,19 @@
         "n": 62,
         "p": 0.0967741935483871
       },
-      "lift": 3.346578722815434,
+      "lift": 3.01237429127178,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "69/183",
+          "vibe": "69/193",
           "ref": "4/28"
         },
         "beauty-wellness": {
-          "vibe": "7/33",
+          "vibe": "7/43",
           "ref": "0/21"
         },
         "fintech": {
-          "vibe": "6/21",
+          "vibe": "6/31",
           "ref": "2/13"
         }
       }
@@ -249,9 +257,9 @@
       "id": "radii-on-scale",
       "label": "Corner radii are on the Tailwind scale",
       "vibe": {
-        "k": 168,
-        "n": 262,
-        "p": 0.6412213740458015
+        "k": 190,
+        "n": 292,
+        "p": 0.6506849315068494
       },
       "strict": {
         "k": 47,
@@ -263,19 +271,19 @@
         "n": 62,
         "p": 0.25806451612903225
       },
-      "lift": 2.4293456793525685,
+      "lift": 2.4646489622999193,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "124/183",
+          "vibe": "131/193",
           "ref": "9/28"
         },
         "beauty-wellness": {
-          "vibe": "18/33",
+          "vibe": "25/43",
           "ref": "3/21"
         },
         "fintech": {
-          "vibe": "10/21",
+          "vibe": "18/31",
           "ref": "4/13"
         }
       }
@@ -284,9 +292,9 @@
       "id": "utility-css",
       "label": "Tailwind utility classes dominate the markup",
       "vibe": {
-        "k": 212,
-        "n": 262,
-        "p": 0.8091603053435115
+        "k": 242,
+        "n": 292,
+        "p": 0.8287671232876712
       },
       "strict": {
         "k": 64,
@@ -298,19 +306,19 @@
         "n": 62,
         "p": 0.3709677419354839
       },
-      "lift": 2.150209099546897,
+      "lift": 2.2016749214155635,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "157/183",
+          "vibe": "167/193",
           "ref": "15/28"
         },
         "beauty-wellness": {
-          "vibe": "23/33",
+          "vibe": "33/43",
           "ref": "6/21"
         },
         "fintech": {
-          "vibe": "11/21",
+          "vibe": "21/31",
           "ref": "2/13"
         }
       }
@@ -319,9 +327,9 @@
       "id": "font-generic-sans",
       "label": "Body face is Inter, Geist or system-ui",
       "vibe": {
-        "k": 143,
-        "n": 262,
-        "p": 0.5458015267175572
+        "k": 145,
+        "n": 292,
+        "p": 0.4965753424657534
       },
       "strict": {
         "k": 42,
@@ -333,19 +341,19 @@
         "n": 62,
         "p": 0.25806451612903225
       },
-      "lift": 2.0733871634469643,
+      "lift": 1.8897515783921006,
       "tell": true,
       "byIndustry": {
         "saas": {
-          "vibe": "100/183",
+          "vibe": "100/193",
           "ref": "11/28"
         },
         "beauty-wellness": {
-          "vibe": "12/33",
+          "vibe": "13/43",
           "ref": "1/21"
         },
         "fintech": {
-          "vibe": "14/21",
+          "vibe": "15/31",
           "ref": "4/13"
         }
       }
@@ -354,9 +362,9 @@
       "id": "pill-above-h1",
       "label": "Pill badge directly above the headline",
       "vibe": {
-        "k": 53,
-        "n": 262,
-        "p": 0.20229007633587787
+        "k": 62,
+        "n": 292,
+        "p": 0.21232876712328766
       },
       "strict": {
         "k": 16,
@@ -368,90 +376,20 @@
         "n": 62,
         "p": 0.12903225806451613
       },
-      "lift": 1.5269123819981936,
+      "lift": 1.599116422464482,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "41/183",
+          "vibe": "42/193",
           "ref": "4/28"
         },
         "beauty-wellness": {
-          "vibe": "7/33",
+          "vibe": "10/43",
           "ref": "1/21"
         },
         "fintech": {
-          "vibe": "3/21",
+          "vibe": "8/31",
           "ref": "3/13"
-        }
-      }
-    },
-    {
-      "id": "h1-gradient",
-      "label": "Gradient-filled headline text",
-      "vibe": {
-        "k": 77,
-        "n": 262,
-        "p": 0.29389312977099236
-      },
-      "strict": {
-        "k": 29,
-        "n": 65,
-        "p": 0.4461538461538462
-      },
-      "ref": {
-        "k": 12,
-        "n": 62,
-        "p": 0.1935483870967742
-      },
-      "lift": 1.4929773411887104,
-      "tell": false,
-      "byIndustry": {
-        "saas": {
-          "vibe": "57/183",
-          "ref": "9/28"
-        },
-        "beauty-wellness": {
-          "vibe": "7/33",
-          "ref": "0/21"
-        },
-        "fintech": {
-          "vibe": "4/21",
-          "ref": "3/13"
-        }
-      }
-    },
-    {
-      "id": "copy-rights",
-      "label": "\"© 2025 … All rights reserved\" footer",
-      "vibe": {
-        "k": 83,
-        "n": 262,
-        "p": 0.31679389312977096
-      },
-      "strict": {
-        "k": 14,
-        "n": 65,
-        "p": 0.2153846153846154
-      },
-      "ref": {
-        "k": 13,
-        "n": 62,
-        "p": 0.20967741935483872
-      },
-      "lift": 1.4876080303998385,
-      "tell": false,
-      "byIndustry": {
-        "saas": {
-          "vibe": "65/183",
-          "ref": "4/28"
-        },
-        "beauty-wellness": {
-          "vibe": "7/33",
-          "ref": "7/21"
-        },
-        "fintech": {
-          "vibe": "5/21",
-          "ref": "2/13"
         }
       }
     },
@@ -459,9 +397,9 @@
       "id": "weights-round",
       "label": "Every font weight is a round default (400/500/600/700)",
       "vibe": {
-        "k": 252,
-        "n": 262,
-        "p": 0.9618320610687023
+        "k": 280,
+        "n": 292,
+        "p": 0.958904109589041
       },
       "strict": {
         "k": 65,
@@ -473,20 +411,90 @@
         "n": 62,
         "p": 0.6612903225806451
       },
-      "lift": 1.447707539314261,
+      "lift": 1.4433458624344198,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "176/183",
+          "vibe": "186/193",
           "ref": "12/28"
         },
         "beauty-wellness": {
-          "vibe": "31/33",
+          "vibe": "40/43",
           "ref": "17/21"
         },
         "fintech": {
-          "vibe": "20/21",
+          "vibe": "29/31",
           "ref": "12/13"
+        }
+      }
+    },
+    {
+      "id": "copy-rights",
+      "label": "\"© 2025 … All rights reserved\" footer",
+      "vibe": {
+        "k": 84,
+        "n": 292,
+        "p": 0.2876712328767123
+      },
+      "strict": {
+        "k": 14,
+        "n": 65,
+        "p": 0.2153846153846154
+      },
+      "ref": {
+        "k": 13,
+        "n": 62,
+        "p": 0.20967741935483872
+      },
+      "lift": 1.3550379176472953,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "65/193",
+          "ref": "4/28"
+        },
+        "beauty-wellness": {
+          "vibe": "7/43",
+          "ref": "7/21"
+        },
+        "fintech": {
+          "vibe": "6/31",
+          "ref": "2/13"
+        }
+      }
+    },
+    {
+      "id": "h1-gradient",
+      "label": "Gradient-filled headline text",
+      "vibe": {
+        "k": 77,
+        "n": 292,
+        "p": 0.2636986301369863
+      },
+      "strict": {
+        "k": 29,
+        "n": 65,
+        "p": 0.4461538461538462
+      },
+      "ref": {
+        "k": 12,
+        "n": 62,
+        "p": 0.1935483870967742
+      },
+      "lift": 1.3446366932244969,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "57/193",
+          "ref": "9/28"
+        },
+        "beauty-wellness": {
+          "vibe": "7/43",
+          "ref": "0/21"
+        },
+        "fintech": {
+          "vibe": "4/31",
+          "ref": "3/13"
         }
       }
     },
@@ -495,8 +503,8 @@
       "label": "Dark page background",
       "vibe": {
         "k": 54,
-        "n": 262,
-        "p": 0.20610687022900764
+        "n": 292,
+        "p": 0.18493150684931506
       },
       "strict": {
         "k": 19,
@@ -508,19 +516,19 @@
         "n": 62,
         "p": 0.14516129032258066
       },
-      "lift": 1.392788560727492,
+      "lift": 1.2563153248084753,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "36/183",
+          "vibe": "36/193",
           "ref": "7/28"
         },
         "beauty-wellness": {
-          "vibe": "7/33",
+          "vibe": "7/43",
           "ref": "1/21"
         },
         "fintech": {
-          "vibe": "3/21",
+          "vibe": "3/31",
           "ref": "1/13"
         }
       }
@@ -529,9 +537,9 @@
       "id": "three-col-grid",
       "label": "A three-column grid of items",
       "vibe": {
-        "k": 198,
-        "n": 262,
-        "p": 0.7557251908396947
+        "k": 222,
+        "n": 292,
+        "p": 0.7602739726027398
       },
       "strict": {
         "k": 43,
@@ -543,55 +551,20 @@
         "n": 62,
         "p": 0.6612903225806451
       },
-      "lift": 1.140676641808291,
+      "lift": 1.147452818389473,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "144/183",
+          "vibe": "151/193",
           "ref": "21/28"
         },
         "beauty-wellness": {
-          "vibe": "21/33",
+          "vibe": "29/43",
           "ref": "11/21"
         },
         "fintech": {
-          "vibe": "20/21",
+          "vibe": "29/31",
           "ref": "9/13"
-        }
-      }
-    },
-    {
-      "id": "h1-centered",
-      "label": "Hero headline is centred",
-      "vibe": {
-        "k": 105,
-        "n": 262,
-        "p": 0.40076335877862596
-      },
-      "strict": {
-        "k": 32,
-        "n": 65,
-        "p": 0.49230769230769234
-      },
-      "ref": {
-        "k": 23,
-        "n": 62,
-        "p": 0.3709677419354839
-      },
-      "lift": 1.078210340570483,
-      "tell": false,
-      "byIndustry": {
-        "saas": {
-          "vibe": "80/183",
-          "ref": "15/28"
-        },
-        "beauty-wellness": {
-          "vibe": "8/33",
-          "ref": "2/21"
-        },
-        "fintech": {
-          "vibe": "7/21",
-          "ref": "6/13"
         }
       }
     },
@@ -599,9 +572,9 @@
       "id": "glass",
       "label": "Glassmorphism (backdrop blur)",
       "vibe": {
-        "k": 172,
-        "n": 262,
-        "p": 0.6564885496183206
+        "k": 185,
+        "n": 292,
+        "p": 0.6335616438356164
       },
       "strict": {
         "k": 50,
@@ -613,20 +586,55 @@
         "n": 62,
         "p": 0.6451612903225806
       },
-      "lift": 1.017289268250514,
+      "lift": 0.9822949758199956,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "126/183",
+          "vibe": "129/193",
           "ref": "20/28"
         },
         "beauty-wellness": {
-          "vibe": "20/33",
+          "vibe": "25/43",
           "ref": "11/21"
         },
         "fintech": {
-          "vibe": "12/21",
+          "vibe": "17/31",
           "ref": "9/13"
+        }
+      }
+    },
+    {
+      "id": "h1-centered",
+      "label": "Hero headline is centred",
+      "vibe": {
+        "k": 105,
+        "n": 292,
+        "p": 0.3595890410958904
+      },
+      "strict": {
+        "k": 32,
+        "n": 65,
+        "p": 0.49230769230769234
+      },
+      "ref": {
+        "k": 23,
+        "n": 62,
+        "p": 0.3709677419354839
+      },
+      "lift": 0.970132114646283,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "80/193",
+          "ref": "15/28"
+        },
+        "beauty-wellness": {
+          "vibe": "8/43",
+          "ref": "2/21"
+        },
+        "fintech": {
+          "vibe": "7/31",
+          "ref": "6/13"
         }
       }
     },
@@ -635,8 +643,8 @@
       "label": "Accent colour is violet/purple (hue 245-300)",
       "vibe": {
         "k": 20,
-        "n": 262,
-        "p": 0.07633587786259542
+        "n": 292,
+        "p": 0.0684931506849315
       },
       "strict": {
         "k": 8,
@@ -648,19 +656,19 @@
         "n": 62,
         "p": 0.08064516129032258
       },
-      "lift": 0.9524598625410883,
+      "lift": 0.8659386730366109,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "13/183",
+          "vibe": "13/193",
           "ref": "3/28"
         },
         "beauty-wellness": {
-          "vibe": "5/33",
+          "vibe": "5/43",
           "ref": "0/21"
         },
         "fintech": {
-          "vibe": "1/21",
+          "vibe": "1/31",
           "ref": "2/13"
         }
       }
@@ -669,9 +677,9 @@
       "id": "gradient-bgs",
       "label": "Three or more gradient backgrounds",
       "vibe": {
-        "k": 141,
-        "n": 262,
-        "p": 0.5381679389312977
+        "k": 146,
+        "n": 292,
+        "p": 0.5
       },
       "strict": {
         "k": 37,
@@ -683,19 +691,19 @@
         "n": 62,
         "p": 0.5806451612903226
       },
-      "lift": 0.928083348272541,
+      "lift": 0.8634625887493173,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "107/183",
+          "vibe": "108/193",
           "ref": "23/28"
         },
         "beauty-wellness": {
-          "vibe": "14/33",
+          "vibe": "18/43",
           "ref": "8/21"
         },
         "fintech": {
-          "vibe": "8/21",
+          "vibe": "8/31",
           "ref": "5/13"
         }
       }
@@ -705,8 +713,8 @@
       "label": "Two or more stock AI-copy phrases",
       "vibe": {
         "k": 57,
-        "n": 262,
-        "p": 0.21755725190839695
+        "n": 292,
+        "p": 0.1952054794520548
       },
       "strict": {
         "k": 17,
@@ -718,19 +726,19 @@
         "n": 62,
         "p": 0.2903225806451613
       },
-      "lift": 0.7577094317035773,
+      "lift": 0.6832835513441137,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "45/183",
+          "vibe": "45/193",
           "ref": "10/28"
         },
         "beauty-wellness": {
-          "vibe": "4/33",
+          "vibe": "4/43",
           "ref": "3/21"
         },
         "fintech": {
-          "vibe": "3/21",
+          "vibe": "3/31",
           "ref": "5/13"
         }
       }
@@ -739,9 +747,9 @@
       "id": "accent-blue",
       "label": "Accent colour is blue/indigo (hue 200-245)",
       "vibe": {
-        "k": 50,
-        "n": 262,
-        "p": 0.19083969465648856
+        "k": 53,
+        "n": 292,
+        "p": 0.1815068493150685
       },
       "strict": {
         "k": 14,
@@ -753,19 +761,19 @@
         "n": 62,
         "p": 0.3064516129032258
       },
-      "lift": 0.6346616242967529,
+      "lift": 0.6051694524737129,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "36/183",
+          "vibe": "37/193",
           "ref": "8/28"
         },
         "beauty-wellness": {
-          "vibe": "2/33",
+          "vibe": "2/43",
           "ref": "10/21"
         },
         "fintech": {
-          "vibe": "6/21",
+          "vibe": "8/31",
           "ref": "1/13"
         }
       }
@@ -775,8 +783,8 @@
       "label": "Emoji in headings",
       "vibe": {
         "k": 12,
-        "n": 262,
-        "p": 0.04580152671755725
+        "n": 292,
+        "p": 0.0410958904109589
       },
       "strict": {
         "k": 5,
@@ -788,19 +796,19 @@
         "n": 62,
         "p": 0.08064516129032258
       },
-      "lift": 0.6156040314036566,
+      "lift": 0.5636913177009701,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "10/183",
+          "vibe": "10/193",
           "ref": "1/28"
         },
         "beauty-wellness": {
-          "vibe": "2/33",
+          "vibe": "2/43",
           "ref": "4/21"
         },
         "fintech": {
-          "vibe": "0/21",
+          "vibe": "0/31",
           "ref": "0/13"
         }
       }
@@ -809,9 +817,9 @@
       "id": "copy-stats",
       "label": "A \"10K+ users / 99% satisfaction\" stats row",
       "vibe": {
-        "k": 71,
-        "n": 262,
-        "p": 0.27099236641221375
+        "k": 82,
+        "n": 292,
+        "p": 0.2808219178082192
       },
       "strict": {
         "k": 12,
@@ -823,19 +831,19 @@
         "n": 62,
         "p": 0.5645161290322581
       },
-      "lift": 0.48909395613580153,
+      "lift": 0.506203225831263,
       "tell": false,
       "byIndustry": {
         "saas": {
-          "vibe": "52/183",
+          "vibe": "55/193",
           "ref": "12/28"
         },
         "beauty-wellness": {
-          "vibe": "4/33",
+          "vibe": "6/43",
           "ref": "15/21"
         },
         "fintech": {
-          "vibe": "11/21",
+          "vibe": "17/31",
           "ref": "8/13"
         }
       }

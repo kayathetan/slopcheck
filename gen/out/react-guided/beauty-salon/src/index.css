@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mist: #ECE9F1;      /* page: cool violet-grey, like a fresh toner bowl */
+  --color-plum: #2B1934;      /* ink: deep aubergine */
+  --color-toner: #6E4FA8;     /* accent: purple-shampoo violet */
+  --color-lilac: #CFC3E4;     /* soft fills */
+  --color-ash: #D8CAA6;       /* ash blonde, secondary warmth */
+  --color-smoke: #6B5D73;     /* muted text */
+
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-toner);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-lilac);
+}
+
+/* A tress: root-to-tip gradient with fine strand texture on top */
+.tress {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.09) 0 1px,
+      transparent 1px 3px,
+      rgb(0 0 0 / 0.07) 3px 4px,
+      transparent 4px 6px
+    ),
+    linear-gradient(180deg, var(--root), var(--mid) 45%, var(--tip));
+  border-radius: 6px 6px 40% 40% / 6px 6px 12% 12%;
+  transform-origin: 50% -40%;
+  transform: rotate(var(--angle));
+  transition: transform 450ms cubic-bezier(.2, .8, .2, 1), filter 200ms;
+}
+
+.tress[data-active="true"] {
+  transform: rotate(var(--angle)) translateY(22px);
+}
+
+.fan-enter .tress {
+  animation: fan-out 1100ms cubic-bezier(.2, .8, .2, 1) backwards;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+
+@keyframes fan-out {
+  from {
+    transform: rotate(0deg) translateY(-14px);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(var(--angle));
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fan-enter .tress { animation: none; }
+  .tress { transition: none; }
+}

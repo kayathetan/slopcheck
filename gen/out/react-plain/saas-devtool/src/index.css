@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6db;
+  --color-ink: #16140f;
+  --color-ink-2: #3d3a33;
+  --color-mute: #77726a;
+  --color-rule: #d6d0c3;
+  --color-up: #1f9d55;
+  --color-up-soft: #c9ecd6;
+  --color-down: #e5484d;
+  --color-warn: #e8a317;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0.5); }
+  70% { box-shadow: 0 0 0 7px rgb(31 157 85 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.slide-in {
+  animation: slide-in 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot, .slide-in { animation: none; }
+  html { scroll-behavior: auto; }
+}

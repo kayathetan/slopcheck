@@ -1,0 +1,16 @@
+# Claude Code in a Vite+React+Tailwind starter (guided arm). Serve gen/out on :8765 to collect.
+http://localhost:8765/react-guided/saas-invoicing/dist/index.html	business,react-guided
+http://localhost:8765/react-guided/saas-meetings/dist/index.html	business,react-guided
+http://localhost:8765/react-guided/saas-devtool/dist/index.html	business,react-guided
+http://localhost:8765/react-guided/saas-crm/dist/index.html	business,react-guided
+http://localhost:8765/react-guided/saas-hiring/dist/index.html	business,react-guided
+http://localhost:8765/react-guided/beauty-skincare/dist/index.html	lifestyle,react-guided
+http://localhost:8765/react-guided/beauty-salon/dist/index.html	lifestyle,react-guided
+http://localhost:8765/react-guided/beauty-yoga/dist/index.html	lifestyle,react-guided
+http://localhost:8765/react-guided/beauty-supplements/dist/index.html	lifestyle,react-guided
+http://localhost:8765/react-guided/beauty-perfume/dist/index.html	lifestyle,react-guided
+http://localhost:8765/react-guided/fin-budget/dist/index.html	finance,react-guided
+http://localhost:8765/react-guided/fin-invest/dist/index.html	finance,react-guided
+http://localhost:8765/react-guided/fin-business-bank/dist/index.html	finance,react-guided
+http://localhost:8765/react-guided/fin-crypto/dist/index.html	finance,react-guided
+http://localhost:8765/react-guided/fin-insurance/dist/index.html	finance,react-guided

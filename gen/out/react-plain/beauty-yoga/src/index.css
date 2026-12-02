@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f4efe7;
+  --color-paper-dark: #e9e1d4;
+  --color-ink: #1e2721;
+  --color-ink-soft: #4a554d;
+  --color-moss: #3d5244;
+  --color-clay: #b45f3c;
+  --color-clay-soft: #e8c9b5;
+  --color-line: #d6ccbc;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+::selection {
+  @apply bg-clay-soft text-ink;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+}

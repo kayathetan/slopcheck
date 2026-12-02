@@ -1,0 +1,16 @@
+# Claude Code in a Vite+React+Tailwind starter (plain arm). Serve gen/out on :8765 to collect.
+http://localhost:8765/react-plain/saas-invoicing/dist/index.html	business,react-plain
+http://localhost:8765/react-plain/saas-meetings/dist/index.html	business,react-plain
+http://localhost:8765/react-plain/saas-devtool/dist/index.html	business,react-plain
+http://localhost:8765/react-plain/saas-crm/dist/index.html	business,react-plain
+http://localhost:8765/react-plain/saas-hiring/dist/index.html	business,react-plain
+http://localhost:8765/react-plain/beauty-skincare/dist/index.html	lifestyle,react-plain
+http://localhost:8765/react-plain/beauty-salon/dist/index.html	lifestyle,react-plain
+http://localhost:8765/react-plain/beauty-yoga/dist/index.html	lifestyle,react-plain
+http://localhost:8765/react-plain/beauty-supplements/dist/index.html	lifestyle,react-plain
+http://localhost:8765/react-plain/beauty-perfume/dist/index.html	lifestyle,react-plain
+http://localhost:8765/react-plain/fin-budget/dist/index.html	finance,react-plain
+http://localhost:8765/react-plain/fin-invest/dist/index.html	finance,react-plain
+http://localhost:8765/react-plain/fin-business-bank/dist/index.html	finance,react-plain
+http://localhost:8765/react-plain/fin-crypto/dist/index.html	finance,react-plain
+http://localhost:8765/react-plain/fin-insurance/dist/index.html	finance,react-plain

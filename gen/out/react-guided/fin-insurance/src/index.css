@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hall: #edeff6;
+  --color-paper: #f8f9fc;
+  --color-ink: #1e1f3a;
+  --color-cobalt: #2b3fd6;
+  --color-cobalt-deep: #1f2fa8;
+  --color-tag: #ffd447;
+  --color-muted: #5d6079;
+  --color-line: #c9ccdd;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-hall);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-variation-settings: "wdth" 62;
+  font-weight: 850;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+.wide {
+  font-variation-settings: "wdth" 118;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Price tag that hangs off a counted item */
+.tag {
+  transform-origin: 50% 0;
+  animation: swing 700ms cubic-bezier(.3, 1.6, .5, 1) both;
+}
+
+@keyframes swing {
+  0% { transform: rotate(-28deg) scale(.6); opacity: 0; }
+  60% { transform: rotate(9deg) scale(1); opacity: 1; }
+  100% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag { animation: none; transform: rotate(-4deg); }
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+details summary::-webkit-details-marker { display: none; }
+details[open] .plus { transform: rotate(45deg); }

@@ -1,0 +1,58 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #e6ecef;
+  --color-sheet: #fbfcfd;
+  --color-ink: #18232e;
+  --color-muted: #5b6b78;
+  --color-rule: #c9d3d9;
+  --color-mark: #f3d64b;
+  --color-act: #1f6e6a;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-act);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Highlighter stroke: grows left to right when a line is marked */
+.mark {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 80%;
+  transition: background-size 700ms cubic-bezier(0.6, 0, 0.2, 1);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+.mark[data-on="true"] {
+  background-size: 100% 80%;
+}
+
+.note-in {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.note-in[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mark, .note-in { transition: none; }
+}

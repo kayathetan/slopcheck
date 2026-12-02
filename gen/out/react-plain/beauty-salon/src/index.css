@@ -1,0 +1,76 @@
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/instrument-sans";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f3ede3;
+  --color-paper-deep: #e9e0d1;
+  --color-ink: #211b18;
+  --color-ink-soft: #5b514b;
+  --color-oxblood: #6e2026;
+  --color-oxblood-deep: #521419;
+  --color-clay: #d39a74;
+  --color-stone: #c9bfae;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    @apply bg-oxblood text-paper;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-oxblood);
+    outline-offset: 3px;
+  }
+}
+
+@utility display {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+  letter-spacing: -0.02em;
+}
+
+@utility leader {
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+  background-size: 7px 7px;
+  background-position: 0 70%;
+  background-repeat: repeat-x;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes drift {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.strand {
+  stroke-dasharray: 1200;
+  animation: drift 3.2s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}

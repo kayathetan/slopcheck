@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #eef1ec;
+  --color-paper-deep: #e1e7e1;
+  --color-ink: #18281f;
+  --color-ink-soft: #4a5a50;
+  --color-fresh: #f7d54a;
+  --color-amber: #9a5418;
+  --color-glass: #d6e3dc;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "wdth" 75;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48, "wdth" 85;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.ui {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Oxidation slider */
+.oxi-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff6cf, #f7d54a 25%, #e3a13a 55%, #b46a22 80%, #7a3e10);
+  cursor: pointer;
+}
+.oxi-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  box-shadow: 0 2px 0 var(--color-ink);
+}
+.oxi-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+}
+.oxi-range:focus-visible {
+  outline-offset: 6px;
+}
+
+.liquid {
+  transition: fill 300ms ease;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-mark {
+  transform: rotate(45deg);
+}
+.faq-mark {
+  transition: transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .liquid,
+  .faq-mark {
+    transition: none;
+  }
+}

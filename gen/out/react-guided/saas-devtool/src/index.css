@@ -1,0 +1,41 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f3f6f8;
+  --color-card: #ffffff;
+  --color-ink: #172033;
+  --color-muted: #5b6577;
+  --color-rule: #d5dce4;
+  --color-up: #2e9f6b;
+  --color-degraded: #e3a32b;
+  --color-down: #d2463f;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes tick-in {
+  from { transform: scaleY(0.2); opacity: 0.3; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.tick-in {
+  transform-origin: bottom;
+  animation: tick-in 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-in { animation: none; }
+}

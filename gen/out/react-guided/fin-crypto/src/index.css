@@ -1,0 +1,50 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "tailwindcss";
+
+@theme {
+  --color-lichen: #e7ebe3;
+  --color-paper: #f7f8f4;
+  --color-ink: #17262b;
+  --color-ink-soft: #4a5a5e;
+  --color-rule: #c9d0c6;
+  --color-ultra: #3443d9;
+  --color-ultra-deep: #2632b0;
+  --color-amber: #c98a00;
+  --color-amber-wash: #f6e8c4;
+  --color-moss: #2d7356;
+  --color-moss-wash: #d7eadf;
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-lichen);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ultra);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The one orchestrated moment: the signing sheet arrives and its decoded lines resolve. */
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.sheet-in { animation: sheet-in 700ms cubic-bezier(.2,.7,.2,1) both 150ms; }
+.line-in { animation: line-in 520ms cubic-bezier(.3,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in, .line-in { animation: none; }
+}

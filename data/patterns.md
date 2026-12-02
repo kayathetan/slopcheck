@@ -1,66 +1,66 @@
 # Vibecoded UI patterns
 
-Generated 2026-12-01 by `npm run patterns`.
+Generated 2026-12-02 by `npm run patterns`.
 
-Usable pages: 324 (33 dropped as blank, walled or broken). vibe-lovable 177, vibe-v0 40, ref-saas 28, ref-beauty-wellness 21, vibe-bolt 15, vibe-claude-guided 15, vibe-claude-plain 15, ref-fintech 13.
+Usable pages: 354 (33 dropped as blank, walled or broken). vibe-lovable 177, vibe-v0 40, ref-saas 28, ref-beauty-wellness 21, vibe-bolt 15, vibe-claude-guided 15, vibe-claude-plain 15, vibe-react-guided 15, vibe-react-plain 15, ref-fintech 13.
 
 References are curated quality examples, not verified high-converters. "Tell" means: on at least 25% of vibecoded pages, 1.5x the reference rate or more, and the 95% intervals do not overlap.
 
 | | Feature | Vibecoded | *.lovable.app only | References | Ratio | SaaS v/r | Beauty v/r | Fintech v/r |
 |---|---|---|---|---|---|---|---|---|
-| **tell** | Lucide icon set (3+ icons) | 68% (177/262) | 83% | 8% (5/62) | 7.6x | 130/183 / 5/28 | 21/33 / 0/21 | 10/21 / 0/13 |
-| **tell** | Almost every font size is on the Tailwind scale | 45% (118/262) | 66% | 6% (4/62) | 6.2x | 88/183 / 2/28 | 10/33 / 1/21 | 6/21 / 1/13 |
-| **tell** | One typeface on the whole page | 28% (73/262) | 14% | 6% (4/62) | 3.9x | 49/183 / 2/28 | 7/33 / 1/21 | 4/21 / 1/13 |
-| **tell** | No image above the fold | 47% (122/262) | 52% | 11% (7/62) | 3.9x | 79/183 / 4/28 | 19/33 / 0/21 | 15/21 / 3/13 |
-| **tell** | All letter-spacing is normal or a stock utility value | 52% (136/262) | 72% | 13% (8/62) | 3.8x | 97/183 / 4/28 | 12/33 / 2/21 | 8/21 / 2/13 |
-| **tell** | Six or more bordered/shadowed cards | 35% (91/262) | 40% | 10% (6/62) | 3.3x | 69/183 / 4/28 | 7/33 / 0/21 | 6/21 / 2/13 |
-| **tell** | Corner radii are on the Tailwind scale | 64% (168/262) | 72% | 26% (16/62) | 2.4x | 124/183 / 9/28 | 18/33 / 3/21 | 10/21 / 4/13 |
-| **tell** | Tailwind utility classes dominate the markup | 81% (212/262) | 98% | 37% (23/62) | 2.2x | 157/183 / 15/28 | 23/33 / 6/21 | 11/21 / 2/13 |
-| **tell** | Body face is Inter, Geist or system-ui | 55% (143/262) | 65% | 26% (16/62) | 2.1x | 100/183 / 11/28 | 12/33 / 1/21 | 14/21 / 4/13 |
-|  | Pill badge directly above the headline | 20% (53/262) | 25% | 13% (8/62) | 1.5x | 41/183 / 4/28 | 7/33 / 1/21 | 3/21 / 3/13 |
-|  | Gradient-filled headline text | 29% (77/262) | 45% | 19% (12/62) | 1.5x | 57/183 / 9/28 | 7/33 / 0/21 | 4/21 / 3/13 |
-|  | "© 2025 … All rights reserved" footer | 32% (83/262) | 22% | 21% (13/62) | 1.5x | 65/183 / 4/28 | 7/33 / 7/21 | 5/21 / 2/13 |
-|  | Every font weight is a round default (400/500/600/700) | 96% (252/262) | 100% | 66% (41/62) | 1.4x | 176/183 / 12/28 | 31/33 / 17/21 | 20/21 / 12/13 |
-|  | Dark page background | 21% (54/262) | 29% | 15% (9/62) | 1.4x | 36/183 / 7/28 | 7/33 / 1/21 | 3/21 / 1/13 |
-|  | A three-column grid of items | 76% (198/262) | 66% | 66% (41/62) | 1.1x | 144/183 / 21/28 | 21/33 / 11/21 | 20/21 / 9/13 |
-|  | Hero headline is centred | 40% (105/262) | 49% | 37% (23/62) | 1.1x | 80/183 / 15/28 | 8/33 / 2/21 | 7/21 / 6/13 |
-|  | Glassmorphism (backdrop blur) | 66% (172/262) | 77% | 65% (40/62) | 1.0x | 126/183 / 20/28 | 20/33 / 11/21 | 12/21 / 9/13 |
-|  | Accent colour is violet/purple (hue 245-300) | 8% (20/262) | 12% | 8% (5/62) | 1.0x | 13/183 / 3/28 | 5/33 / 0/21 | 1/21 / 2/13 |
-|  | Three or more gradient backgrounds | 54% (141/262) | 57% | 58% (36/62) | 0.9x | 107/183 / 23/28 | 14/33 / 8/21 | 8/21 / 5/13 |
-|  | Two or more stock AI-copy phrases | 22% (57/262) | 26% | 29% (18/62) | 0.8x | 45/183 / 10/28 | 4/33 / 3/21 | 3/21 / 5/13 |
-|  | Accent colour is blue/indigo (hue 200-245) | 19% (50/262) | 22% | 31% (19/62) | 0.6x | 36/183 / 8/28 | 2/33 / 10/21 | 6/21 / 1/13 |
-|  | Emoji in headings | 5% (12/262) | 8% | 8% (5/62) | 0.6x | 10/183 / 1/28 | 2/33 / 4/21 | 0/21 / 0/13 |
-|  | A "10K+ users / 99% satisfaction" stats row | 27% (71/262) | 18% | 56% (35/62) | 0.5x | 52/183 / 12/28 | 4/33 / 15/21 | 11/21 / 8/13 |
+| **tell** | Lucide icon set (3+ icons) | 61% (177/292) | 83% | 8% (5/62) | 6.8x | 130/193 / 5/28 | 21/43 / 0/21 | 10/31 / 0/13 |
+| **tell** | Almost every font size is on the Tailwind scale | 42% (122/292) | 66% | 6% (4/62) | 5.7x | 89/193 / 2/28 | 12/43 / 1/21 | 7/31 / 1/13 |
+| **tell** | No image above the fold | 52% (151/292) | 52% | 11% (7/62) | 4.3x | 89/193 / 4/28 | 29/43 / 0/21 | 24/31 / 3/13 |
+| **tell** | One typeface on the whole page | 28% (81/292) | 14% | 6% (4/62) | 3.9x | 54/193 / 2/28 | 7/43 / 1/21 | 7/31 / 1/13 |
+| **tell** | All letter-spacing is normal or a stock utility value | 49% (142/292) | 72% | 13% (8/62) | 3.6x | 99/193 / 4/28 | 14/43 / 2/21 | 10/31 / 2/13 |
+| **tell** | Six or more bordered/shadowed cards | 31% (91/292) | 40% | 10% (6/62) | 3.0x | 69/193 / 4/28 | 7/43 / 0/21 | 6/31 / 2/13 |
+| **tell** | Corner radii are on the Tailwind scale | 65% (190/292) | 72% | 26% (16/62) | 2.5x | 131/193 / 9/28 | 25/43 / 3/21 | 18/31 / 4/13 |
+| **tell** | Tailwind utility classes dominate the markup | 83% (242/292) | 98% | 37% (23/62) | 2.2x | 167/193 / 15/28 | 33/43 / 6/21 | 21/31 / 2/13 |
+| **tell** | Body face is Inter, Geist or system-ui | 50% (145/292) | 65% | 26% (16/62) | 1.9x | 100/193 / 11/28 | 13/43 / 1/21 | 15/31 / 4/13 |
+|  | Pill badge directly above the headline | 21% (62/292) | 25% | 13% (8/62) | 1.6x | 42/193 / 4/28 | 10/43 / 1/21 | 8/31 / 3/13 |
+|  | Every font weight is a round default (400/500/600/700) | 96% (280/292) | 100% | 66% (41/62) | 1.4x | 186/193 / 12/28 | 40/43 / 17/21 | 29/31 / 12/13 |
+|  | "© 2025 … All rights reserved" footer | 29% (84/292) | 22% | 21% (13/62) | 1.4x | 65/193 / 4/28 | 7/43 / 7/21 | 6/31 / 2/13 |
+|  | Gradient-filled headline text | 26% (77/292) | 45% | 19% (12/62) | 1.3x | 57/193 / 9/28 | 7/43 / 0/21 | 4/31 / 3/13 |
+|  | Dark page background | 18% (54/292) | 29% | 15% (9/62) | 1.3x | 36/193 / 7/28 | 7/43 / 1/21 | 3/31 / 1/13 |
+|  | A three-column grid of items | 76% (222/292) | 66% | 66% (41/62) | 1.1x | 151/193 / 21/28 | 29/43 / 11/21 | 29/31 / 9/13 |
+|  | Glassmorphism (backdrop blur) | 63% (185/292) | 77% | 65% (40/62) | 1.0x | 129/193 / 20/28 | 25/43 / 11/21 | 17/31 / 9/13 |
+|  | Hero headline is centred | 36% (105/292) | 49% | 37% (23/62) | 1.0x | 80/193 / 15/28 | 8/43 / 2/21 | 7/31 / 6/13 |
+|  | Accent colour is violet/purple (hue 245-300) | 7% (20/292) | 12% | 8% (5/62) | 0.9x | 13/193 / 3/28 | 5/43 / 0/21 | 1/31 / 2/13 |
+|  | Three or more gradient backgrounds | 50% (146/292) | 57% | 58% (36/62) | 0.9x | 108/193 / 23/28 | 18/43 / 8/21 | 8/31 / 5/13 |
+|  | Two or more stock AI-copy phrases | 20% (57/292) | 26% | 29% (18/62) | 0.7x | 45/193 / 10/28 | 4/43 / 3/21 | 3/31 / 5/13 |
+|  | Accent colour is blue/indigo (hue 200-245) | 18% (53/292) | 22% | 31% (19/62) | 0.6x | 37/193 / 8/28 | 2/43 / 10/21 | 8/31 / 1/13 |
+|  | Emoji in headings | 4% (12/292) | 8% | 8% (5/62) | 0.6x | 10/193 / 1/28 | 2/43 / 4/21 | 0/31 / 0/13 |
+|  | A "10K+ users / 99% satisfaction" stats row | 28% (82/292) | 18% | 56% (35/62) | 0.5x | 55/193 / 12/28 | 6/43 / 15/21 | 17/31 / 8/13 |
 
 ## By generator
 
 Share of each tool's pages showing the feature, against the references. Small groups (under ~20) are indicative only.
 
-| Feature | bolt (n=15) | claude-guided (n=15) | claude-plain (n=15) | lovable (n=177) | v0 (n=40) | References |
-|---|---|---|---|---|---|---|
-| Lucide icon set (3+ icons) | 73% | 0% | 0% | 79% | 65% | 8% |
-| Almost every font size is on the Tailwind scale | 67% | 0% | 0% | 51% | 45% | 6% |
-| One typeface on the whole page | 60% | 27% | 0% | 28% | 25% | 6% |
-| No image above the fold | 40% | 100% | 100% | 33% | 68% | 11% |
-| All letter-spacing is normal or a stock utility value | 80% | 0% | 0% | 58% | 53% | 13% |
-| Six or more bordered/shadowed cards | 47% | 0% | 0% | 42% | 23% | 10% |
-| Corner radii are on the Tailwind scale | 80% | 47% | 0% | 64% | 88% | 26% |
-| Tailwind utility classes dominate the markup | 80% | 0% | 0% | 90% | 100% | 37% |
-| Body face is Inter, Geist or system-ui | 60% | 0% | 60% | 59% | 50% | 26% |
-| Pill badge directly above the headline | 0% | 7% | 7% | 25% | 15% | 13% |
-| Gradient-filled headline text | 47% | 0% | 0% | 37% | 10% | 19% |
-| "© 2025 … All rights reserved" footer | 60% | 0% | 0% | 31% | 50% | 21% |
-| Every font weight is a round default (400/500/600/700) | 93% | 73% | 100% | 97% | 100% | 66% |
-| Dark page background | 47% | 7% | 0% | 21% | 20% | 15% |
-| A three-column grid of items | 60% | 73% | 100% | 75% | 78% | 66% |
-| Hero headline is centred | 53% | 0% | 0% | 45% | 43% | 37% |
-| Glassmorphism (backdrop blur) | 60% | 0% | 100% | 70% | 60% | 65% |
-| Accent colour is violet/purple (hue 245-300) | 0% | 7% | 0% | 11% | 0% | 8% |
-| Three or more gradient backgrounds | 47% | 20% | 33% | 60% | 50% | 58% |
-| Two or more stock AI-copy phrases | 47% | 0% | 0% | 23% | 25% | 29% |
-| Accent colour is blue/indigo (hue 200-245) | 20% | 40% | 0% | 23% | 3% | 31% |
-| Emoji in headings | 0% | 0% | 0% | 6% | 3% | 8% |
-| A "10K+ users / 99% satisfaction" stats row | 13% | 20% | 47% | 23% | 45% | 56% |
+| Feature | bolt (n=15) | claude-guided (n=15) | claude-plain (n=15) | lovable (n=177) | react-guided (n=15) | react-plain (n=15) | v0 (n=40) | References |
+|---|---|---|---|---|---|---|---|---|
+| Lucide icon set (3+ icons) | 73% | 0% | 0% | 79% | 0% | 0% | 65% | 8% |
+| Almost every font size is on the Tailwind scale | 67% | 0% | 0% | 51% | 13% | 13% | 45% | 6% |
+| No image above the fold | 40% | 100% | 100% | 33% | 100% | 93% | 68% | 11% |
+| One typeface on the whole page | 60% | 27% | 0% | 28% | 53% | 0% | 25% | 6% |
+| All letter-spacing is normal or a stock utility value | 80% | 0% | 0% | 58% | 20% | 20% | 53% | 13% |
+| Six or more bordered/shadowed cards | 47% | 0% | 0% | 42% | 0% | 0% | 23% | 10% |
+| Corner radii are on the Tailwind scale | 80% | 47% | 0% | 64% | 60% | 87% | 88% | 26% |
+| Tailwind utility classes dominate the markup | 80% | 0% | 0% | 90% | 100% | 100% | 100% | 37% |
+| Body face is Inter, Geist or system-ui | 60% | 0% | 60% | 59% | 0% | 13% | 50% | 26% |
+| Pill badge directly above the headline | 0% | 7% | 7% | 25% | 33% | 27% | 15% | 13% |
+| Every font weight is a round default (400/500/600/700) | 93% | 73% | 100% | 97% | 87% | 100% | 100% | 66% |
+| "© 2025 … All rights reserved" footer | 60% | 0% | 0% | 31% | 0% | 7% | 50% | 21% |
+| Gradient-filled headline text | 47% | 0% | 0% | 37% | 0% | 0% | 10% | 19% |
+| Dark page background | 47% | 7% | 0% | 21% | 0% | 0% | 20% | 15% |
+| A three-column grid of items | 60% | 73% | 100% | 75% | 67% | 93% | 78% | 66% |
+| Glassmorphism (backdrop blur) | 60% | 0% | 100% | 70% | 13% | 73% | 60% | 65% |
+| Hero headline is centred | 53% | 0% | 0% | 45% | 0% | 0% | 43% | 37% |
+| Accent colour is violet/purple (hue 245-300) | 0% | 7% | 0% | 11% | 0% | 0% | 0% | 8% |
+| Three or more gradient backgrounds | 47% | 20% | 33% | 60% | 20% | 13% | 50% | 58% |
+| Two or more stock AI-copy phrases | 47% | 0% | 0% | 23% | 0% | 0% | 25% | 29% |
+| Accent colour is blue/indigo (hue 200-245) | 20% | 40% | 0% | 23% | 20% | 0% | 3% | 31% |
+| Emoji in headings | 0% | 0% | 0% | 6% | 0% | 0% | 3% | 8% |
+| A "10K+ users / 99% satisfaction" stats row | 13% | 20% | 47% | 23% | 33% | 40% | 45% | 56% |
 
 ## What the references do instead
 
@@ -92,11 +92,11 @@ Share of each tool's pages showing the feature, against the references. Small gr
 
 | Phrase | Vibecoded | References |
 |---|---|---|
-| in seconds | 16% | 18% |
-| ai-powered | 16% | 15% |
-| journey | 11% | 8% |
+| in seconds | 15% | 18% |
+| ai-powered | 14% | 15% |
+| journey | 10% | 8% |
 | transform | 7% | 2% |
-| seamless | 7% | 13% |
+| seamless | 6% | 13% |
 | effortless | 5% | 10% |
 | unlock | 4% | 15% |
 | all-in-one | 4% | 10% |
