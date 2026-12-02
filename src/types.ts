@@ -22,6 +22,8 @@ export interface PageFacts {
   webfonts: string[];
   /** composition facts: hero, badge, cards, accent colour, copy */
   layout: LayoutFacts;
+  /** spacing, hero rhythm, surfaces, components, headline shape (v2 collection) */
+  rhythm?: any;
 }
 
 export interface LayoutFacts {

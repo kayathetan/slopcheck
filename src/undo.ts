@@ -36,7 +36,7 @@ type Patterns = {
   features: PatternFeature[];
   alternatives: Record<string, { h1Centered: string; heroImage: string; h1SizePx: { p10: number; p50: number; p90: number } }>;
   toolFaces: Record<string, [string, number][]>;
-  refRaw: Record<string, { h1: number; centred: boolean; radii: string[] }[]>;
+  refRaw: Record<string, any[]>;
 };
 const loadPatterns = (): Patterns => JSON.parse(readFileSync('data/patterns.json', 'utf8'));
 
@@ -135,17 +135,41 @@ const TAG = `(() => {
     if (rad > 0 && rad < 40 && !(r.height <= 2 * rad + 1)) { tags.push('round'); n.round++; }
     if (tags.length) e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' ' + tags.join(' ')).trim());
   }
+  // lede: first block of own text under the h1 (same rule as the extractor)
+  if (h1) {
+    const hb = h1.getBoundingClientRect();
+    const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    const l = all.filter((e) => e !== h1 && !h1.contains(e) && !e.contains(h1) && own(e).length >= 40 &&
+      e.getBoundingClientRect().top >= hb.bottom - 2 && e.getBoundingClientRect().top - hb.bottom < 260)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+    if (l) l.setAttribute('data-sc', ((l.getAttribute('data-sc') || '') + ' lede').trim());
+  }
+  for (const h2 of document.querySelectorAll('h2')) {
+    const p = h2.previousElementSibling;
+    if (p && vis(p) && (p.textContent || '').trim().length < 40 && parseFloat(cs(p).fontSize) <= 15)
+      p.setAttribute('data-sc', ((p.getAttribute('data-sc') || '') + ' eyebrow').trim());
+  }
+  const TWW = [320, 384, 448, 512, 576, 640, 672, 768, 896, 1024, 1152, 1280, 1400, 1536];
+  const widths = {};
+  for (const e of all) {
+    const s = cs(e), mw = Math.round(parseFloat(s.maxWidth));
+    if (TWW.includes(mw)) { e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' tw' + mw).trim()); widths[mw] = 1; }
+    if (e.tagName === 'SECTION' || (e.parentElement && e.parentElement.tagName === 'MAIN')) e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' section').trim());
+    const r = e.getBoundingClientRect();
+    if ((e.tagName === 'BUTTON' || e.tagName === 'A') && r.height >= 24 && r.height <= 64 && parseFloat(s.borderRadius) >= r.height / 2 - 1 && (e.textContent || '').trim().length < 40)
+      e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' pillbtn').trim());
+  }
   const bg = cs(document.body).backgroundColor;
-  return { ...n, bodyBg: bg === 'rgba(0, 0, 0, 0)' ? 'rgb(255, 255, 255)' : bg, h1Size: h1 ? parseFloat(cs(h1).fontSize) : 0 };
+  return { ...n, widths: Object.keys(widths).map(Number), ink: h1 ? cs(h1).color : 'rgb(0,0,0)', bodyBg: bg === 'rgba(0, 0, 0, 0)' ? 'rgb(255, 255, 255)' : bg, h1Size: h1 ? parseFloat(cs(h1).fontSize) : 0 };
 })()`;
 
 export type Fix = { id: string; label: string; what: string };
 export type RunResult = {
   id: string; url: string; tool: string; industry: string; seed: number; note?: string;
   tells: Tell[];
-  before: { score: number; verdict: string; shot: string; present: string[] };
-  after: { score: number; verdict: string; shot: string; present: string[] };
-  fixes: Fix[]; advice: Fix[]; css: string; fonts: string[];
+  before: { score: number; slop: number; verdict: string; shot: string; present: string[] };
+  after: { score: number; slop: number; verdict: string; shot: string; present: string[] };
+  fixes: Fix[]; copy: Fix[]; advice: Fix[]; css: string; fonts: string[];
 };
 
 async function open(browser: Browser, url: string): Promise<Page> {
@@ -266,9 +290,63 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       fixes.push({ id: 'lucide-icons', label: 'Icons', what: `icon stroke ${sw} instead of the default 2. A different icon set would go further.` });
     }
 
+    const R = (P.refRaw[industry] ?? []) as any[];
+    const refVals = (k: string) => R.flatMap((r) => (Array.isArray(r[k]) ? r[k] : [r[k]])).filter((v) => typeof v === 'number' && Number.isFinite(v));
+    if (active.has('lede-loose')) {
+      const pool = refVals('ledeLH').filter((v) => v >= 1.15 && v < 1.5);
+      const lh = pool.length ? pick(pool) : +between(1.3, 1.45).toFixed(2);
+      css += `/* Subheading set at a reference line-height */\n[data-sc~="lede"] { line-height: ${lh} !important; }\n`;
+      fixes.push({ id: 'lede-loose', label: 'Subheading spacing', what: `line-height ${lh} (a ${INDUSTRIES[industry]} reference value) instead of a loose 1.5+.` });
+    }
+    if (active.has('lede-grey')) {
+      const mix = Math.round(between(82, 94));
+      css += `/* Subheading closer to the headline ink */\n[data-sc~="lede"] { color: color-mix(in srgb, ${tag.ink} ${mix}%, ${tag.bodyBg}) !important; }\n`;
+      fixes.push({ id: 'lede-grey', label: 'Grey subheading', what: `set in the headline's ink at ${mix}% instead of a separate grey; most references barely grey it.` });
+    }
+    if (active.has('container-tw') && tag.widths.length) {
+      const pool = refVals('containers').filter((v) => v >= 880 && v <= 1440 && ![896, 1024, 1152, 1280, 1400].includes(v));
+      const base = pool.length ? pick(pool) : Math.round(between(1080, 1240));
+      const map = (w: number) => (w >= 880 ? base : Math.round(w * base / 1200 / 2) * 2 + 6);
+      css += `/* Content widths taken off the max-w steps */\n` + tag.widths.map((w: number) => `[data-sc~="tw${w}"] { max-width: ${map(w)}px !important; }`).join('\n') + '\n';
+      fixes.push({ id: 'container-tw', label: 'Content width', what: `main column ${base}px (a width a reference uses) instead of ${tag.widths.filter((w: number) => w >= 880).join('/') || tag.widths.join('/')}px preset steps; narrower columns scaled to match.` });
+    }
+    if (active.has('section-pad-big') || active.has('spacing-grid')) {
+      const pool = refVals('sectionPad').filter((v) => v >= 40 && v <= 100);
+      const top = pool.length ? pick(pool) : Math.round(between(56, 92));
+      const bot = Math.round(top * between(0.8, 1.15));
+      css += `/* Section rhythm from a reference, top and bottom not identical */\n[data-sc~="section"] { padding-top: ${top}px !important; padding-bottom: ${bot}px !important; }\n`;
+      fixes.push({ id: 'section-pad-big', label: 'Section spacing', what: `sections padded ${top}px / ${bot}px (reference values) instead of an oversized, perfectly symmetric step.` });
+    }
+    if (active.has('btn-pill')) {
+      const pool = refVals('btnRadius').filter((v) => v > 0 && v <= 14);
+      const br = pool.length ? pick(pool) : pick([4, 6, 7, 10]);
+      css += `/* Buttons with a reference corner instead of full pills */\n[data-sc~="pillbtn"] { border-radius: ${br}px !important; }\n`;
+      fixes.push({ id: 'btn-pill', label: 'Button shape', what: `${br}px corners instead of full pills.` });
+    }
+
+    // Copy: previewed in the page, but these belong in the source.
+    const copy: Fix[] = [];
+    if (active.has('hl-period')) {
+      const was = await page.evaluate(`(() => { const h = document.querySelector('h1'); let t, it = document.createNodeIterator(h, NodeFilter.SHOW_TEXT), last = null; while ((t = it.nextNode())) if (t.textContent.trim()) last = t; if (last && /\\.\\s*$/.test(last.textContent)) { last.textContent = last.textContent.replace(/\\.\\s*$/, ''); } return h.textContent.trim(); })()`);
+      copy.push({ id: 'hl-period', label: 'Headline full stop', what: `dropped the full stop: "${String(was).slice(0, 90)}". Good sites almost never end a headline with one.` });
+    }
+    if (active.has('h2-period')) {
+      const n = await page.evaluate<number>(`(() => { let n = 0; for (const h of document.querySelectorAll('h2')) { const it = document.createNodeIterator(h, NodeFilter.SHOW_TEXT); let t, last = null; while ((t = it.nextNode())) if (t.textContent.trim()) last = t; if (last && /\\.\\s*$/.test(last.textContent)) { last.textContent = last.textContent.replace(/\\.\\s*$/, ''); n++; } } return n; })()`);
+      if (n) copy.push({ id: 'h2-period', label: 'Section heading full stops', what: `dropped the full stop from ${n} section headings.` });
+    }
+    if (active.has('lede-long')) {
+      const r = await page.evaluate<any>(`(() => { const l = document.querySelector('[data-sc~="lede"]'); if (!l) return null; const t = l.textContent.trim().replace(/\\s+/g, ' '); const first = (t.match(/^.*?[.!?](\\s|$)/) || [t])[0].trim(); if (l.children.length === 0 && first.split(' ').length <= 22 && first.length < t.length) { l.textContent = first; return { was: t.split(' ').length, now: first.split(' ').length, text: first }; } return { was: t.split(' ').length, now: null }; })()`);
+      if (r) copy.push({ id: 'lede-long', label: 'Long subheading', what: r.now ? `cut from ${r.was} to ${r.now} words by keeping the first sentence: "${r.text.slice(0, 120)}". References run about 14.` : `${r.was} words; references run about 14. Rewrite it shorter.` });
+    }
+    if (active.has('eyebrows')) {
+      const n = await page.evaluate<number>(`(() => { const e = document.querySelectorAll('[data-sc~="eyebrow"]'); e.forEach((x) => (x.style.display = 'none')); return e.length; })()`);
+      if (n) copy.push({ id: 'eyebrows', label: 'Labels above headings', what: `hid ${n} small labels above section headings; 95% of references don't use them.` });
+    }
+    if (active.has('emdash')) copy.push({ id: 'emdash', label: 'Em-dashes', what: 'heavy em-dash use is a strong tell for this tool. Rewrite those sentences with full stops or commas.' });
+
     // Advice: tells CSS can't honestly fix.
     if (active.has('no-hero-image')) advice.push({ id: 'no-hero-image', label: 'No image above the fold', what: `${alt.heroImage} of ${INDUSTRIES[industry]} references show a real product shot or photo up top. Add one; slopcheck won't invent it.` });
-    for (const t of ['copy-buzz', 'copy-stats', 'copy-rights', 'accent-purple', 'dark-page', 'emoji-headings', 'utility-css']) {
+    for (const t of ['copy-buzz', 'copy-stats', 'copy-rights', 'accent-purple', 'dark-page', 'emoji-headings', 'utility-css', 'spacing-grid']) {
       if (active.has(t)) advice.push({ id: t, label: tells.find((x) => x.id === t)!.label, what: 'a tell for this tool that needs a content or code change, not a style patch.' });
     }
 
@@ -293,12 +371,17 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
     if (usesFavourite.length && !fonts.length) afterPresent.push('tool-faces');
     if (usesFavourite.length) beforePresent.push('tool-faces');
     const tellIds = new Set([...tells.map((t) => t.id), 'tool-faces']);
+    // Tell score: share of this tool's tells present, each weighted by how
+    // strongly it separates the tool from good sites (log of the rate ratio).
+    const w = (id: string) => { const t = tells.find((x) => x.id === id); return t ? Math.log((t.toolRate + 0.01) / (t.refRate + 0.01)) : 1; };
+    const totalW = tells.reduce((a, t) => a + w(t.id), 0) + (usesFavourite.length ? 1 : 0);
+    const tellScore = (ids: string[]) => Math.round(100 * ids.filter((i) => tellIds.has(i)).reduce((a, i) => a + w(i), 0) / (totalW || 1));
     return {
       id, url, tool, industry, seed, note: TOOLS[tool]?.note,
       tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : [])],
-      before: { score: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
-      after: { score: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
-      fixes, advice, css, fonts,
+      before: { score: tellScore(beforePresent), slop: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
+      after: { score: tellScore(afterPresent), slop: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
+      fixes, copy, advice, css, fonts,
     };
   } finally {
     await page.context().close();

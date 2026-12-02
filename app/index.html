@@ -47,7 +47,7 @@
         <div class="score"><span class="score-n" id="s-before">–</span><span class="score-l">before</span></div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="score after"><span class="score-n" id="s-after">–</span><span class="score-l">after</span></div>
-        <p class="score-note">Slop score, 0 (clearly hand-tuned) to 100 (all defaults).<br><span id="tells-count"></span></p>
+        <p class="score-note"><span id="score-what"></span><br><span id="tells-count"></span></p>
       </div>
 
       <div class="compare" id="compare">
@@ -66,6 +66,10 @@
         <div>
           <h2>What we changed</h2>
           <ul class="fixes" id="fixes"></ul>
+          <div id="copy-wrap" hidden>
+            <h2>Copy changes to make in your source</h2>
+            <ul class="fixes" id="copyfix"></ul>
+          </div>
           <div id="advice-wrap" hidden>
             <h2>What you need to change yourself</h2>
             <ul class="fixes" id="advice"></ul>

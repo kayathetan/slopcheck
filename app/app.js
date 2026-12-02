@@ -59,7 +59,8 @@ function render(d) {
   $('s-before').textContent = d.before.score;
   $('s-after').textContent = d.after.score;
   const b = d.before.present.length, a = d.after.present.length;
-  $('tells-count').textContent = `${b} of this tool's tells before, ${a} after.`;
+  $('score-what').textContent = `How much of ${toolLabel(d.tool)}'s fingerprint is on the page, 0 to 100, weighted by how strongly each tell sets it apart from good sites.`;
+  $('tells-count').textContent = `${b} tells before, ${a} after. General slop score ${d.before.slop} → ${d.after.slop}.`;
   $('img-before').src = shot(d.before.shot);
   $('img-after').src = shot(d.after.shot);
 
@@ -78,6 +79,8 @@ function render(d) {
   if (!tells.children.length) tells.innerHTML = '<li>None of this tool\'s known tells showed up.</li>';
 
   list($('fixes'), d.fixes, 'Nothing to change automatically.');
+  $('copy-wrap').hidden = !(d.copy || []).length;
+  list($('copyfix'), d.copy || []);
   $('advice-wrap').hidden = !d.advice.length;
   list($('advice'), d.advice);
   $('css').textContent = d.css || '/* no patch */';

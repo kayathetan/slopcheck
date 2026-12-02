@@ -11,7 +11,8 @@
     "rank": "tsx bin/rank.ts",
     "collect": "tsx bin/collect.ts",
     "patterns": "tsx bin/patterns.ts",
-    "app": "tsx bin/app.ts"
+    "app": "tsx bin/app.ts",
+    "discover": "tsx bin/discover.ts"
   },
   "keywords": [],
   "author": "",

@@ -148,6 +148,11 @@ writeFileSync('data/patterns.json', JSON.stringify({ generated: new Date().toISO
   refRaw: Object.fromEntries(['saas', 'beauty-wellness', 'fintech'].map((ind) => [ind, ref.filter((r) => industryOf(r) === ind).map((r) => ({
     h1: r.facts.layout.h1SizePx, centred: r.facts.layout.h1Centered,
     radii: Object.keys(r.facts.radii).slice(0, 6),
+    containers: Object.keys(r.facts.rhythm?.containers ?? {}).map(Number),
+    sectionPad: (r.facts.rhythm?.sectionPad ?? []).filter((x: number) => x > 0),
+    ledeLH: r.facts.rhythm?.lede?.lineHeight ?? null,
+    ledeLum: r.facts.rhythm?.lede?.lumDiff ?? null,
+    btnRadius: (r.facts.rhythm?.buttons ?? []).map((b: any) => b.r).filter((x: number) => x < 40),
   }))])),
 }, null, 2));
 console.log(md);

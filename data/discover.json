@@ -1,0 +1,876 @@
+[
+  {
+    "id": "sp-off4",
+    "label": "Share of spacing values NOT a multiple of 4px",
+    "refMedian": 0.2645569620253165,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.22760625778762286,
+        "median": 0.0664451827242525
+      },
+      "Claude Code": {
+        "auc": 0.47446236559139787,
+        "median": 0.29081632653061223
+      },
+      "Claude + design skill": {
+        "auc": 0.5204301075268817,
+        "median": 0.286144578313253
+      }
+    }
+  },
+  {
+    "id": "sp-off8",
+    "label": "Share of spacing values NOT a multiple of 8px",
+    "refMedian": 0.49056603773584906,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.30582860307351517,
+        "median": 0.3342618384401114
+      },
+      "Claude Code": {
+        "auc": 0.5370967741935484,
+        "median": 0.5968109339407744
+      },
+      "Claude + design skill": {
+        "auc": 0.546236559139785,
+        "median": 0.5179856115107914
+      }
+    }
+  },
+  {
+    "id": "sp-distinct",
+    "label": "Distinct spacing values used",
+    "refMedian": 26,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.11290322580645161,
+        "median": 13
+      },
+      "Claude Code": {
+        "auc": 0.4088709677419355,
+        "median": 26
+      },
+      "Claude + design skill": {
+        "auc": 0.33198924731182794,
+        "median": 21
+      }
+    }
+  },
+  {
+    "id": "sp-odd",
+    "label": "Share of spacing values that are odd px (e.g. 13, 27)",
+    "refMedian": 0.07865168539325842,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.1353315796760349,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.3639784946236559,
+        "median": 0.011461318051575931
+      },
+      "Claude + design skill": {
+        "auc": 0.4674731182795699,
+        "median": 0.08053691275167785
+      }
+    }
+  },
+  {
+    "id": "gap-even",
+    "label": "Share of stacks spaced perfectly evenly (gap CV < 0.03)",
+    "refMedian": 0.625,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.3100512252526651,
+        "median": 0.375
+      },
+      "Claude Code": {
+        "auc": 0.135752688172043,
+        "median": 0.17647058823529413
+      },
+      "Claude + design skill": {
+        "auc": 0.18521505376344086,
+        "median": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "id": "gap-cv",
+    "label": "Median unevenness of stacked gaps (CV)",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.6319742489270386,
+        "median": 0.2
+      },
+      "Claude Code": {
+        "auc": 0.742741935483871,
+        "median": 0.26956327617387293
+      },
+      "Claude + design skill": {
+        "auc": 0.7120967741935483,
+        "median": 0.2041241452319315
+      }
+    }
+  },
+  {
+    "id": "sec-pad",
+    "label": "Median section top padding (px)",
+    "refMedian": 80,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.555507806904455,
+        "median": 80
+      },
+      "Claude Code": {
+        "auc": 0.7091069849690539,
+        "median": 104
+      },
+      "Claude + design skill": {
+        "auc": 0.7012820512820512,
+        "median": 112
+      }
+    }
+  },
+  {
+    "id": "container-tw",
+    "label": "Share of container max-widths on the Tailwind scale",
+    "refMedian": 0.046511627906976744,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.886300706077807,
+        "median": 0.9
+      },
+      "Claude Code": {
+        "auc": 0.7260752688172043,
+        "median": 0.9473684210526315
+      },
+      "Claude + design skill": {
+        "auc": 0.6849462365591398,
+        "median": 0.26666666666666666
+      }
+    }
+  },
+  {
+    "id": "lede-gap",
+    "label": "Gap from headline to subheading (px)",
+    "refMedian": 26,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.47072879330943845,
+        "median": 24
+      },
+      "Claude Code": {
+        "auc": 0.534074074074074,
+        "median": 28
+      },
+      "Claude + design skill": {
+        "auc": 0.5622222222222222,
+        "median": 28
+      }
+    }
+  },
+  {
+    "id": "lede-gaprel",
+    "label": "Gap from headline to subheading (x headline size)",
+    "refMedian": 0.413,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.49420549581839907,
+        "median": 0.4
+      },
+      "Claude Code": {
+        "auc": 0.4648148148148148,
+        "median": 0.375
+      },
+      "Claude + design skill": {
+        "auc": 0.4140740740740741,
+        "median": 0.333
+      }
+    }
+  },
+  {
+    "id": "lede-ratio",
+    "label": "Headline size ÷ subheading size",
+    "refMedian": 3.29,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.46696535244922344,
+        "median": 3.09
+      },
+      "Claude Code": {
+        "auc": 0.6533333333333333,
+        "median": 4
+      },
+      "Claude + design skill": {
+        "auc": 0.7340740740740741,
+        "median": 4.55
+      }
+    }
+  },
+  {
+    "id": "lede-words",
+    "label": "Subheading length (words)",
+    "refMedian": 14,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.6287335722819594,
+        "median": 17
+      },
+      "Claude Code": {
+        "auc": 0.9148148148148149,
+        "median": 31
+      },
+      "Claude + design skill": {
+        "auc": 0.8648148148148148,
+        "median": 30
+      }
+    }
+  },
+  {
+    "id": "lede-width",
+    "label": "Subheading line length (ch)",
+    "refMedian": 56,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.6519115890083632,
+        "median": 64
+      },
+      "Claude Code": {
+        "auc": 0.5381481481481482,
+        "median": 57
+      },
+      "Claude + design skill": {
+        "auc": 0.3937037037037037,
+        "median": 51
+      }
+    }
+  },
+  {
+    "id": "lede-lh",
+    "label": "Subheading line-height",
+    "refMedian": 1.35,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.7289127837514934,
+        "median": 1.5
+      },
+      "Claude Code": {
+        "auc": 0.9607407407407408,
+        "median": 1.63
+      },
+      "Claude + design skill": {
+        "auc": 0.8474074074074074,
+        "median": 1.55
+      }
+    }
+  },
+  {
+    "id": "lede-grey",
+    "label": "Subheading greyed vs headline (luminance gap)",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.6286140979689366,
+        "median": 0.2
+      },
+      "Claude Code": {
+        "auc": 0.7233333333333334,
+        "median": 0.187
+      },
+      "Claude + design skill": {
+        "auc": 0.5825925925925926,
+        "median": 0.176
+      }
+    }
+  },
+  {
+    "id": "lede-centred",
+    "label": "Subheading centred",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5297491039426523,
+        "median": 1
+      },
+      "Claude Code": {
+        "auc": 0.25555555555555554,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.25555555555555554,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "h1-lh",
+    "label": "Headline line-height",
+    "refMedian": 1.08,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.43962455606291223,
+        "median": 1
+      },
+      "Claude Code": {
+        "auc": 0.4527777777777778,
+        "median": 1.02
+      },
+      "Claude + design skill": {
+        "auc": 0.22067901234567902,
+        "median": 0.98
+      }
+    }
+  },
+  {
+    "id": "hl-words",
+    "label": "Headline length (words)",
+    "refMedian": 5,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.4176391002875021,
+        "median": 5
+      },
+      "Claude Code": {
+        "auc": 0.6796296296296296,
+        "median": 8
+      },
+      "Claude + design skill": {
+        "auc": 0.6996913580246914,
+        "median": 8
+      }
+    }
+  },
+  {
+    "id": "hl-period",
+    "label": "Headline ends with a full stop",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5352346670358576,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.9193548387096774,
+        "median": 1
+      },
+      "Claude + design skill": {
+        "auc": 0.9026881720430108,
+        "median": 1
+      }
+    }
+  },
+  {
+    "id": "hl-sentences",
+    "label": "Headline sentences (2 = \"Do X. Do Y.\")",
+    "refMedian": 1,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5806451612903226,
+        "median": 1
+      },
+      "Claude Code": {
+        "auc": 0.6338709677419355,
+        "median": 1
+      },
+      "Claude + design skill": {
+        "auc": 0.6922043010752689,
+        "median": 1
+      }
+    }
+  },
+  {
+    "id": "hl-comma",
+    "label": "Headline has a comma (\"X, then Y\")",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.49179703724214313,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.5274193548387097,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.5274193548387097,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "hl-dash",
+    "label": "Headline has a dash",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.4967465042226222,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.4838709677419355,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.4838709677419355,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "hl-your",
+    "label": "Headline says \"your\"",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.4982348054824865,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.5440860215053763,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.510752688172043,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "hl-imperative",
+    "label": "Headline opens with a command verb",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5342655406340856,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.5177419354838709,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.5010752688172043,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "h2-period",
+    "label": "Share of section headings ending in a full stop",
+    "refMedian": 0.1,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.3585767686556832,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.8223118279569892,
+        "median": 0.8333333333333334
+      },
+      "Claude + design skill": {
+        "auc": 0.5448924731182796,
+        "median": 0.2
+      }
+    }
+  },
+  {
+    "id": "h2-centred",
+    "label": "Share of section headings centred",
+    "refMedian": 0.3333333333333333,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5477640869444829,
+        "median": 0.5
+      },
+      "Claude Code": {
+        "auc": 0.153494623655914,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.07258064516129033,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "h2-words",
+    "label": "Median section heading length (words)",
+    "refMedian": 4,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.49311565696302123,
+        "median": 4
+      },
+      "Claude Code": {
+        "auc": 0.7698924731182796,
+        "median": 6
+      },
+      "Claude + design skill": {
+        "auc": 0.657258064516129,
+        "median": 6
+      }
+    }
+  },
+  {
+    "id": "emdash",
+    "label": "Em-dashes per 1,000 characters of copy",
+    "refMedian": 0.25,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.49446213484701645,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.7532258064516129,
+        "median": 1.0863661053775122
+      },
+      "Claude + design skill": {
+        "auc": 0.23870967741935484,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "eyebrow",
+    "label": "Small label lines above section headings",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.630901287553648,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.9080645161290323,
+        "median": 4
+      },
+      "Claude + design skill": {
+        "auc": 0.45940860215053764,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "hair-panels",
+    "label": "Hairline-bordered rounded panels (wide)",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5861830264433061,
+        "median": 1
+      },
+      "Claude Code": {
+        "auc": 0.5755376344086022,
+        "median": 1
+      },
+      "Claude + design skill": {
+        "auc": 0.3948924731182796,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "hair-cards",
+    "label": "Hairline-bordered rounded cards",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.627128616918178,
+        "median": 1
+      },
+      "Claude Code": {
+        "auc": 0.553494623655914,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.3602150537634409,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "pills",
+    "label": "Pill-shaped chips/buttons/badges",
+    "refMedian": 4,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.4752526650976049,
+        "median": 3
+      },
+      "Claude Code": {
+        "auc": 0.5309139784946236,
+        "median": 5
+      },
+      "Claude + design skill": {
+        "auc": 0.4080645161290323,
+        "median": 1
+      }
+    }
+  },
+  {
+    "id": "btn-radius",
+    "label": "Median button corner radius (px)",
+    "refMedian": 8,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5610318643105529,
+        "median": 10
+      },
+      "Claude Code": {
+        "auc": 0.680327868852459,
+        "median": 999
+      },
+      "Claude + design skill": {
+        "auc": 0.5765027322404371,
+        "median": 8
+      }
+    }
+  },
+  {
+    "id": "btn-radius-tw",
+    "label": "Share of buttons with a Tailwind-step radius",
+    "refMedian": 0.15789473684210525,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5490738769427294,
+        "median": 0.18181818181818182
+      },
+      "Claude Code": {
+        "auc": 0.5046448087431694,
+        "median": 0.125
+      },
+      "Claude + design skill": {
+        "auc": 0.6062841530054645,
+        "median": 0.45454545454545453
+      }
+    }
+  },
+  {
+    "id": "btn-h",
+    "label": "Median button height (px)",
+    "refMedian": 40,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5690866510538641,
+        "median": 40
+      },
+      "Claude Code": {
+        "auc": 0.6770491803278689,
+        "median": 43
+      },
+      "Claude + design skill": {
+        "auc": 0.7319672131147541,
+        "median": 48
+      }
+    }
+  },
+  {
+    "id": "btn-px",
+    "label": "Median button side padding (px)",
+    "refMedian": 12,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5719608260591867,
+        "median": 12
+      },
+      "Claude Code": {
+        "auc": 0.7112021857923497,
+        "median": 16.896
+      },
+      "Claude + design skill": {
+        "auc": 0.6587431693989071,
+        "median": 20
+      }
+    }
+  },
+  {
+    "id": "radii-distinct",
+    "label": "Distinct corner radii",
+    "refMedian": 12,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.16713969264848402,
+        "median": 5
+      },
+      "Claude Code": {
+        "auc": 0.1293010752688172,
+        "median": 5
+      },
+      "Claude + design skill": {
+        "auc": 0.10698924731182796,
+        "median": 4
+      }
+    }
+  },
+  {
+    "id": "shadows-distinct",
+    "label": "Distinct shadows",
+    "refMedian": 5,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.3520005537865153,
+        "median": 3
+      },
+      "Claude Code": {
+        "auc": 0.16370967741935483,
+        "median": 2
+      },
+      "Claude + design skill": {
+        "auc": 0.12473118279569892,
+        "median": 1
+      }
+    }
+  },
+  {
+    "id": "shadow-soft",
+    "label": "Share of shadows that are faint (alpha ≤ .1)",
+    "refMedian": 0.5,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.6868088467614534,
+        "median": 0.875
+      },
+      "Claude Code": {
+        "auc": 0.5775641025641025,
+        "median": 1
+      },
+      "Claude + design skill": {
+        "auc": 0.6281746031746032,
+        "median": 1
+      }
+    }
+  },
+  {
+    "id": "sizes-distinct",
+    "label": "Distinct font sizes",
+    "refMedian": 13,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.24688495085144677,
+        "median": 9
+      },
+      "Claude Code": {
+        "auc": 0.6760752688172043,
+        "median": 17
+      },
+      "Claude + design skill": {
+        "auc": 0.2954301075268817,
+        "median": 11
+      }
+    }
+  },
+  {
+    "id": "colors-distinct",
+    "label": "Distinct text colours",
+    "refMedian": 11,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.3790322580645161,
+        "median": 9
+      },
+      "Claude Code": {
+        "auc": 0.46344086021505376,
+        "median": 10
+      },
+      "Claude + design skill": {
+        "auc": 0.21155913978494623,
+        "median": 7
+      }
+    }
+  },
+  {
+    "id": "grey-text",
+    "label": "Share of text in neutral grey (not ink, not colour)",
+    "refMedian": 0.056910569105691054,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.3266994323688218,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.6373655913978494,
+        "median": 0.2647058823529412
+      },
+      "Claude + design skill": {
+        "auc": 0.16774193548387098,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "faces",
+    "label": "Distinct typefaces",
+    "refMedian": 3,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.27166689741104805,
+        "median": 2
+      },
+      "Claude Code": {
+        "auc": 0.38870967741935486,
+        "median": 3
+      },
+      "Claude + design skill": {
+        "auc": 0.13870967741935483,
+        "median": 2
+      }
+    }
+  },
+  {
+    "id": "serif-head",
+    "label": "Headline in a serif",
+    "refMedian": 0,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.5804374913470857,
+        "median": 0
+      },
+      "Claude Code": {
+        "auc": 0.4838709677419355,
+        "median": 0
+      },
+      "Claude + design skill": {
+        "auc": 0.4838709677419355,
+        "median": 0
+      }
+    }
+  },
+  {
+    "id": "elements",
+    "label": "Page elements (complexity)",
+    "refMedian": 2088,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.06475841063270109,
+        "median": 423
+      },
+      "Claude Code": {
+        "auc": 0.004301075268817204,
+        "median": 307
+      },
+      "Claude + design skill": {
+        "auc": 0.0032258064516129032,
+        "median": 235
+      }
+    }
+  },
+  {
+    "id": "sections",
+    "label": "Number of sections",
+    "refMedian": 10,
+    "groups": {
+      "Lovable/v0/Bolt": {
+        "auc": 0.28918039595735845,
+        "median": 6
+      },
+      "Claude Code": {
+        "auc": 0.38091397849462366,
+        "median": 8
+      },
+      "Claude + design skill": {
+        "auc": 0.3002688172043011,
+        "median": 6
+      }
+    }
+  }
+]

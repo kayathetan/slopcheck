@@ -162,6 +162,112 @@ export function collectFacts(): Omit<PageFacts, 'url'> {
     scripts: Array.from(document.scripts).map((s) => s.src).filter(Boolean).slice(0, 40),
   };
 
+
+  // ---- Rhythm and structure ---------------------------------------------
+  // How the page is SPACED and BUILT, not just what values it uses: the
+  // heading-to-subheading gap, the lede's measure and greyness, spacing
+  // steps, hairline panels, pill chips, how evenly stacked things sit, and
+  // the shape of the headline copy. Raw numbers; the miner decides.
+  const rhythm = (() => {
+    const px = (v: string) => parseFloat(v) || 0;
+    const vis = (el: Element) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const lumOf = (c: string) => {
+      const m = c.match(/([\d.]+), ([\d.]+), ([\d.]+)/);
+      if (!m) return 0;
+      const [r, g, b] = [m[1], m[2], m[3]].map(Number);
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    };
+    const spacing: Record<string, number> = {};
+    const containers: Record<string, number> = {};
+    const sectionPad: number[] = [];
+    let hairlinePanels = 0, hairlineCards = 0, pills = 0, eyebrows = 0, labels = 0, inputs = 0;
+    const buttons: { r: number; py: number; px: number; w: string; h: number }[] = [];
+    const gapCVs: number[] = [];
+    for (const el of els) {
+      if (!vis(el)) continue;
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      for (const v of [cs.paddingTop, cs.paddingBottom, cs.paddingLeft, cs.paddingRight, cs.marginTop, cs.marginBottom, cs.rowGap, cs.columnGap]) {
+        const n = px(v); if (n > 0 && n < 400) bump(spacing, String(Math.round(n * 2) / 2));
+      }
+      if (cs.maxWidth !== 'none' && px(cs.maxWidth) > 300) bump(containers, String(Math.round(px(cs.maxWidth))));
+      if (el.tagName === 'SECTION' || (el.parentElement && el.parentElement.tagName === 'MAIN')) sectionPad.push(px(cs.paddingTop));
+      const bw = [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth].map(px);
+      const rad = px(cs.borderTopLeftRadius);
+      if (bw.every((w) => w > 0 && w <= 1.5) && rad >= 10) { if (r.width >= 480) hairlinePanels++; else if (r.width >= 140 && r.height >= 80) hairlineCards++; }
+      const txt = (el.textContent || '').trim();
+      if (rad >= r.height / 2 - 1 && r.height >= 22 && r.height <= 52 && txt.length > 0 && txt.length <= 32 && el.children.length <= 2 &&
+          (bw[0] > 0 || cs.backgroundColor !== 'rgba(0, 0, 0, 0)')) pills++;
+      if ((el.tagName === 'BUTTON' || (el.tagName === 'A' && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && px(cs.paddingLeft) >= 10)) && txt.length < 40)
+        buttons.push({ r: rad, py: px(cs.paddingTop), px: px(cs.paddingLeft), w: cs.fontWeight, h: Math.round(r.height) });
+      if (el.tagName === 'LABEL') labels++;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') inputs++;
+      // Even spacing: stacked children of a column container, gaps between them.
+      const kids = Array.from(el.children).filter(vis);
+      if (kids.length >= 3 && (cs.flexDirection === 'column' || cs.display === 'block' || cs.display === 'grid')) {
+        const rs = kids.map((k) => k.getBoundingClientRect());
+        const stacked = rs.every((x, i) => i === 0 || x.top >= rs[i - 1].bottom - 1);
+        if (stacked) {
+          const gaps = rs.slice(1).map((x, i) => x.top - rs[i].bottom).filter((g) => g >= 0);
+          if (gaps.length >= 2) {
+            const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+            if (mean >= 4) gapCVs.push(Math.sqrt(gaps.reduce((a, g) => a + (g - mean) ** 2, 0) / gaps.length) / mean);
+          }
+        }
+      }
+    }
+    // Eyebrows: a short small line directly above an h2.
+    for (const h2 of Array.from(document.querySelectorAll('h2'))) {
+      const prev = h2.previousElementSibling;
+      if (!prev || !vis(prev)) continue;
+      const pcs = getComputedStyle(prev), t = (prev.textContent || '').trim();
+      if (t.length > 0 && t.length < 40 && px(pcs.fontSize) <= 15) eyebrows++;
+    }
+    // Hero: h1, then the lede and the gap between them.
+    let lede: any = null;
+    if (h1) {
+      const hb = h1.getBoundingClientRect(), h1c = getComputedStyle(h1);
+      const cands = els.filter((e) => {
+        if (!vis(e) || e === h1 || h1.contains(e) || e.contains(h1)) return false;
+        const own = Array.from(e.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent || '').join('').trim();
+        const rr = e.getBoundingClientRect();
+        return own.length >= 40 && rr.top >= hb.bottom - 2 && rr.top - hb.bottom < 260;
+      }).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      const l = cands[0];
+      if (l) {
+        const lcs = getComputedStyle(l), lr = l.getBoundingClientRect(), fs = px(lcs.fontSize);
+        const words = (l.textContent || '').trim().split(/\s+/).length;
+        lede = {
+          gapPx: Math.round(lr.top - hb.bottom), gapRel: +((lr.top - hb.bottom) / px(h1c.fontSize)).toFixed(3),
+          sizePx: fs, sizeRatio: +(px(h1c.fontSize) / fs).toFixed(2), words,
+          widthCh: Math.round(lr.width / (fs * 0.5)), lineHeight: +(px(lcs.lineHeight) / fs).toFixed(2) || 0,
+          lumDiff: +Math.abs(lumOf(lcs.color) - lumOf(h1c.color)).toFixed(3),
+          centred: lcs.textAlign === 'center',
+        };
+      }
+    }
+    const h1t = (h1?.textContent || '').trim().replace(/\s+/g, ' ');
+    const headline = {
+      words: h1t ? h1t.split(' ').length : 0,
+      sentences: h1t.split(/[.!?]+/).filter((x) => x.trim()).length,
+      endsPeriod: /\.$/.test(h1t),
+      comma: /,/.test(h1t),
+      dash: /[—–]/.test(h1t),
+      your: /\byour\b/i.test(h1t),
+      imperative: /^(find|build|create|turn|get|make|start|launch|grow|ship|meet|discover|transform|unlock|stop|track|write|design|manage|save|own)\b/i.test(h1t),
+    };
+    const h2s = Array.from(document.querySelectorAll('h2')).map((h) => (h.textContent || '').trim()).filter(Boolean);
+    const lh1 = h1 ? px(getComputedStyle(h1).lineHeight) / (px(getComputedStyle(h1).fontSize) || 1) : 0;
+    const h2c = Array.from(document.querySelectorAll('h2')).filter(vis);
+    return {
+      spacing, containers, sectionPad, hairlinePanels, hairlineCards, pills, eyebrows, labels, inputs, buttons: buttons.slice(0, 30),
+      gapCVs, lede, headline, h1LineHeight: +lh1.toFixed(2),
+      h2Centred: h2c.length ? h2c.filter((h) => getComputedStyle(h).textAlign === 'center').length / h2c.length : 0,
+      h2Period: h2s.length ? h2s.filter((t) => /\.$/.test(t)).length / h2s.length : 0,
+      h2Words: h2s.map((t) => t.split(/\s+/).length),
+      emDashes: ((document.body.innerText || '').match(/—/g) || []).length,
+    };
+  })();
+
   const webfonts = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
     .map((l) => (l as HTMLLinkElement).href)
     .filter((h) => /fonts\.googleapis|typekit|fonts\.bunny|use\.typekit/.test(h));
@@ -183,5 +289,6 @@ export function collectFacts(): Omit<PageFacts, 'url'> {
     elementCount: els.length,
     webfonts,
     layout,
+    rhythm,
   };
 }

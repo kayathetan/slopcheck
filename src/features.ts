@@ -99,5 +99,25 @@ export const FEATURES: { id: string; label: string; test: (r: Row) => boolean }[
     test: (r) => (r.facts.layout.text.match(/\b\d[\d,.]*\s?[kKmM]?\+|\b\d{2,3}%/g) || []).length >= 3 },
   { id: 'copy-rights', label: '"© 2025 … All rights reserved" footer',
     test: (r) => /©\s?20\d\d.{0,60}all rights reserved/i.test(r.facts.layout.text) },
+  // Rhythm, copy shape and spacing system (v2 extractor; found by bin/discover.ts)
+  { id: 'hl-period', label: 'Headline ends with a full stop', test: (r) => !!r.facts.rhythm?.headline.endsPeriod },
+  { id: 'lede-long', label: 'Subheading runs past 24 words', test: (r) => (r.facts.rhythm?.lede?.words ?? 0) > 24 },
+  { id: 'lede-loose', label: 'Subheading set loose (line-height 1.5+)', test: (r) => (r.facts.rhythm?.lede?.lineHeight ?? 0) >= 1.5 },
+  { id: 'lede-grey', label: 'Subheading greyed out against the headline', test: (r) => (r.facts.rhythm?.lede?.lumDiff ?? 0) >= 0.15 },
+  { id: 'eyebrows', label: 'Small labels above section headings (2+)', test: (r) => (r.facts.rhythm?.eyebrows ?? 0) >= 2 },
+  { id: 'h2-period', label: 'Section headings end with full stops', test: (r) => (r.facts.rhythm?.h2Period ?? 0) >= 0.5 },
+  { id: 'emdash', label: 'Heavy em-dash use in copy', test: (r) => !!r.facts.rhythm && r.facts.rhythm.emDashes / Math.max(1, r.facts.layout.text.length) * 1000 >= 0.6 },
+  { id: 'container-tw', label: 'Content widths on Tailwind max-w steps', test: (r) => {
+    const c = r.facts.rhythm?.containers ?? {}, n = total(c);
+    return n > 0 && Object.entries(c).filter(([k]) => [320, 384, 448, 512, 576, 640, 672, 768, 896, 1024, 1152, 1280, 1400, 1536].includes(+k)).reduce((a, [, v]) => a + (v as number), 0) / n >= 0.7; } },
+  { id: 'spacing-grid', label: 'All spacing locked to a 4px grid', test: (r) => {
+    const sp = r.facts.rhythm?.spacing ?? {}, n = total(sp);
+    return n > 0 && Object.entries(sp).filter(([k]) => +k % 4 !== 0).reduce((a, [, v]) => a + (v as number), 0) / n < 0.12; } },
+  { id: 'section-pad-big', label: 'Oversized section padding (96px+)', test: (r) => {
+    const s = (r.facts.rhythm?.sectionPad ?? []).filter((x: number) => x > 0).sort((a: number, b: number) => a - b);
+    return s.length > 0 && s[Math.floor(s.length / 2)] >= 96; } },
+  { id: 'btn-pill', label: 'Buttons are full pills', test: (r) => {
+    const b = (r.facts.rhythm?.buttons ?? []).filter((x: any) => x.h > 0);
+    return b.length > 0 && b.filter((x: any) => x.r >= x.h / 2 - 1).length / b.length >= 0.5; } },
 ];
 
