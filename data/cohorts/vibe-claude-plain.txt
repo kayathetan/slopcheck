@@ -1,16 +1,16 @@
-# Claude Code generations (plain arm), fixed briefs in gen/briefs.tsv
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/saas-invoicing/index.html	business,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/saas-meetings/index.html	business,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/saas-devtool/index.html	business,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/saas-crm/index.html	business,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/saas-hiring/index.html	business,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/beauty-skincare/index.html	lifestyle,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/beauty-salon/index.html	lifestyle,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/beauty-yoga/index.html	lifestyle,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/beauty-supplements/index.html	lifestyle,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/beauty-perfume/index.html	lifestyle,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/fin-budget/index.html	finance,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/fin-invest/index.html	finance,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/fin-business-bank/index.html	finance,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/fin-crypto/index.html	finance,claude-plain
-file:///Users/kayatan/slopcheck/gen/out/claude-plain/fin-insurance/index.html	finance,claude-plain
+# Claude Code generations. Serve gen/out on :8765 to collect. (plain arm), fixed briefs in gen/briefs.tsv
+http://localhost:8765/claude-plain/saas-invoicing/index.html	business,claude-plain
+http://localhost:8765/claude-plain/saas-meetings/index.html	business,claude-plain
+http://localhost:8765/claude-plain/saas-devtool/index.html	business,claude-plain
+http://localhost:8765/claude-plain/saas-crm/index.html	business,claude-plain
+http://localhost:8765/claude-plain/saas-hiring/index.html	business,claude-plain
+http://localhost:8765/claude-plain/beauty-skincare/index.html	lifestyle,claude-plain
+http://localhost:8765/claude-plain/beauty-salon/index.html	lifestyle,claude-plain
+http://localhost:8765/claude-plain/beauty-yoga/index.html	lifestyle,claude-plain
+http://localhost:8765/claude-plain/beauty-supplements/index.html	lifestyle,claude-plain
+http://localhost:8765/claude-plain/beauty-perfume/index.html	lifestyle,claude-plain
+http://localhost:8765/claude-plain/fin-budget/index.html	finance,claude-plain
+http://localhost:8765/claude-plain/fin-invest/index.html	finance,claude-plain
+http://localhost:8765/claude-plain/fin-business-bank/index.html	finance,claude-plain
+http://localhost:8765/claude-plain/fin-crypto/index.html	finance,claude-plain
+http://localhost:8765/claude-plain/fin-insurance/index.html	finance,claude-plain

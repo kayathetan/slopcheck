@@ -1,7 +1,63 @@
 # slopcheck
 
-Measures how much of a web page came out of a framework default rather than
-a decision.
+Find what makes a site look AI-generated, then undo it with what well-made
+sites in the same industry actually do.
+
+Every AI site builder leaves its own fingerprint. Lovable, v0 and Bolt share
+one (Lucide icons, Tailwind default type sizes, untouched letter-spacing,
+content widths on the max-w steps). Claude Code has a different one (headlines
+that end in a full stop, long loose grey subheadings, small labels above every
+section heading, oversized section padding, the same few fonts). So slopcheck
+asks which tool built the page and judges it against that tool's habits.
+
+## The app
+
+    npm run app        # http://localhost:4321
+
+Paste a URL, pick the tool that built it and its industry (SaaS, beauty and
+wellness, fintech). slopcheck:
+
+1. finds that tool's tells on the page, from the measured rates below;
+2. patches them with CSS **sampled** from what good sites in that industry do,
+   never one fixed "tasteful" answer, and never the tool's own favourite fonts,
+   so the fix doesn't become the next default;
+3. previews copy changes (full stops, long subheadings) separately, since those
+   belong in the source, and lists what CSS can't honestly fix (a missing
+   product photo) as advice;
+4. re-renders, re-measures and shows before/after with the CSS patch.
+
+The score is how much of the chosen tool's fingerprint is on the page, each
+tell weighted by how strongly it separates that tool from good sites.
+
+## The data
+
+About 390 homepages, measured in a real browser:
+
+| Group | Source |
+|---|---|
+| Lovable (~190) | madewithlovable.com showcase |
+| v0 (~50) | v0.app community templates with a live demo |
+| Bolt (~17) | madewithbolt.com showcase |
+| Claude Code (60) | generated here from 15 fixed briefs (`gen/briefs.tsv`): plain CSS and Vite + React + Tailwind, each with and without the frontend-design skill |
+| References (~62) | hand-picked, well-made SaaS, beauty and wellness, and fintech sites |
+
+    npm run collect -- <cohort> data/cohorts/<cohort>.txt   # measure a list
+    npm run patterns                                        # data/patterns.md
+    npm run discover                                        # data/discover.md
+
+`patterns` reports every feature per tool and per industry, with intervals. A
+feature is a tell only if it is common in generated work **and** rare in good
+work: glass blur, three-column grids and gradients turn out to be just as
+common on good sites, so they are not tells. `discover` is the open-ended
+version: it ranks ~45 measurements by how well they separate each tool from
+the references (AUC), which is how the rhythm and copy tells were found.
+
+The raw datasets (`data/datasets*/`) stay local because they contain text
+copied from the measured sites; the derived tables are committed.
+`gen/recollect.sh` rebuilds them from the cohort lists.
+
+References are curated examples of well-made sites, not proven high-converters.
+Scores measure defaults, not authorship.
 
 ## The idea
 
@@ -25,7 +81,7 @@ produce almost exactly none.
 system scores as "generated" because that is what it is — derived from a
 scale rather than nudged per element. The score is provenance, not quality.
 
-## Use
+## Single-page check
 
     npm run check -- linear.app
     npm run batch -- site-a.com site-b.com   # writes results.jsonl
@@ -37,7 +93,7 @@ a person with an eye actually says — and that needs labels that were produced
 by looking, not by reading a number.
 
     npm run batch -- data/corpus.txt   # analyse + screenshot every site
-    npm run label                      # pairwise judging at localhost:4321
+    npm run label                      # pairwise judging at localhost:4321 (stop the app first)
     npm run rank                       # Bradley-Terry + correlation
 
 **Pairwise, not 1–10.** People are unreliable at absolute aesthetic scores —
