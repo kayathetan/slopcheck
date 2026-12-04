@@ -82,3 +82,68 @@ h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; margin: 
   .cols { grid-template-columns: 1fr; }
   .top { padding: 16px 20px; }
 }
+
+/* ---- The undo demo ---------------------------------------------------------
+   Default = the page as Claude Code built it. html.fixed = slopcheck's own
+   output for this page (Hanken Grotesk 655/415, lede line-height 1.42, lede in
+   87% ink, 6px buttons, no headline full stop, first-sentence lede). */
+.demo { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+.undo { font: inherit; font-weight: 600; font-size: 15px; padding: 11px 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; transition: border-radius .5s ease, background .3s; }
+.undo:disabled { opacity: .6; cursor: progress; }
+.demo-note { color: var(--muted); font-size: 14px; max-width: 420px; }
+
+.fingerprint { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--paper); padding: 10px 16px 10px 12px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.18); opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; pointer-events: none; }
+.fingerprint.on { opacity: 1; transform: none; }
+.fp-n { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+.fp-l { font-size: 12.5px; line-height: 1.3; opacity: .8; }
+
+.beam { position: fixed; left: 0; right: 0; top: -4px; height: 3px; z-index: 30; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+  box-shadow: 0 0 24px 6px rgba(194, 65, 12, .35); }
+.beam.run { animation: beam 1.4s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes beam { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100vh; opacity: 0; } }
+
+[data-tell] { transition: outline-color .3s, background-color .4s; outline: 2px dashed transparent; outline-offset: 6px; border-radius: 4px; }
+.scan [data-tell].hit { outline-color: rgba(194, 65, 12, .7); background-color: rgba(194, 65, 12, .06); }
+[data-tell].done { outline-color: rgba(63, 98, 18, .6) !important; background-color: transparent !important; }
+
+.marker { position: absolute; z-index: 15; max-width: 300px; font-size: 12.5px; line-height: 1.35; background: var(--accent); color: #fff; padding: 6px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+  opacity: 0; transform: translateY(6px) scale(.97); transition: opacity .3s, transform .3s, background .3s; pointer-events: none; }
+.marker.on { opacity: 1; transform: none; }
+.marker.done { background: var(--good); }
+.marker.done::before { content: "✓ "; }
+.marker.left { background: #a16207; }
+
+/* Fixable properties transition; font swaps use a blur crossfade (JS). */
+h1, .lede, .choice, .go, .undo, .mark { transition: line-height .6s ease, color .6s ease, border-radius .5s ease, font-weight .6s ease, letter-spacing .6s ease, filter .25s ease, opacity .25s ease; }
+.slop-period { display: inline-block; transition: opacity .35s, transform .35s, max-width .35s .2s; max-width: 1ch; overflow: hidden; vertical-align: bottom; }
+.slop-rest { transition: opacity .35s; }
+.swapping h1, .swapping .lede, .swapping main, .swapping .top { filter: blur(5px); opacity: .45; }
+
+html.f-period .slop-period { opacity: 0; transform: translateY(-.4em); max-width: 0; }
+html.f-lede .lede { line-height: 1.4; color: color-mix(in srgb, var(--ink) 87%, var(--paper)); }
+html.f-pills .choice, html.f-pills .undo { border-radius: 12px; }
+html.f-glass .top { backdrop-filter: none; background: var(--paper); }
+html.f-font body, html.f-font .top-note { font-family: "Hanken Grotesk", system-ui, sans-serif; font-weight: 415; }
+html.f-font h1, html.f-font h2, html.f-font .mark, html.f-font .score-n { font-family: "Hanken Grotesk", system-ui, sans-serif; font-weight: 655; }
+html.f-font .field-label, html.f-font .go, html.f-font .undo, html.f-font b { font-weight: 555; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam.run { animation: none; }
+  h1, .lede, .choice, .go, .undo, .slop-period, .slop-rest, .marker, .fingerprint { transition: none !important; }
+}
+
+/* ---- Un-AI glitch ---------------------------------------------------------- */
+html.glitching main, html.glitching .top { filter: url(#unai); }
+html.glitching h1, html.glitching .lede, html.glitching .panel, html.glitching .demo { will-change: transform; }
+html.rgb h1, html.rgb .lede, html.rgb .mark, html.rgb .field-label, html.rgb .choice {
+  text-shadow: calc(var(--rgb, 3) * -1px) 0 rgba(255, 0, 90, .75), calc(var(--rgb, 3) * 1px) 0 rgba(0, 210, 255, .75); }
+.glitch-flash { position: fixed; inset: 0; z-index: 25; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, transparent 2px 4px); mix-blend-mode: multiply; }
+html.glitching .glitch-flash { opacity: 1; }
+
+.leftover { margin-top: 28px; max-width: 640px; border-left: 3px solid #a16207; padding: 4px 0 4px 18px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.leftover.on { opacity: 1; transform: none; }
+.leftover-h { margin: 0 0 8px; font-weight: 600; font-size: 15px; }
+.leftover ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.leftover b { color: var(--ink); font-weight: 600; }

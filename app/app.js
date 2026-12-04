@@ -110,3 +110,150 @@ $('before-wrap').style.setProperty('--w', 50);
 $('run').addEventListener('submit', (e) => { e.preventDefault(); run(); });
 $('again').onclick = () => run(Math.floor(Math.random() * 1e6));
 $('copy').onclick = () => navigator.clipboard.writeText(state.last?.css || '').then(() => { $('copy').textContent = 'Copied'; setTimeout(() => ($('copy').textContent = 'Copy the CSS'), 1500); });
+
+// ---- Undo demo: slopcheck takes its own maker's fingerprint out ------------
+// Rates are Claude Code's, from data/patterns.json. The fixes and the 50 -> 32
+// score are exactly what runUndo() produced on this page (claude-code, saas, seed 7).
+const STEPS = [
+  { tell: 'period', cls: ['f-period'],
+    hit: 'Headline ends in a full stop. 100% of Claude Code pages, 22% of established sites.',
+    done: 'Full stop dropped' },
+  { tell: 'lede', cls: ['f-lede'],
+    hit: 'Subheading: line-height 1.55, greyed out. 100% / 83% of Claude Code pages; established sites sit nearer 1.4 and near-black.',
+    done: 'Line-height 1.4, 87% ink' },
+  { tell: 'pills', cls: ['f-pills'],
+    hit: 'Pill-shaped buttons. 57% of Claude Code pages, 33% of established sites.',
+    done: '12px corners, a value established sites use' },
+  { tell: 'font', cls: ['f-font'], swap: true,
+    hit: 'Fraunces + Instrument Sans + IBM Plex Mono: the trio Claude Code reaches for.',
+    done: 'Hanken Grotesk at 655 / 415, sampled from SaaS references' },
+  { tell: 'glass', cls: ['f-glass'],
+    hit: 'Frosted-glass header (backdrop blur). 87% of Claude Code pages.',
+    done: 'Solid header' },
+];
+// What slopcheck's engine leaves, verbatim from its run on this page. It won't
+// invent content, so these are the owner's job.
+const LEFT = [
+  ['Headline runs 10 words', 'established sites median 5. Say the one thing.'],
+  ['Subheading runs 35 words', 'established sites run about 14.'],
+  ['No image above the fold', '97% of Claude Code pages; 86% of SaaS sites show the product.'],
+  ['Under 8 images on the page', 'established sites median 39.'],
+  ['Thin footer', 'established sites median 28 links: product, company, resources, legal.'],
+  ['No customer logos', 'most established sites show who uses them.'],
+  ['Sparse first screen', 'established first screens hold about twice as much.'],
+];
+const sleep = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+const markers = {};
+let leftover;
+
+function placeMarker(el, text) {
+  const m = document.createElement('div');
+  m.className = 'marker'; m.textContent = text;
+  document.body.appendChild(m);
+  const r = el.getBoundingClientRect();
+  const left = Math.min(r.right + 20, innerWidth - 320);
+  m.style.left = Math.max(16, left) + 'px';
+  m.style.top = (r.top + scrollY + (left < r.right ? r.height + 10 : 0)) + 'px';
+  return m;
+}
+function countTo(n) {
+  const el = $('fp-n'), from = +el.textContent, t0 = performance.now();
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / 600);
+    el.textContent = Math.round(from + (n - from) * (1 - (1 - k) ** 3));
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+async function collapse(el, fn) {
+  const h0 = el.offsetHeight;
+  fn();
+  const h1 = el.offsetHeight;
+  el.style.height = h0 + 'px'; el.style.overflow = 'hidden'; el.style.transition = 'height .5s ease';
+  el.offsetHeight; el.style.height = h1 + 'px';
+  await sleep(520);
+  el.style.height = el.style.overflow = el.style.transition = '';
+}
+
+async function glitch(ms, atPeak) {
+  const root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atPeak(); return; }
+  const disp = document.getElementById('unai-disp'), noise = document.getElementById('unai-noise');
+  const parts = [...document.querySelectorAll('h1, .lede, .demo, .panel, .top')];
+  let flash = document.querySelector('.glitch-flash');
+  if (!flash) { flash = document.createElement('div'); flash.className = 'glitch-flash'; document.body.appendChild(flash); }
+  root.classList.add('glitching', 'rgb');
+  const t0 = performance.now(); let fired = false;
+  await new Promise((done) => {
+    const frame = (t) => {
+      const k = Math.min(1, (t - t0) / ms);
+      const env = Math.sin(Math.PI * k) ** 1.5;              // 0 -> 1 -> 0
+      const jitter = Math.random() < 0.35 ? 1.8 : 1;          // occasional hard spikes
+      disp.setAttribute('scale', (env * 70 * jitter).toFixed(1));
+      noise.setAttribute('seed', String((t / 40) | 0));       // flicker
+      noise.setAttribute('baseFrequency', `0.002 ${(0.2 + Math.random() * 0.4).toFixed(3)}`);
+      root.style.setProperty('--rgb', (env * 7 * jitter).toFixed(1));
+      for (const p of parts) p.style.transform = Math.random() < env * 0.6 ? `translateX(${((Math.random() - 0.5) * 40 * env).toFixed(1)}px)` : '';
+      document.body.style.opacity = String(1 - env * 0.25 * Math.random());
+      if (!fired && k >= 0.5) { fired = true; atPeak(); }
+      if (k < 1) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  disp.setAttribute('scale', '0'); root.style.removeProperty('--rgb');
+  parts.forEach((p) => (p.style.transform = '')); document.body.style.opacity = '';
+  root.classList.remove('glitching', 'rgb');
+}
+
+async function undoDemo() {
+  const root = document.documentElement, btn = $('undo');
+  btn.disabled = true;
+  scrollTo({ top: 0, behavior: 'smooth' });
+  $('fingerprint').classList.add('on');
+  $('demo-note').textContent = 'Scanning for Claude Code\'s tells…';
+
+  // 1. Scan: the beam sweeps down, each tell lights up as it passes.
+  root.classList.add('scan');
+  document.querySelector('.beam').classList.add('run');
+  for (const s of STEPS) {
+    const el = document.querySelector(`[data-tell="${s.tell}"]`);
+    setTimeout(() => { el.classList.add('hit'); markers[s.tell] = placeMarker(el, s.hit); requestAnimationFrame(() => markers[s.tell].classList.add('on')); },
+      Math.max(150, el.getBoundingClientRect().top / innerHeight * 1300));
+  }
+  await sleep(2200);
+  $('demo-note').textContent = 'Un-AI-ing…';
+  for (const m of Object.values(markers)) m.classList.remove('on');
+
+  // 2. Glitch: displacement noise + RGB split + slice jitter ramp up, every
+  //    fix lands at the peak, then the noise drains and the page re-forms.
+  await glitch(1700, () => {
+    for (const s of STEPS) root.classList.add(...s.cls);
+    document.querySelectorAll('[data-tell]').forEach((e) => e.classList.remove('hit'));
+    countTo(32); $('fp-tells').textContent = '7 tells left on this page';
+  });
+
+  // 3. What's left is honest: the engine fixes style, not missing content.
+  leftover = document.createElement('div');
+  leftover.className = 'leftover';
+  leftover.innerHTML = '<p class="leftover-h">Left for the owner: slopcheck won\'t invent content</p><ul>' +
+    LEFT.map(([t, w]) => `<li><b>${t}</b> ${w}</li>`).join('') + '</ul>';
+  document.querySelector('.demo').after(leftover);
+  requestAnimationFrame(() => leftover.classList.add('on'));
+  root.classList.remove('scan');
+  $('demo-note').textContent = '13 tells down to 7. The style habits are gone; what\'s left is content only you can add.';
+  await sleep(600);
+  document.querySelectorAll('[data-tell]').forEach((e) => e.classList.remove('hit', 'done'));
+  btn.textContent = 'Show the original'; btn.disabled = false; btn.onclick = resetDemo;
+}
+function resetDemo() {
+  const root = document.documentElement;
+  root.classList.remove('f-period', 'f-lede', 'f-pills', 'f-font', 'f-glass', 'scan');
+  document.querySelectorAll('.leftover').forEach((m) => m.remove());
+  document.querySelectorAll('[data-tell]').forEach((e) => e.classList.remove('hit', 'done'));
+  document.querySelectorAll('.marker').forEach((m) => m.remove());
+  document.querySelector('.beam').classList.remove('run');
+  $('fingerprint').classList.remove('on'); $('fp-n').textContent = '50'; $('fp-tells').textContent = '13 tells on this page';
+  $('demo-note').textContent = 'This page was built by Claude Code. Watch slopcheck take its own maker\'s habits out.';
+  const btn = $('undo'); btn.textContent = 'Undo this page\'s fingerprint'; btn.onclick = undoDemo;
+}
+$('undo').onclick = undoDemo;

@@ -1,0 +1,1037 @@
+{
+ "n": {
+  "builders": 177,
+  "claude": 60,
+  "established": 596,
+  "y2021": 39
+ },
+ "aiPhrases": [
+  {
+   "phrase": "three",
+   "builders": 15,
+   "claude": 57,
+   "established": 6,
+   "y2021": 0
+  },
+  {
+   "phrase": "faq",
+   "builders": 16,
+   "claude": 38,
+   "established": 5,
+   "y2021": 3
+  },
+  {
+   "phrase": "how it works",
+   "builders": 21,
+   "claude": 45,
+   "established": 8,
+   "y2021": 10
+  },
+  {
+   "phrase": "pricing faq",
+   "builders": 6,
+   "claude": 20,
+   "established": 1,
+   "y2021": 3
+  },
+  {
+   "phrase": "morning",
+   "builders": 5,
+   "claude": 30,
+   "established": 2,
+   "y2021": 0
+  },
+  {
+   "phrase": "three steps",
+   "builders": 6,
+   "claude": 10,
+   "established": 1,
+   "y2021": 0
+  },
+  {
+   "phrase": "tells",
+   "builders": 5,
+   "claude": 17,
+   "established": 1,
+   "y2021": 3
+  },
+  {
+   "phrase": "green",
+   "builders": 4,
+   "claude": 13,
+   "established": 1,
+   "y2021": 3
+  },
+  {
+   "phrase": "steps",
+   "builders": 19,
+   "claude": 13,
+   "established": 5,
+   "y2021": 3
+  },
+  {
+   "phrase": "water",
+   "builders": 5,
+   "claude": 15,
+   "established": 1,
+   "y2021": 0
+  },
+  {
+   "phrase": "pick",
+   "builders": 14,
+   "claude": 30,
+   "established": 6,
+   "y2021": 10
+  },
+  {
+   "phrase": "left",
+   "builders": 7,
+   "claude": 27,
+   "established": 3,
+   "y2021": 10
+  },
+  {
+   "phrase": "short",
+   "builders": 5,
+   "claude": 25,
+   "established": 3,
+   "y2021": 0
+  },
+  {
+   "phrase": "night",
+   "builders": 7,
+   "claude": 13,
+   "established": 2,
+   "y2021": 5
+  },
+  {
+   "phrase": "tell",
+   "builders": 10,
+   "claude": 23,
+   "established": 4,
+   "y2021": 3
+  },
+  {
+   "phrase": "sample",
+   "builders": 5,
+   "claude": 10,
+   "established": 1,
+   "y2021": 3
+  },
+  {
+   "phrase": "four",
+   "builders": 6,
+   "claude": 33,
+   "established": 4,
+   "y2021": 5
+  },
+  {
+   "phrase": "active",
+   "builders": 13,
+   "claude": 10,
+   "established": 4,
+   "y2021": 5
+  },
+  {
+   "phrase": "shows",
+   "builders": 6,
+   "claude": 23,
+   "established": 3,
+   "y2021": 3
+  },
+  {
+   "phrase": "until",
+   "builders": 4,
+   "claude": 28,
+   "established": 3,
+   "y2021": 3
+  },
+  {
+   "phrase": "two",
+   "builders": 9,
+   "claude": 45,
+   "established": 7,
+   "y2021": 0
+  },
+  {
+   "phrase": "weekly",
+   "builders": 7,
+   "claude": 13,
+   "established": 3,
+   "y2021": 5
+  },
+  {
+   "phrase": "prices",
+   "builders": 6,
+   "claude": 12,
+   "established": 2,
+   "y2021": 3
+  },
+  {
+   "phrase": "dark",
+   "builders": 7,
+   "claude": 8,
+   "established": 2,
+   "y2021": 0
+  },
+  {
+   "phrase": "names",
+   "builders": 4,
+   "claude": 8,
+   "established": 1,
+   "y2021": 0
+  },
+  {
+   "phrase": "min",
+   "builders": 6,
+   "claude": 18,
+   "established": 3,
+   "y2021": 3
+  },
+  {
+   "phrase": "weeks",
+   "builders": 5,
+   "claude": 28,
+   "established": 4,
+   "y2021": 5
+  },
+  {
+   "phrase": "minute",
+   "builders": 5,
+   "claude": 18,
+   "established": 3,
+   "y2021": 0
+  },
+  {
+   "phrase": "takes",
+   "builders": 6,
+   "claude": 28,
+   "established": 5,
+   "y2021": 8
+  },
+  {
+   "phrase": "second",
+   "builders": 7,
+   "claude": 15,
+   "established": 3,
+   "y2021": 0
+  },
+  {
+   "phrase": "nothing",
+   "builders": 6,
+   "claude": 33,
+   "established": 5,
+   "y2021": 0
+  },
+  {
+   "phrase": "tap",
+   "builders": 8,
+   "claude": 13,
+   "established": 4,
+   "y2021": 0
+  },
+  {
+   "phrase": "books",
+   "builders": 5,
+   "claude": 13,
+   "established": 2,
+   "y2021": 0
+  },
+  {
+   "phrase": "phone",
+   "builders": 10,
+   "claude": 32,
+   "established": 7,
+   "y2021": 0
+  },
+  {
+   "phrase": "actually",
+   "builders": 14,
+   "claude": 33,
+   "established": 8,
+   "y2021": 5
+  },
+  {
+   "phrase": "drag",
+   "builders": 7,
+   "claude": 10,
+   "established": 3,
+   "y2021": 5
+  },
+  {
+   "phrase": "leave",
+   "builders": 5,
+   "claude": 17,
+   "established": 3,
+   "y2021": 3
+  },
+  {
+   "phrase": "photo",
+   "builders": 6,
+   "claude": 12,
+   "established": 3,
+   "y2021": 3
+  },
+  {
+   "phrase": "someone",
+   "builders": 4,
+   "claude": 18,
+   "established": 3,
+   "y2021": 0
+  },
+  {
+   "phrase": "still",
+   "builders": 7,
+   "claude": 43,
+   "established": 7,
+   "y2021": 3
+  },
+  {
+   "phrase": "drop",
+   "builders": 11,
+   "claude": 12,
+   "established": 5,
+   "y2021": 3
+  },
+  {
+   "phrase": "week",
+   "builders": 12,
+   "claude": 37,
+   "established": 9,
+   "y2021": 13
+  },
+  {
+   "phrase": "c",
+   "builders": 14,
+   "claude": 17,
+   "established": 7,
+   "y2021": 0
+  },
+  {
+   "phrase": "describe",
+   "builders": 8,
+   "claude": 10,
+   "established": 4,
+   "y2021": 3
+  },
+  {
+   "phrase": "seconds",
+   "builders": 15,
+   "claude": 20,
+   "established": 8,
+   "y2021": 3
+  }
+ ],
+ "refPhrases": [
+  {
+   "phrase": "resources",
+   "builders": 11,
+   "claude": 0,
+   "established": 47,
+   "y2021": 23
+  },
+  {
+   "phrase": "get",
+   "builders": 55,
+   "claude": 63,
+   "established": 73,
+   "y2021": 59
+  },
+  {
+   "phrase": "pricing",
+   "builders": 29,
+   "claude": 57,
+   "established": 60,
+   "y2021": 56
+  },
+  {
+   "phrase": "use",
+   "builders": 37,
+   "claude": 27,
+   "established": 55,
+   "y2021": 56
+  },
+  {
+   "phrase": "learn",
+   "builders": 16,
+   "claude": 2,
+   "established": 40,
+   "y2021": 38
+  },
+  {
+   "phrase": "new",
+   "builders": 37,
+   "claude": 27,
+   "established": 53,
+   "y2021": 23
+  },
+  {
+   "phrase": "team",
+   "builders": 20,
+   "claude": 27,
+   "established": 43,
+   "y2021": 41
+  },
+  {
+   "phrase": "product",
+   "builders": 29,
+   "claude": 12,
+   "established": 44,
+   "y2021": 33
+  },
+  {
+   "phrase": "log",
+   "builders": 15,
+   "claude": 17,
+   "established": 37,
+   "y2021": 31
+  },
+  {
+   "phrase": "ai",
+   "builders": 46,
+   "claude": 2,
+   "established": 50,
+   "y2021": 0
+  },
+  {
+   "phrase": "up",
+   "builders": 39,
+   "claude": 72,
+   "established": 58,
+   "y2021": 51
+  },
+  {
+   "phrase": "help",
+   "builders": 30,
+   "claude": 3,
+   "established": 41,
+   "y2021": 41
+  },
+  {
+   "phrase": "company",
+   "builders": 15,
+   "claude": 5,
+   "established": 34,
+   "y2021": 36
+  },
+  {
+   "phrase": "solutions",
+   "builders": 8,
+   "claude": 0,
+   "established": 31,
+   "y2021": 10
+  },
+  {
+   "phrase": "customers",
+   "builders": 7,
+   "claude": 7,
+   "established": 30,
+   "y2021": 13
+  },
+  {
+   "phrase": "content",
+   "builders": 20,
+   "claude": 55,
+   "established": 44,
+   "y2021": 21
+  },
+  {
+   "phrase": "platform",
+   "builders": 24,
+   "claude": 0,
+   "established": 36,
+   "y2021": 15
+  },
+  {
+   "phrase": "build",
+   "builders": 31,
+   "claude": 2,
+   "established": 40,
+   "y2021": 28
+  },
+  {
+   "phrase": "teams",
+   "builders": 14,
+   "claude": 15,
+   "established": 33,
+   "y2021": 41
+  },
+  {
+   "phrase": "support",
+   "builders": 19,
+   "claude": 8,
+   "established": 34,
+   "y2021": 41
+  },
+  {
+   "phrase": "started",
+   "builders": 28,
+   "claude": 2,
+   "established": 37,
+   "y2021": 33
+  },
+  {
+   "phrase": "demo",
+   "builders": 13,
+   "claude": 3,
+   "established": 29,
+   "y2021": 15
+  },
+  {
+   "phrase": "products",
+   "builders": 12,
+   "claude": 2,
+   "established": 28,
+   "y2021": 18
+  },
+  {
+   "phrase": "sign",
+   "builders": 41,
+   "claude": 37,
+   "established": 49,
+   "y2021": 46
+  },
+  {
+   "phrase": "work",
+   "builders": 29,
+   "claude": 43,
+   "established": 44,
+   "y2021": 41
+  },
+  {
+   "phrase": "make",
+   "builders": 21,
+   "claude": 15,
+   "established": 34,
+   "y2021": 44
+  },
+  {
+   "phrase": "customer",
+   "builders": 6,
+   "claude": 5,
+   "established": 24,
+   "y2021": 10
+  },
+  {
+   "phrase": "tools",
+   "builders": 29,
+   "claude": 3,
+   "established": 36,
+   "y2021": 13
+  },
+  {
+   "phrase": "manage",
+   "builders": 8,
+   "claude": 0,
+   "established": 24,
+   "y2021": 18
+  },
+  {
+   "phrase": "business",
+   "builders": 20,
+   "claude": 10,
+   "established": 32,
+   "y2021": 31
+  },
+  {
+   "phrase": "without",
+   "builders": 18,
+   "claude": 30,
+   "established": 34,
+   "y2021": 36
+  },
+  {
+   "phrase": "blog",
+   "builders": 19,
+   "claude": 0,
+   "established": 29,
+   "y2021": 36
+  },
+  {
+   "phrase": "sign up",
+   "builders": 15,
+   "claude": 0,
+   "established": 27,
+   "y2021": 31
+  },
+  {
+   "phrase": "us",
+   "builders": 27,
+   "claude": 25,
+   "established": 38,
+   "y2021": 51
+  },
+  {
+   "phrase": "get started",
+   "builders": 23,
+   "claude": 0,
+   "established": 31,
+   "y2021": 21
+  }
+ ],
+ "constructions": [
+  {
+   "id": "how-it-works",
+   "label": "\"How it works\"",
+   "Builders (Lovable/v0/Bolt)": 26,
+   "Claude Code": 45,
+   "Established": 10,
+   "2021 archive": 13
+  },
+  {
+   "id": "no-x-no-y",
+   "label": "\"No X. No Y.\" / \"No X, no Y\"",
+   "Builders (Lovable/v0/Bolt)": 10,
+   "Claude Code": 12,
+   "Established": 6,
+   "2021 archive": 0
+  },
+  {
+   "id": "not-just",
+   "label": "\"Not just X\" / \"more than just\"",
+   "Builders (Lovable/v0/Bolt)": 7,
+   "Claude Code": 22,
+   "Established": 11,
+   "2021 archive": 8
+  },
+  {
+   "id": "emdash",
+   "label": "Em-dash anywhere",
+   "Builders (Lovable/v0/Bolt)": 51,
+   "Claude Code": 48,
+   "Established": 47,
+   "2021 archive": 21
+  },
+  {
+   "id": "percent-stat",
+   "label": "Percentage stats (\"99.9%\")",
+   "Builders (Lovable/v0/Bolt)": 41,
+   "Claude Code": 75,
+   "Established": 56,
+   "2021 archive": 18
+  },
+  {
+   "id": "everything-need",
+   "label": "\"Everything you need\"",
+   "Builders (Lovable/v0/Bolt)": 20,
+   "Claude Code": 3,
+   "Established": 10,
+   "2021 archive": 8
+  },
+  {
+   "id": "simple-pricing",
+   "label": "\"Simple, transparent pricing\"",
+   "Builders (Lovable/v0/Bolt)": 7,
+   "Claude Code": 2,
+   "Established": 3,
+   "2021 archive": 10
+  },
+  {
+   "id": "ready-to",
+   "label": "\"Ready to…?\" closing CTA",
+   "Builders (Lovable/v0/Bolt)": 28,
+   "Claude Code": 2,
+   "Established": 14,
+   "2021 archive": 15
+  },
+  {
+   "id": "copyright",
+   "label": "\"© 2025 X. All rights reserved.\"",
+   "Builders (Lovable/v0/Bolt)": 49,
+   "Claude Code": 2,
+   "Established": 25,
+   "2021 archive": 10
+  },
+  {
+   "id": "fragments",
+   "label": "Three-beat fragments (\"Fast. Simple. Secure.\")",
+   "Builders (Lovable/v0/Bolt)": 0,
+   "Claude Code": 0,
+   "Established": 0,
+   "2021 archive": 0
+  },
+  {
+   "id": "why-choose",
+   "label": "\"Why choose us / why X\"",
+   "Builders (Lovable/v0/Bolt)": 6,
+   "Claude Code": 0,
+   "Established": 3,
+   "2021 archive": 3
+  },
+  {
+   "id": "no-cc",
+   "label": "\"No credit card required\"",
+   "Builders (Lovable/v0/Bolt)": 11,
+   "Claude Code": 8,
+   "Established": 10,
+   "2021 archive": 10
+  },
+  {
+   "id": "loved-by",
+   "label": "\"Loved by…\"",
+   "Builders (Lovable/v0/Bolt)": 6,
+   "Claude Code": 0,
+   "Established": 4,
+   "2021 archive": 0
+  },
+  {
+   "id": "stars",
+   "label": "Star ratings / \"4.9/5\"",
+   "Builders (Lovable/v0/Bolt)": 6,
+   "Claude Code": 5,
+   "Established": 7,
+   "2021 archive": 3
+  },
+  {
+   "id": "whether",
+   "label": "\"Whether you're…\"",
+   "Builders (Lovable/v0/Bolt)": 3,
+   "Claude Code": 0,
+   "Established": 4,
+   "2021 archive": 3
+  },
+  {
+   "id": "without",
+   "label": "\"…without the X\" (benefit minus pain)",
+   "Builders (Lovable/v0/Bolt)": 3,
+   "Claude Code": 7,
+   "Established": 9,
+   "2021 archive": 8
+  },
+  {
+   "id": "join-thousands",
+   "label": "\"Join thousands / trusted by thousands\"",
+   "Builders (Lovable/v0/Bolt)": 16,
+   "Claude Code": 0,
+   "Established": 13,
+   "2021 archive": 8
+  },
+  {
+   "id": "in-minutes",
+   "label": "\"in minutes / seconds\"",
+   "Builders (Lovable/v0/Bolt)": 24,
+   "Claude Code": 3,
+   "Established": 20,
+   "2021 archive": 5
+  },
+  {
+   "id": "built-for",
+   "label": "\"Built for / designed for / made for\"",
+   "Builders (Lovable/v0/Bolt)": 41,
+   "Claude Code": 22,
+   "Established": 47,
+   "2021 archive": 13
+  },
+  {
+   "id": "start-free",
+   "label": "\"Get started / start free / try it free\"",
+   "Builders (Lovable/v0/Bolt)": 40,
+   "Claude Code": 37,
+   "Established": 56,
+   "2021 archive": 44
+  },
+  {
+   "id": "all-in-one",
+   "label": "\"All-in-one\" / \"in one place\"",
+   "Builders (Lovable/v0/Bolt)": 12,
+   "Claude Code": 3,
+   "Established": 29,
+   "2021 archive": 13
+  },
+  {
+   "id": "exclaim",
+   "label": "Exclamation mark",
+   "Builders (Lovable/v0/Bolt)": 31,
+   "Claude Code": 2,
+   "Established": 38,
+   "2021 archive": 56
+  },
+  {
+   "id": "stat-plus",
+   "label": "Round stats with \"+\" (\"10K+\", \"500+\")",
+   "Builders (Lovable/v0/Bolt)": 36,
+   "Claude Code": 13,
+   "Established": 51,
+   "2021 archive": 28
+  },
+  {
+   "id": "triad",
+   "label": "Adjective triads (\"fast, simple, and secure\")",
+   "Builders (Lovable/v0/Bolt)": 65,
+   "Claude Code": 13,
+   "Established": 74,
+   "2021 archive": 36
+  }
+ ],
+ "buzz": [
+  {
+   "fam": "Effortless/seamless",
+   "Builders (Lovable/v0/Bolt)": 16,
+   "Claude Code": 0,
+   "Established": 25,
+   "2021 archive": 23
+  },
+  {
+   "fam": "Elevate/transform/unlock",
+   "Builders (Lovable/v0/Bolt)": 23,
+   "Claude Code": 0,
+   "Established": 23,
+   "2021 archive": 10
+  },
+  {
+   "fam": "Streamline/optimize",
+   "Builders (Lovable/v0/Bolt)": 13,
+   "Claude Code": 0,
+   "Established": 24,
+   "2021 archive": 8
+  },
+  {
+   "fam": "Powerful/cutting-edge",
+   "Builders (Lovable/v0/Bolt)": 37,
+   "Claude Code": 2,
+   "Established": 44,
+   "2021 archive": 28
+  },
+  {
+   "fam": "Journey/experience",
+   "Builders (Lovable/v0/Bolt)": 47,
+   "Claude Code": 10,
+   "Established": 54,
+   "2021 archive": 41
+  },
+  {
+   "fam": "Crafted/curated",
+   "Builders (Lovable/v0/Bolt)": 20,
+   "Claude Code": 0,
+   "Established": 8,
+   "2021 archive": 15
+  },
+  {
+   "fam": "Beautiful/stunning",
+   "Builders (Lovable/v0/Bolt)": 19,
+   "Claude Code": 0,
+   "Established": 10,
+   "2021 archive": 18
+  },
+  {
+   "fam": "Trust words",
+   "Builders (Lovable/v0/Bolt)": 28,
+   "Claude Code": 8,
+   "Established": 52,
+   "2021 archive": 44
+  },
+  {
+   "fam": "AI-powered",
+   "Builders (Lovable/v0/Bolt)": 23,
+   "Claude Code": 0,
+   "Established": 12,
+   "2021 archive": 0
+  }
+ ],
+ "shape": [
+  {
+   "id": "buzz",
+   "label": "Buzzwords per 1,000 words",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 5.834305717619603,
+    "Claude Code": 0,
+    "Established": 4.602991944764097,
+    "2021 archive": 4.291845493562231
+   },
+   "aucB": 0.5583883138057862,
+   "aucC": 0.08422818791946309
+  },
+  {
+   "id": "proper",
+   "label": "Mid-sentence capitalised names per 1,000 words",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 196.87875150060023,
+    "Claude Code": 93.06930693069307,
+    "Established": 175.84097859327218,
+    "2021 archive": 128.76254180602007
+   },
+   "aucB": 0.5244473514579304,
+   "aucC": 0.14358221476510066
+  },
+  {
+   "id": "digits",
+   "label": "Numbers per 1,000 words (specificity)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 37.267080745341616,
+    "Claude Code": 67.13780918727915,
+    "Established": 25.356576862123614,
+    "2021 archive": 18.75
+   },
+   "aucB": 0.6000455010806507,
+   "aucC": 0.815072706935123
+  },
+  {
+   "id": "head-period",
+   "label": "Share of headings ending in a full stop",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0,
+    "Claude Code": 0.3157894736842105,
+    "Established": 0.047619047619047616,
+    "2021 archive": 0.01282051282051282
+   },
+   "aucB": 0.420700991056321,
+   "aucC": 0.7768471517202482
+  },
+  {
+   "id": "head-title",
+   "label": "Share of headings in Title Case",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0.5,
+    "Claude Code": 0,
+    "Established": 0.09090909090909091,
+    "2021 archive": 0
+   },
+   "aucB": 0.766492627507856,
+   "aucC": 0.2703327693175409
+  },
+  {
+   "id": "constructs",
+   "label": "Stock constructions used (of 21)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 4,
+    "Claude Code": 2,
+    "Established": 4,
+    "2021 archive": 2
+   },
+   "aucB": 0.45836177150874,
+   "aucC": 0.25838926174496646
+  },
+  {
+   "id": "sent-len",
+   "label": "Median sentence length (words)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 14,
+    "Claude Code": 13,
+    "Established": 16,
+    "2021 archive": 17
+   },
+   "aucB": 0.38636579077086414,
+   "aucC": 0.27143456375838926
+  },
+  {
+   "id": "h1-words",
+   "label": "Headline length (words)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 5,
+    "Claude Code": 8,
+    "Established": 5,
+    "2021 archive": 5
+   },
+   "aucB": 0.4408881168231909,
+   "aucC": 0.703868501529052
+  },
+  {
+   "id": "head-verb",
+   "label": "Share of headings opening with a command verb",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0.037037037037037035,
+    "Claude Code": 0,
+    "Established": 0.07142857142857142,
+    "2021 archive": 0.01282051282051282
+   },
+   "aucB": 0.3891370558375635,
+   "aucC": 0.3318809926677947
+  },
+  {
+   "id": "we-rate",
+   "label": "\"we/our/us\" per 1,000 words",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 6.116207951070336,
+    "Claude Code": 5.675368898978434,
+    "Established": 10.159651669085632,
+    "2021 archive": 19.565217391304348
+   },
+   "aucB": 0.36435938270200585,
+   "aucC": 0.34092561521252795
+  },
+  {
+   "id": "sent-cv",
+   "label": "Sentence length variety (CV)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0.9420126294379342,
+    "Claude Code": 0.8615950802041075,
+    "Established": 0.9610393108721657,
+    "2021 archive": 0.6386216852370724
+   },
+   "aucB": 0.47402391738329236,
+   "aucC": 0.3571509009009009
+  },
+  {
+   "id": "head-q",
+   "label": "Share of headings that are questions",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0.02702702702702703,
+    "Claude Code": 0,
+    "Established": 0,
+    "2021 archive": 0
+   },
+   "aucB": 0.5826395939086294,
+   "aucC": 0.3624647490129724
+  },
+  {
+   "id": "head-words",
+   "label": "Median heading length (words)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 3,
+    "Claude Code": 4,
+    "Established": 4,
+    "2021 archive": 3
+   },
+   "aucB": 0.37537345902828134,
+   "aucC": 0.5215877044557248
+  },
+  {
+   "id": "head-your",
+   "label": "Share of headings with \"your/you\"",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0.0967741935483871,
+    "Claude Code": 0.21052631578947367,
+    "Established": 0.125,
+    "2021 archive": 0.125
+   },
+   "aucB": 0.4349625332366449,
+   "aucC": 0.6149041173152848
+  },
+  {
+   "id": "adj-ly",
+   "label": "-ly adverbs per 1,000 words",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 4.354136429608127,
+    "Claude Code": 3.488372093023256,
+    "Established": 4.7281323877068555,
+    "2021 archive": 7.751937984496124
+   },
+   "aucB": 0.49260133469836576,
+   "aucC": 0.398587807606264
+  },
+  {
+   "id": "you-rate",
+   "label": "\"you/your\" per 1,000 words",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 22.900763358778626,
+    "Claude Code": 23.98989898989899,
+    "Established": 22.562449637389204,
+    "2021 archive": 31.007751937984494
+   },
+   "aucB": 0.487657831873507,
+   "aucC": 0.5651146532438479
+  },
+  {
+   "id": "h1-brand",
+   "label": "Headline names a specific thing (capitalised word after the first)",
+   "med": {
+    "Builders (Lovable/v0/Bolt)": 0,
+    "Claude Code": 0,
+    "Established": 0,
+    "2021 archive": 0
+   },
+   "aucB": 0.5,
+   "aucC": 0.5
+  }
+ ]
+}

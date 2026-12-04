@@ -9,3 +9,4 @@ gen/template/**/node_modules/
 data/app/
 data/datasets/
 data/datasets-v1/
+data/datasets-v2/

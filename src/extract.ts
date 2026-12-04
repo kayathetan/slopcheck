@@ -245,6 +245,40 @@ export function collectFacts(): Omit<PageFacts, 'url'> {
         };
       }
     }
+
+    // Structure: what real sites carry that templates skip.
+    const navEl = document.querySelector('header nav, nav, header');
+    const navLinks = navEl ? Array.from(navEl.querySelectorAll('a')).filter(vis).length : 0;
+    const footEl = document.querySelector('footer');
+    const footerLinks = footEl ? Array.from(footEl.querySelectorAll('a')).filter(vis).length : 0;
+    const imgs = Array.from(document.querySelectorAll('img, picture, video, canvas')).filter(vis);
+    const bigImgs = imgs.filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height > 40000; }).length;
+    // logo strip: a row of 4+ small images/svgs sharing a top edge
+    let logoStrip = false;
+    for (const el of els) {
+      const k = Array.from(el.children).filter(vis);
+      if (k.length < 4) continue;
+      const rs = k.map((x) => x.getBoundingClientRect());
+      const small = k.filter((x, i) => (x.tagName === 'IMG' || x.tagName === 'svg' || x.querySelector('img, svg')) && rs[i].height < 80 && rs[i].width < 260);
+      if (small.length >= 4 && rs.every((r) => Math.abs(r.top - rs[0].top) < 8)) { logoStrip = true; break; }
+    }
+    let heroSplit = false, foldText = 0, foldEls = 0, ctas = 0;
+    if (h1) {
+      const hb = h1.getBoundingClientRect();
+      heroSplit = imgs.some((e) => { const r = e.getBoundingClientRect(); return r.width * r.height > 60000 && r.top < hb.bottom + 200 && r.bottom > hb.top - 200 && (r.left > hb.right - 40 || r.right < hb.left + 40); });
+    }
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (r.top >= vh || r.bottom <= 0 || !r.width) continue;
+      foldEls++;
+      const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent || '').join('').trim();
+      foldText += own.length;
+      const cs = getComputedStyle(el);
+      if ((el.tagName === 'A' || el.tagName === 'BUTTON') && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && own.length > 1 && own.length < 30 && r.height >= 28) ctas++;
+    }
+    const secBgs = Array.from(document.querySelectorAll('section, main > *, body > div > *')).filter(vis).slice(0, 30)
+      .map((e) => getComputedStyle(e).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)');
+    const structure = { navLinks, footerLinks, images: imgs.length, bigImgs, logoStrip, heroSplit, foldText, foldEls, ctasFold: ctas, sectionBgs: new Set(secBgs).size };
     const h1t = (h1?.textContent || '').trim().replace(/\s+/g, ' ');
     const headline = {
       words: h1t ? h1t.split(' ').length : 0,
@@ -265,6 +299,7 @@ export function collectFacts(): Omit<PageFacts, 'url'> {
       h2Period: h2s.length ? h2s.filter((t) => /\.$/.test(t)).length / h2s.length : 0,
       h2Words: h2s.map((t) => t.split(/\s+/).length),
       emDashes: ((document.body.innerText || '').match(/—/g) || []).length,
+      structure,
     };
   })();
 

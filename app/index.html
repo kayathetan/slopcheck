@@ -6,20 +6,39 @@
   <title>slopcheck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="top">
+  <!-- This page starts in the state Claude Code built it in. The "undo" demo
+       applies exactly what slopcheck's engine produced when run on this page
+       (tool: Claude Code, industry: SaaS, seed 7). -->
+  <div class="beam" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="unai" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence id="unai-noise" type="fractalNoise" baseFrequency="0.002 0.35" numOctaves="1" seed="3" result="n"/>
+      <feDisplacementMap id="unai-disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <header class="top" data-tell="glass">
     <a class="mark" href="/">slopcheck</a>
-    <span class="top-note">Built on 354 measured sites</span>
+    <span class="top-note">Built on 943 measured pages</span>
   </header>
 
   <main>
     <section class="intro">
-      <h1>Find what makes your site look generated, then undo it.</h1>
-      <p class="lede">Every AI site builder leaves its own fingerprints. Tell us which one you used and slopcheck checks your page against that tool's habits, then rewrites them using what well-made sites in your industry actually do.</p>
+      <h1 data-tell="font"><span>Find what makes your site look generated, then undo it</span><span class="slop-period" data-tell="period">.</span></h1>
+      <p class="lede" data-tell="lede">Every AI site builder leaves its own fingerprints.<span class="slop-rest"> Tell us which one you used and slopcheck checks your page against that tool's habits, then rewrites them using what well-made sites in your industry actually do.</span></p>
+      <div class="demo">
+        <button type="button" class="undo" id="undo">Undo this page's fingerprint</button>
+        <span class="demo-note" id="demo-note">This page was built by Claude Code. Watch slopcheck take its own maker's habits out.</span>
+      </div>
     </section>
+
+    <div class="fingerprint" id="fingerprint" aria-live="polite">
+      <span class="fp-n" id="fp-n">50</span>
+      <span class="fp-l">Claude Code fingerprint<br><span id="fp-tells">13 tells on this page</span></span>
+    </div>
 
     <form id="run" class="panel">
       <label class="field">
@@ -29,7 +48,7 @@
 
       <fieldset class="field">
         <legend class="field-label">What did you build it with?</legend>
-        <div class="choices" id="tools"></div>
+        <div class="choices" id="tools" data-tell="pills"></div>
         <p class="hint" id="tool-hint"></p>
       </fieldset>
 

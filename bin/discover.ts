@@ -80,6 +80,17 @@ const M: Metric[] = [
   { id: 'grey-text', label: 'Share of text in neutral grey (not ink, not colour)', f: (r) => { const c = r.facts.colors; const n = total(c); return n ? Object.entries(c).filter(([k]) => sat(k) < 0.06 && lum(k) > 0.25 && lum(k) < 0.75).reduce((a, [, v]) => a + v, 0) / n : NaN; } },
   { id: 'faces', label: 'Distinct typefaces', f: (r) => new Set(Object.keys(r.facts.fontFamilies).map(firstFace)).size },
   { id: 'serif-head', label: 'Headline in a serif', f: (r) => +/serif|fraunces|garamond|caslon|newsreader|playfair|times|georgia|ogg|bodoni/i.test(firstFace(r.facts.fontFamilies ? topFamily(r) : '')) },
+  // Structure
+  { id: 'nav-links', label: 'Links in the header/nav', f: (r) => r.facts.rhythm.structure?.navLinks ?? NaN },
+  { id: 'footer-links', label: 'Links in the footer', f: (r) => r.facts.rhythm.structure?.footerLinks ?? NaN },
+  { id: 'images', label: 'Images / video on the page', f: (r) => r.facts.rhythm.structure?.images ?? NaN },
+  { id: 'big-images', label: 'Large images (>200x200)', f: (r) => r.facts.rhythm.structure?.bigImgs ?? NaN },
+  { id: 'logo-strip', label: 'Has a customer-logo strip', f: (r) => (r.facts.rhythm.structure ? +r.facts.rhythm.structure.logoStrip : NaN) },
+  { id: 'hero-split', label: 'Hero is split (text beside an image)', f: (r) => (r.facts.rhythm.structure ? +r.facts.rhythm.structure.heroSplit : NaN) },
+  { id: 'fold-text', label: 'Characters of text on the first screen', f: (r) => r.facts.rhythm.structure?.foldText ?? NaN },
+  { id: 'fold-els', label: 'Elements on the first screen', f: (r) => r.facts.rhythm.structure?.foldEls ?? NaN },
+  { id: 'ctas-fold', label: 'Filled buttons on the first screen', f: (r) => r.facts.rhythm.structure?.ctasFold ?? NaN },
+  { id: 'section-bgs', label: 'Distinct section background colours', f: (r) => r.facts.rhythm.structure?.sectionBgs ?? NaN },
   { id: 'elements', label: 'Page elements (complexity)', f: (r) => r.facts.elementCount },
   { id: 'sections', label: 'Number of sections', f: (r) => r.facts.layout.sectionCount },
 ];
@@ -91,19 +102,27 @@ const auc = (a: number[], b: number[]) => {
   for (const x of a) for (const y of b) s += x > y ? 1 : x === y ? 0.5 : 0;
   return s / (a.length * b.length);
 };
+const yearOf = (r: Row) => +(r.tags.find((t) => /^y\d{4}$/.test(t)) ?? 'y0').slice(1);
 const GROUPS: Record<string, string[]> = {
   'Lovable/v0/Bolt': ['vibe-lovable', 'vibe-v0', 'vibe-bolt'],
   'Claude Code': ['vibe-react-plain', 'vibe-claude-plain'],
   'Claude + design skill': ['vibe-react-guided', 'vibe-claude-guided'],
 };
 const ref = usable.filter((r) => r.cohort.startsWith('ref-'));
+// Era drift: are recent gallery picks drifting toward the generated look?
+const galOld = usable.filter((r) => r.cohort === 'ref-saas-gallery' && yearOf(r) > 0 && yearOf(r) <= 2022);
+const galNew = usable.filter((r) => r.cohort === 'ref-saas-gallery' && yearOf(r) >= 2025);
+const era = usable.filter((r) => r.cohort === 'era-2021');
 const out = M.map((m) => {
   const refV = ref.map(m.f);
   const g = Object.fromEntries(Object.entries(GROUPS).map(([name, cs]) => {
     const v = usable.filter((r) => cs.includes(r.cohort)).map(m.f);
     return [name, { auc: auc(v, refV), median: med(v) }];
   }));
-  return { ...m, refMedian: med(refV), groups: g };
+  const lov = usable.filter((r) => ['vibe-lovable', 'vibe-v0', 'vibe-bolt'].includes(r.cohort)).map(m.f);
+  return { ...m, refMedian: med(refV), groups: g,
+    drift: { galNewVsOld: auc(galNew.map(m.f), galOld.map(m.f)), eraMedian: med(era.map(m.f)), galOldMedian: med(galOld.map(m.f)), galNewMedian: med(galNew.map(m.f)),
+      builderVsEra: auc(lov, era.map(m.f)) } };
 });
 const strength = (x: number) => (Number.isFinite(x) ? Math.abs(x - 0.5) : 0);
 const fmt = (x: number) => (Number.isFinite(x) ? (Math.abs(x) >= 100 ? x.toFixed(0) : +x.toFixed(2)) : '–');
@@ -116,6 +135,9 @@ for (const name of Object.keys(GROUPS)) {
     md += `| ${m.label} | ${fmt(m.groups[name].auc)} | ${fmt(m.groups[name].median)} | ${fmt(m.refMedian)} |\n`;
   md += '\n';
 }
+md += `## Era check\n\nGallery picks from 2025-26 (n=${galNew.length}) vs 2020-22 (n=${galOld.length}), and builders vs the same kind of sites archived in 2021 (n=${era.length}). If a "tell" also rises in recent human picks, it may be a 2025 trend rather than an AI fingerprint.\n\n| Measure | New vs old gallery AUC | 2020-22 median | 2025-26 median | 2021 archive median | Builders vs 2021 AUC |\n|---|---|---|---|---|---|\n`;
+for (const m of [...out].sort((a, b) => strength(b.drift.galNewVsOld) - strength(a.drift.galNewVsOld)).slice(0, 14))
+  md += `| ${m.label} | ${fmt(m.drift.galNewVsOld)} | ${fmt(m.drift.galOldMedian)} | ${fmt(m.drift.galNewMedian)} | ${fmt(m.drift.eraMedian)} | ${fmt(m.drift.builderVsEra)} |\n`;
 writeFileSync('data/discover.md', md);
 writeFileSync('data/discover.json', JSON.stringify(out.map(({ f, ...m }) => m), null, 2));
 console.log(md);

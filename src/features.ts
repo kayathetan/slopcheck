@@ -18,6 +18,7 @@ export const INDUSTRY: Record<string, string> = {
   finance: 'fintech', 'crypto-web3': 'fintech',
 };
 export const industryOf = (r: Row): string | null => {
+  if (r.cohort.startsWith('ref-saas')) return 'saas';
   if (r.cohort.startsWith('ref-')) return r.cohort.slice(4);
   for (const t of r.tags) if (INDUSTRY[t]) return INDUSTRY[t];
   return null;
@@ -35,6 +36,21 @@ export const lum = (rgb: string) => {
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 };
 export const medianHue = (h: number[]) => (h.length ? [...h].sort((a, b) => a - b)[Math.floor(h.length / 2)] : -1);
+
+
+// ---- Copy helpers ----------------------------------------------------------
+const wordCount = (t: string) => (t.match(/\S+/g) || []).length;
+export const per1k = (t: string, re: RegExp) => 1000 * (t.match(re) || []).length / Math.max(1, wordCount(t));
+export const isTitleCase = (h: string) => {
+  const w = h.split(/\s+/).filter((x) => /^[A-Za-z]/.test(x) && x.length > 3);
+  return w.length >= 2 && w.filter((x) => /^[A-Z]/.test(x)).length / w.length >= 0.8 && h !== h.toUpperCase();
+};
+export const headTitleShare = (r: Row) => {
+  const h = (r.facts.headingText || []).map((x: string) => x.replace(/\s+/g, ' ').trim()).filter((x: string) => x && !/cookie/i.test(x));
+  return h.length >= 3 ? h.filter(isTitleCase).length / h.length : 0;
+};
+export const GLOSS = ['crafted', 'curated', 'thoughtfully', 'meticulously', 'stunning', 'gorgeous', 'beautifully', 'elegant', 'ai-powered', 'ai-driven', 'cutting-edge', 'next-generation', 'state-of-the-art', 'unleash', 'supercharge', 'elevate', 'seamless', 'seamlessly', 'effortless', 'effortlessly'];
+export const glossWords = (t: string) => [...new Set((t.toLowerCase().match(/\b[a-z][a-z-]+\b/g) || []).filter((w) => GLOSS.includes(w)))];
 
 export const COPY: [string, RegExp][] = [
   ['transform', /\btransform(s|ing)? (your|how)\b/i],
@@ -116,6 +132,23 @@ export const FEATURES: { id: string; label: string; test: (r: Row) => boolean }[
   { id: 'section-pad-big', label: 'Oversized section padding (96px+)', test: (r) => {
     const s = (r.facts.rhythm?.sectionPad ?? []).filter((x: number) => x > 0).sort((a: number, b: number) => a - b);
     return s.length > 0 && s[Math.floor(s.length / 2)] >= 96; } },
+  // Structure and content (v3 extractor): the biggest separators against 600+ established sites
+  { id: 'few-images', label: 'Few or no images (under 8 on the page)', test: (r) => (r.facts.rhythm?.structure?.images ?? 99) < 8 },
+  { id: 'thin-footer', label: 'Thin footer (under 10 links)', test: (r) => (r.facts.rhythm?.structure?.footerLinks ?? 99) < 10 },
+  { id: 'no-logo-strip', label: 'No customer-logo strip', test: (r) => r.facts.rhythm?.structure ? !r.facts.rhythm.structure.logoStrip : false },
+  { id: 'sparse-fold', label: 'Sparse first screen (under 100 elements)', test: (r) => (r.facts.rhythm?.structure?.foldEls ?? 999) < 100 },
+  // Copywriting (bin/copy.ts): AI copy vs 596 established sites
+  { id: 'head-title', label: 'Headings in Title Case', test: (r) => headTitleShare(r) >= 0.4 },
+  { id: 'copy-ready', label: '"Ready to…?" closing call to action', test: (r) => /\bready to [a-z]+[^.?!]{0,40}\?/i.test(r.facts.layout.text) },
+  { id: 'copy-everything', label: '"Everything you need" / "all-in-one"', test: (r) => /\b(everything you need|all[- ]in[- ]one)\b/i.test(r.facts.layout.text) },
+  { id: 'copy-gloss', label: 'Gloss words (crafted, curated, stunning, AI-powered…)', test: (r) => glossWords(r.facts.layout.text).length >= 1 },
+  { id: 'copy-how', label: 'A "How it works" section', test: (r) => /\bhow it works\b/i.test(r.facts.layout.text) },
+  { id: 'copy-faq', label: 'An FAQ section on the landing page', test: (r) => /\b(faq|frequently asked)/i.test((r.facts.headingText || []).join(' ')) },
+  { id: 'copy-counts', label: 'Counting in words ("two", "three", "four"…) 3+ times', test: (r) => (r.facts.layout.text.match(/\b(two|three|four|five|six|seven|eight|nine|ten)\b/gi) || []).length >= 3 },
+  { id: 'copy-hedges', label: 'Plain-spoken filler (still, nothing, actually, until…)', test: (r) => new Set((r.facts.layout.text.toLowerCase().match(/\b(still|nothing|actually|until|just|never|anyone|someone)\b/g) || [])).size >= 4 },
+  { id: 'copy-no-we', label: 'Barely speaks as a company (we/our under 5 per 1,000 words)', test: (r) => per1k(r.facts.layout.text, /\b(we|our|us|we're|we've)\b/gi) < 5 },
+  { id: 'copy-no-names', label: 'Few named things (customers, products, people)', test: (r) => per1k(r.facts.layout.text, /(?<=[a-z,] )[A-Z][a-z]+/g) < 110 },
+  { id: 'hl-long', label: 'Headline runs past 7 words', test: (r) => (r.facts.rhythm?.headline.words ?? 0) > 7 },
   { id: 'btn-pill', label: 'Buttons are full pills', test: (r) => {
     const b = (r.facts.rhythm?.buttons ?? []).filter((x: any) => x.h > 0);
     return b.length > 0 && b.filter((x: any) => x.r >= x.h / 2 - 1).length / b.length >= 0.5; } },

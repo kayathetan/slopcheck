@@ -342,12 +342,56 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       const n = await page.evaluate<number>(`(() => { const e = document.querySelectorAll('[data-sc~="eyebrow"]'); e.forEach((x) => (x.style.display = 'none')); return e.length; })()`);
       if (n) copy.push({ id: 'eyebrows', label: 'Labels above headings', what: `hid ${n} small labels above section headings; 95% of references don't use them.` });
     }
+    // Copywriting tells (bin/copy.ts). Mechanical ones are previewed in the page.
+    const WALK = `const walk = (fn) => { const it = document.createNodeIterator(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE)$/.test(n.parentElement.tagName) ? 1 : 2 }); let t; while ((t = it.nextNode())) fn(t); };`;
+    if (active.has('head-title')) {
+      const ex = await page.evaluate<string[]>(`(() => { const out = [];
+        const sc = (s, first) => { let seen = !first; return s.replace(/(^|\\s)([^\\s]+)/g, (m, sp, w) => { if (!/[A-Za-z]/.test(w)) return m; if (!seen) { seen = true; return m; } return /^[A-Z][a-z'’]+[,:;!?]?$/.test(w) ? sp + w.toLowerCase() : m; }); };
+        for (const h of document.querySelectorAll('h1, h2, h3, h4')) {
+          const words = h.textContent.trim().split(/\\s+/).filter((x) => /^[A-Za-z]/.test(x) && x.length > 3);
+          if (words.length < 2 || words.filter((x) => /^[A-Z]/.test(x)).length / words.length < 0.8 || h.textContent === h.textContent.toUpperCase()) continue;
+          const was = h.textContent.trim().replace(/\\s+/g, ' '); let first = true;
+          const it = document.createNodeIterator(h, NodeFilter.SHOW_TEXT); let t;
+          while ((t = it.nextNode())) { if (!t.textContent.trim()) continue; t.textContent = sc(t.textContent, first); first = false; }
+          out.push(was + ' → ' + h.textContent.trim().replace(/\\s+/g, ' '));
+        } return out; })()`);
+      if (ex.length) copy.push({ id: 'head-title', label: 'Title Case headings', what: `set ${ex.length} headings in sentence case, as 85% of established sites do: ${ex.slice(0, 3).map((x) => `"${x.slice(0, 80)}"`).join('; ')}. Keep capitals only on real names.` });
+    }
+    if (active.has('copy-rights')) {
+      const n = await page.evaluate<number>(`(() => { let n = 0; ${WALK} walk((t) => { if (/all rights reserved\\.?/i.test(t.textContent)) { t.textContent = t.textContent.replace(/\\s*all rights reserved\\.?/i, ''); n++; } }); return n; })()`);
+      if (n) copy.push({ id: 'copy-rights', label: '"All rights reserved"', what: 'removed "All rights reserved" from the footer. It has no legal effect and is a template line; a plain "© 2026 Company" is enough.' });
+    }
+    if (active.has('copy-counts')) {
+      const n = await page.evaluate<number>(`(() => { const D = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }; let n = 0; ${WALK}
+        walk((t) => { const s = t.textContent.replace(/\\b(two|three|four|five|six|seven|eight|nine|ten)\\b(?= [a-z]+)/gi, (w) => { n++; return String(D[w.toLowerCase()]); }); if (s !== t.textContent) t.textContent = s; }); return n; })()`);
+      if (n) copy.push({ id: 'copy-counts', label: 'Counting in words', what: `wrote ${n} counts as numerals ("Three steps" → "3 steps"). Spelling every count out ("two calls", "four principles") is a Claude habit; established sites use digits and rarely number their sections at all.` });
+    }
+    const pageText: string = before.facts.layout.text;
+    const found = (re: RegExp) => [...new Set((pageText.match(re) || []).map((x) => x.toLowerCase()))];
+    const copyAdvice: Record<string, () => string> = {
+      'hl-long': () => `the headline is ${before.facts.rhythm?.headline.words} words; established sites median 5. Say the one thing, then let the subheading do the rest.`,
+      'copy-hedges': () => `filler words throughout (${found(/\b(still|nothing|actually|until|just|never|anyone|someone)\b/gi).slice(0, 6).join(', ')}). It reads like an essay talking you down; cut them and state the claim.`,
+      'copy-how': () => '"How it works" appears on 45% of Claude Code pages and 10% of established ones. Name the section after what actually happens (e.g. "From upload to paid invoice") or show it as a product screenshot.',
+      'copy-faq': () => 'an FAQ on the landing page is a generator habit. Answer the real objections in the copy where they come up, and move the rest to a help page.',
+      'copy-no-names': () => 'almost no named things: established sites name customers, integrations, people and the product itself about twice as often. Replace "teams" and "your tools" with who and what.',
+      'copy-no-we': () => 'the page never says who is behind it. Established sites say "we/our" twice as often; a line about who built it and why reads as a real company.',
+      'copy-gloss': () => `gloss words: ${found(/\b(crafted|curated|thoughtfully|meticulously|stunning|gorgeous|beautifully|elegant|ai-powered|ai-driven|cutting-edge|next-generation|state-of-the-art|unleash|supercharge|elevate|seamless(ly)?|effortless(ly)?)\b/gi).join(', ')}. Swap each for the concrete thing it stands in for.`,
+      'copy-ready': () => 'the "Ready to…?" closing question is template copy. End on the specific next step ("Book a 15-minute demo", "Import your first invoice").',
+      'copy-everything': () => '"Everything you need" / "all-in-one" claims nothing. Say the two or three things it actually does.',
+    };
+    for (const [t, f] of Object.entries(copyAdvice)) if (active.has(t)) copy.push({ id: t, label: tells.find((x) => x.id === t)!.label, what: f() });
     if (active.has('emdash')) copy.push({ id: 'emdash', label: 'Em-dashes', what: 'heavy em-dash use is a strong tell for this tool. Rewrite those sentences with full stops or commas.' });
 
     // Advice: tells CSS can't honestly fix.
     if (active.has('no-hero-image')) advice.push({ id: 'no-hero-image', label: 'No image above the fold', what: `${alt.heroImage} of ${INDUSTRIES[industry]} references show a real product shot or photo up top. Add one; slopcheck won't invent it.` });
-    for (const t of ['copy-buzz', 'copy-stats', 'copy-rights', 'accent-purple', 'dark-page', 'emoji-headings', 'utility-css', 'spacing-grid']) {
-      if (active.has(t)) advice.push({ id: t, label: tells.find((x) => x.id === t)!.label, what: 'a tell for this tool that needs a content or code change, not a style patch.' });
+    for (const t of ['copy-buzz', 'copy-stats', 'accent-purple', 'dark-page', 'emoji-headings', 'utility-css', 'spacing-grid', 'few-images', 'thin-footer', 'no-logo-strip', 'sparse-fold']) {
+      const why: Record<string, string> = {
+        'few-images': 'established sites carry a median of 39 images and video; this is the single strongest separator. Add real product shots and photos.',
+        'thin-footer': 'established sites have a median of 28 footer links (product, company, resources, legal). A real footer reads as a real company.',
+        'no-logo-strip': 'most established sites show who uses them. Add customer or partner logos once you have them.',
+        'sparse-fold': 'established first screens hold about twice as much: nav, proof, a product image, not just a headline and a button.',
+      };
+      if (active.has(t)) advice.push({ id: t, label: tells.find((x) => x.id === t)!.label, what: why[t] ?? 'a tell for this tool that needs a content or code change, not a style patch.' });
     }
 
     // Apply and re-measure.
