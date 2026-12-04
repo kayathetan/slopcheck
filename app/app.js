@@ -24,6 +24,14 @@ fetch('/api/options').then((r) => r.json()).then((o) => {
     $('tool-hint').textContent = (t.note ? t.note + ' ' : '') + (top ? `Its strongest tells: ${top}.` : '');
   });
   choices($('industries'), o.industries, 'industry');
+  const MODES = [
+    { id: 'all', label: 'Style and copy', hint: 'Fixes the look, and previews copy changes everywhere, headings included.' },
+    { id: 'subtext', label: 'Keep my headings', hint: 'Fixes the look and body copy, but never touches your headline or section headings.' },
+    { id: 'none', label: 'Style only', hint: 'Fixes the look. Your words stay exactly as they are.' },
+    { id: 'only', label: 'Copy only', hint: 'Leaves the design alone and only previews copy changes.' },
+  ];
+  choices($('copymode'), MODES, 'copyMode', (m) => ($('copymode-hint').textContent = m.hint));
+  $('copymode').children[0].click();
   // Deep link: /?url=...&tool=...&industry=... runs straight away.
   const q = new URLSearchParams(location.search);
   if (q.get('url')) {
@@ -43,7 +51,7 @@ async function run(seed) {
   document.querySelector('.go').disabled = true;
   try {
     const r = await fetch('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ url, tool: state.tool, industry: state.industry, seed }) });
+      body: JSON.stringify({ url, tool: state.tool, industry: state.industry, seed, copyMode: state.copyMode }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'Something went wrong.');
     state.last = d; render(d); $('status').textContent = '';
@@ -84,6 +92,11 @@ function render(d) {
   $('advice-wrap').hidden = !d.advice.length;
   list($('advice'), d.advice);
   $('css').textContent = d.css || '/* no patch */';
+  const sel = $('rw-line'); sel.innerHTML = '';
+  [d.headings?.h1 ? ['headline', d.headings.h1] : null, ...(d.headings?.h2 || []).map((h) => ['heading', h])].filter(Boolean).forEach(([kind, h]) => {
+    const o = document.createElement('option'); o.value = h; o.dataset.kind = kind; o.textContent = (kind === 'headline' ? 'Headline: ' : 'Section: ') + h; sel.appendChild(o);
+  });
+  $('rw-out-wrap').hidden = true; $('rw-status').textContent = '';
   $('result').scrollIntoView({ behavior: 'smooth' });
 }
 const toolLabel = (id) => state.options.tools.find((t) => t.id === id)?.label ?? id;
@@ -133,8 +146,13 @@ const STEPS = [
 ];
 // What slopcheck's engine leaves, verbatim from its run on this page. It won't
 // invent content, so these are the owner's job.
+const NEW_H1 = 'The finishing pass for AI-built sites';
+const OLD_H1 = document.querySelector('h1 > span').textContent;
+const OWNER_SCORE = 29;
+// /?copy=owner renders the page with the owner's headline, for measuring.
+if (new URLSearchParams(location.search).get('copy') === 'owner') document.querySelector('h1 > span').textContent = NEW_H1;
 const LEFT = [
-  ['Headline runs 10 words', 'established sites median 5. Say the one thing.'],
+  ['Headline runs 10 words', 'established sites median 5. Say the one thing.', 'h1'],
   ['Subheading runs 35 words', 'established sites run about 14.'],
   ['No image above the fold', '97% of Claude Code pages; 86% of SaaS sites show the product.'],
   ['Under 8 images on the page', 'established sites median 39.'],
@@ -236,16 +254,28 @@ async function undoDemo() {
   leftover = document.createElement('div');
   leftover.className = 'leftover';
   leftover.innerHTML = '<p class="leftover-h">Left for the owner: slopcheck won\'t invent content</p><ul>' +
-    LEFT.map(([t, w]) => `<li><b>${t}</b> ${w}</li>`).join('') + '</ul>';
+    LEFT.map(([t, w, k]) => `<li${k ? ` data-left="${k}"` : ''}><b>${t}</b> ${w}${k === 'h1' ? ` <button type="button" class="ghost small" id="use-h1">Use the headline checker's pick</button>` : ''}</li>`).join('') + '</ul>';
   document.querySelector('.demo').after(leftover);
   requestAnimationFrame(() => leftover.classList.add('on'));
+  $('use-h1').onclick = ownerHeadline;
   root.classList.remove('scan');
   $('demo-note').textContent = '13 tells down to 7. The style habits are gone; what\'s left is content only you can add.';
   await sleep(600);
   document.querySelectorAll('[data-tell]').forEach((e) => e.classList.remove('hit', 'done'));
   btn.textContent = 'Show the original'; btn.disabled = false; btn.onclick = resetDemo;
 }
+// The owner takes one piece of advice: the headline checker's top pick
+// (shape 99, meaning 98 vs Claude Code). Score re-measured by runUndo on
+// /?copy=owner: 32 -> 29, 7 -> 6 tells.
+async function ownerHeadline() {
+  const h1 = document.querySelector('h1 > span');
+  await glitch(900, () => { h1.textContent = NEW_H1; countTo(OWNER_SCORE); $('fp-tells').textContent = '6 tells left on this page'; });
+  const li = document.querySelector('[data-left="h1"]');
+  li.innerHTML = `<b>Headline: fixed by the owner</b> picked from 3 options the headline checker scored (99th percentile vs established headings).`;
+  li.classList.add('fixed');
+}
 function resetDemo() {
+  document.querySelector('h1 > span').textContent = OLD_H1;
   const root = document.documentElement;
   root.classList.remove('f-period', 'f-lede', 'f-pills', 'f-font', 'f-glass', 'scan');
   document.querySelectorAll('.leftover').forEach((m) => m.remove());
@@ -257,3 +287,32 @@ function resetDemo() {
   const btn = $('undo'); btn.textContent = 'Undo this page\'s fingerprint'; btn.onclick = undoDemo;
 }
 $('undo').onclick = undoDemo;
+
+// ---- Rewrite one line ------------------------------------------------------
+$('rw-go').onclick = async () => {
+  const opt = $('rw-line').selectedOptions[0];
+  const what = $('rw-what').value.trim(), who = $('rw-who').value.trim();
+  if (!opt || !what || !who) { $('rw-status').textContent = 'Pick a line and fill in what it is and who it\'s for.'; return; }
+  $('rw-status').textContent = 'Writing and scoring options… a few seconds.'; $('rw-go').disabled = true;
+  try {
+    const r = await fetch('/api/headline', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      current: opt.value, kind: opt.dataset.kind, what, who, outcome: $('rw-out').value.trim(), name: $('rw-name').value.trim(), tool: state.last?.tool || state.tool }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+    const c = d.current;
+    $('rw-current').innerHTML = '';
+    $('rw-current').append(Object.assign(document.createElement('b'), { textContent: `Now: ${c.score}` }), ` "${c.text}"` +
+      (c.flags.length ? `. Flags: ${c.flags.map((f) => `${f.label} (${f.tool}% of ${toolLabel(state.last?.tool || state.tool)}, ${f.ref}% of established)`).join('; ')}` : ''));
+    const ol = $('rw-options'); ol.innerHTML = '';
+    for (const o of d.options) {
+      const li = document.createElement('li');
+      const t = Object.assign(document.createElement('span'), { className: 'rw-text', textContent: o.text });
+      const sc = Object.assign(document.createElement('span'), { className: 'rw-score', textContent: o.score });
+      const meta = Object.assign(document.createElement('span'), { className: 'rate', textContent: `built like established: ${o.shape} · sounds established: ${o.meaning}` + (o.nearest.length ? ` · closest real: "${o.nearest[0]}"` : '') });
+      const cp = Object.assign(document.createElement('button'), { type: 'button', className: 'ghost small', textContent: 'Copy' });
+      cp.onclick = () => navigator.clipboard.writeText(o.text).then(() => { cp.textContent = 'Copied'; setTimeout(() => (cp.textContent = 'Copy'), 1200); });
+      li.append(sc, t, cp, meta); ol.appendChild(li);
+    }
+    $('rw-out-wrap').hidden = false; $('rw-status').textContent = `${d.considered} options scored, best 3 from different directions.`;
+  } catch (e) { $('rw-status').textContent = e.message; }
+  finally { $('rw-go').disabled = false; }
+};

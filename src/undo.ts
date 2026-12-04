@@ -170,6 +170,7 @@ export type RunResult = {
   before: { score: number; slop: number; verdict: string; shot: string; present: string[] };
   after: { score: number; slop: number; verdict: string; shot: string; present: string[] };
   fixes: Fix[]; copy: Fix[]; advice: Fix[]; css: string; fonts: string[];
+  copyMode: CopyMode; headings: { h1: string; h2: string[] };
 };
 
 async function open(browser: Browser, url: string): Promise<Page> {
@@ -190,7 +191,12 @@ async function measure(page: Page, url: string): Promise<Report> {
 }
 const present = (rep: Report) => FEATURES.filter((f) => f.test({ ...rep, cohort: '', tags: [] } as Row)).map((f) => f.id);
 
-export async function runUndo(browser: Browser, url: string, tool: string, industry: string, seed = Date.now() % 1e6): Promise<RunResult> {
+/** What the owner allows slopcheck to touch in their copy. */
+export type CopyMode = 'all' | 'subtext' | 'none' | 'only';
+export async function runUndo(browser: Browser, url: string, tool: string, industry: string, seed = Date.now() % 1e6, copyMode: CopyMode = 'all'): Promise<RunResult> {
+  // all: style + all copy. subtext: style + copy, but headings untouched.
+  // none: style only. only: copy only, no style patch.
+  const copyOn = copyMode !== 'none', headsOn = copyMode === 'all' || copyMode === 'only';
   const P = loadPatterns();
   const rand = rng(seed);
   const pick = <T,>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
@@ -324,8 +330,11 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       fixes.push({ id: 'btn-pill', label: 'Button shape', what: `${br}px corners instead of full pills.` });
     }
 
+    if (copyMode === 'only') { css = ''; fonts.length = 0; fixes.length = 0; }
     // Copy: previewed in the page, but these belong in the source.
     const copy: Fix[] = [];
+    if (!copyOn) for (const t of ['hl-period', 'h2-period', 'lede-long', 'eyebrows', 'emdash', 'head-title', 'copy-rights', 'copy-counts', 'hl-long', 'copy-hedges', 'copy-how', 'copy-faq', 'copy-no-names', 'copy-no-we', 'copy-gloss', 'copy-ready', 'copy-everything']) active.delete(t);
+    if (!headsOn) for (const t of ['hl-period', 'h2-period', 'head-title', 'hl-long']) active.delete(t);
     if (active.has('hl-period')) {
       const was = await page.evaluate(`(() => { const h = document.querySelector('h1'); let t, it = document.createNodeIterator(h, NodeFilter.SHOW_TEXT), last = null; while ((t = it.nextNode())) if (t.textContent.trim()) last = t; if (last && /\\.\\s*$/.test(last.textContent)) { last.textContent = last.textContent.replace(/\\.\\s*$/, ''); } return h.textContent.trim(); })()`);
       copy.push({ id: 'hl-period', label: 'Headline full stop', what: `dropped the full stop: "${String(was).slice(0, 90)}". Good sites almost never end a headline with one.` });
@@ -363,7 +372,7 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
     }
     if (active.has('copy-counts')) {
       const n = await page.evaluate<number>(`(() => { const D = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }; let n = 0; ${WALK}
-        walk((t) => { const s = t.textContent.replace(/\\b(two|three|four|five|six|seven|eight|nine|ten)\\b(?= [a-z]+)/gi, (w) => { n++; return String(D[w.toLowerCase()]); }); if (s !== t.textContent) t.textContent = s; }); return n; })()`);
+        walk((t) => { if (${headsOn ? 'false' : 'true'} && t.parentElement.closest('h1,h2,h3,h4')) return; const s = t.textContent.replace(/\\b(two|three|four|five|six|seven|eight|nine|ten)\\b(?= [a-z]+)/gi, (w) => { n++; return String(D[w.toLowerCase()]); }); if (s !== t.textContent) t.textContent = s; }); return n; })()`);
       if (n) copy.push({ id: 'copy-counts', label: 'Counting in words', what: `wrote ${n} counts as numerals ("Three steps" → "3 steps"). Spelling every count out ("two calls", "four principles") is a Claude habit; established sites use digits and rarely number their sections at all.` });
     }
     const pageText: string = before.facts.layout.text;
@@ -425,7 +434,8 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : [])],
       before: { score: tellScore(beforePresent), slop: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
       after: { score: tellScore(afterPresent), slop: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
-      fixes, copy, advice, css, fonts,
+      fixes, copy, advice, css, fonts, copyMode,
+      headings: { h1: String(before.facts.layout.h1Text || '').replace(/\s+/g, ' ').trim(), h2: (before.facts.headingText || []).map((h: string) => h.replace(/\s+/g, ' ').trim()).filter((h: string) => h && h !== String(before.facts.layout.h1Text || '').replace(/\s+/g, ' ').trim()).slice(0, 12) },
     };
   } finally {
     await page.context().close();

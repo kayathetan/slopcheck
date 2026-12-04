@@ -13,13 +13,15 @@
     "patterns": "tsx bin/patterns.ts",
     "app": "tsx bin/app.ts",
     "discover": "tsx bin/discover.ts",
-    "copy": "tsx bin/copy.ts"
+    "copy": "tsx bin/copy.ts",
+    "headlines": "tsx bin/headlines.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@types/node": "^26.6.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

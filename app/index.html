@@ -57,6 +57,12 @@
         <div class="choices" id="industries"></div>
       </fieldset>
 
+      <fieldset class="field">
+        <legend class="field-label">What can we change?</legend>
+        <div class="choices" id="copymode"></div>
+        <p class="hint" id="copymode-hint"></p>
+      </fieldset>
+
       <button class="go" type="submit">Check and undo</button>
       <p class="status" id="status" role="status"></p>
     </form>
@@ -95,6 +101,25 @@
           </div>
         </div>
       </div>
+
+      <section class="rewrite" id="rewrite">
+        <h2>Rewrite one line</h2>
+        <p class="hint">Don't like a heading? Pick it, tell us what the product is and who it's for, and get the 3 best options. Each is scored against how 4,500 established headings are built and what they sound like.</p>
+        <div class="rw-grid">
+          <label class="field"><span class="field-label">Line</span><select id="rw-line"></select></label>
+          <label class="field"><span class="field-label">What it is</span><input id="rw-what" placeholder="client tracker"></label>
+          <label class="field"><span class="field-label">Who it's for</span><input id="rw-who" placeholder="freelance designers"></label>
+          <label class="field"><span class="field-label">What it does for them <i>(optional)</i></span><input id="rw-out" placeholder="see which clients are about to leave"></label>
+          <label class="field"><span class="field-label">Product name <i>(optional)</i></span><input id="rw-name" placeholder="Ledger"></label>
+        </div>
+        <button class="ghost" id="rw-go" type="button">Get 3 options</button>
+        <p class="status" id="rw-status"></p>
+        <div id="rw-out-wrap" hidden>
+          <p class="rw-current" id="rw-current"></p>
+          <ol class="rw-options" id="rw-options"></ol>
+          <p class="hint">Scores are percentiles among established headings (99 = looks more established than 99% of them), averaging how it's built and what it sounds like. They can't tell you which one converts; test the winner on real people.</p>
+        </div>
+      </section>
 
       <div class="actions">
         <button class="ghost" id="again" type="button">Try another sample</button>
