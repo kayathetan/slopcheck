@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▤</span>
+      <span>Ledgerline</span>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#" class="active" aria-current="page">Invoices</a>
+      <a href="#">Customers</a>
+      <a href="#">Payments</a>
+      <a href="#">Reports</a>
+    </nav>
+    <div class="period">
+      <label for="period">Period</label>
+      <select id="period">
+        <option value="12">Last 12 months</option>
+        <option value="6">Last 6 months</option>
+        <option value="3">Last 3 months</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Summary">
+      <div class="kpi"><span class="label">Billed</span><span class="value" id="k-billed">–</span><span class="sub" id="k-billed-sub"></span></div>
+      <div class="kpi"><span class="label">Collected</span><span class="value" id="k-paid">–</span><span class="sub" id="k-paid-sub"></span></div>
+      <div class="kpi"><span class="label">Outstanding</span><span class="value" id="k-open">–</span><span class="sub" id="k-open-sub"></span></div>
+      <div class="kpi warn"><span class="label">Overdue</span><span class="value" id="k-overdue">–</span><span class="sub" id="k-overdue-sub"></span></div>
+      <div class="kpi"><span class="label">Avg. days to pay</span><span class="value" id="k-dso">–</span><span class="sub" id="k-dso-sub"></span></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Billed vs. collected</h2>
+          <div class="legend"><span class="sw billed"></span>Billed <span class="sw paid"></span>Collected</div>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="Monthly billed and collected amounts"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Receivables aging</h2></div>
+        <div id="aging" class="aging"></div>
+        <h3 class="minor">Largest open balances</h3>
+        <ol id="top-debtors" class="debtors"></ol>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head table-head">
+        <h2>Invoices <span class="count" id="count"></span></h2>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Status filter" id="status-filter">
+            <button data-status="all" class="on">All</button>
+            <button data-status="draft">Draft</button>
+            <button data-status="sent">Sent</button>
+            <button data-status="overdue">Overdue</button>
+            <button data-status="paid">Paid</button>
+          </div>
+          <input type="search" id="q" placeholder="Search number or customer" aria-label="Search invoices">
+          <button id="export" class="btn">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th data-key="number">Invoice</th>
+              <th data-key="customer">Customer</th>
+              <th data-key="issued">Issued</th>
+              <th data-key="due">Due</th>
+              <th data-key="amount" class="num">Amount</th>
+              <th data-key="balance" class="num">Balance</th>
+              <th data-key="status">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button class="btn" id="prev">Previous</button>
+        <span id="page-info"></span>
+        <button class="btn" id="next">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <button class="close" id="close" aria-label="Close">×</button>
+      <div id="detail"></div>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <p class="foot">Sample data, generated in the browser. Nothing is sent anywhere.</p>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

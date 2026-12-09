@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's book · Lark Hair Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top__id">
+    <p class="salon">Lark Hair Studio</p>
+    <h1 id="today">Today</h1>
+    <p class="summary" id="summary"></p>
+  </div>
+  <div class="legend" aria-label="Service colours">
+    <span class="key key--cut">Cut</span>
+    <span class="key key--colour">Colour</span>
+    <span class="key key--finish">Blow-dry and styling</span>
+    <span class="key key--treatment">Treatment</span>
+    <span class="key key--pencil">Still to come</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="book" aria-labelledby="book-title">
+    <h2 id="book-title" class="visually-hidden">Appointment book</h2>
+    <div class="book__scroll">
+      <div class="book__grid" id="book">
+        <div class="book__corner"></div>
+        <!-- stylist heads, gutter and columns rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="till" aria-labelledby="till-title">
+      <h2 id="till-title">Takings today</h2>
+      <p class="till__big"><span id="taken">£0</span><span class="till__of">of <span id="booked">£0</span> booked</span></p>
+      <div class="till__bar" aria-hidden="true"><span id="till-fill"></span></div>
+      <p class="till__note" id="till-note"></p>
+
+      <table class="ledger">
+        <caption class="visually-hidden">Takings by stylist</caption>
+        <thead><tr><th scope="col">Stylist</th><th scope="col">Taken</th><th scope="col">To come</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Arriving next</h2>
+      <ol id="next" class="next__list"></ol>
+    </section>
+
+    <section class="week" aria-labelledby="week-title">
+      <h2 id="week-title">Last seven days</h2>
+      <div class="week__bars" id="week"></div>
+      <p class="week__note" id="week-note"></p>
+    </section>
+  </aside>
+</main>
+
+<dialog id="detail" class="detail" aria-labelledby="d-client">
+  <form method="dialog" class="detail__inner">
+    <p class="detail__when" id="d-when"></p>
+    <h2 id="d-client"></h2>
+    <p class="detail__svc" id="d-svc"></p>
+    <p class="detail__note" id="d-note"></p>
+    <p class="detail__status" id="d-status"></p>
+    <div class="detail__actions" id="d-actions"></div>
+    <button class="detail__close" value="close" aria-label="Close">Close</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

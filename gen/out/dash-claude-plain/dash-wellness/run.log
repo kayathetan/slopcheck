@@ -1,0 +1,24 @@
+I built a wellness dashboard as three files: `index.html`, `styles.css` and `app.js`. Opening `index.html` should load it directly with no build step and no outside requests. I haven't run it: the syntax check (`node --check`) needed your approval and didn't run, and I didn't open the page in a browser, so the next step is to open `index.html` and see if anything is off.
+
+Your message started with "A", and the folder only had an empty `run.log`, so I didn't have a written brief. I worked from the folder name, `dash-wellness`.
+
+**What's on the page:**
+- **Date range buttons:** 7, 30 or 90 days. Changing it updates everything below.
+- **Four summary tiles:** average sleep, steps, resting heart rate and heart rate variability. Each has a small trend line and the change against the previous period of the same length. For resting heart rate, a drop counts as an improvement.
+- **Sleep chart:** a bar for each night split into deep, REM and light sleep, with an 8-hour target line.
+- **Today panel:**
+  - a water tracker (8-glass goal)
+  - a 1–5 mood check-in
+  - four habit checkboxes
+  - a free-text note
+
+  These save in the browser, so they survive a reload, and they start fresh each day.
+- **Steps chart:** days that reach 8,000 steps are shown darker, with a count of how many did.
+- **Resting heart rate chart:** one dot per day plus a 7-day rolling average.
+- **Habit grid:** the last 12 weeks for each habit, with current streaks. It updates when you tick a box in the Today panel.
+- **Mood vs. sleep chart:** a scatter plot with a fitted line and a correlation figure.
+- **Daily log table:** the most recent days first.
+
+Hovering over bars, dots or grid squares shows the exact values. The layout stacks into one column on narrow screens.
+
+**The data is made up.** All past days are 180 days of sample data generated in the code, and it comes out the same on every load. Only the Today panel holds real input. Connecting a real data source would mean replacing the block that generates the sample history at the top of `app.js`.

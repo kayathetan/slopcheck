@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f1ea;
+  --color-card: #fffdf9;
+  --color-ink: #1e2a25;
+  --color-sage: #3e6b5c;
+  --color-clay: #b9603d;
+  --color-sand: #e9e1d3;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh cost report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="production">
+      <p class="title">Saltmarsh</p>
+      <p class="sub">Feature documentary. Cost report for shoot day <span data-bind="day">14</span> of 24, Thursday 3 December</p>
+    </div>
+    <button class="theme-toggle" type="button" aria-pressed="false" id="themeToggle">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline" class="headline"></h1>
+      <p class="hero-note" id="heroNote"></p>
+
+      <figure class="chart-block">
+        <figcaption>
+          <span class="chart-title">Spend to date against the plan</span>
+          <ul class="legend" aria-label="Legend">
+            <li><i class="key line actual"></i>Spent</li>
+            <li><i class="key line forecast"></i>Forecast</li>
+            <li><i class="key line plan"></i>Plan</li>
+          </ul>
+        </figcaption>
+        <div class="chart" id="cumChart" role="img" aria-label="Cumulative spend by shoot day against plan and budget"></div>
+        <figcaption class="chart-title small">Spent each shoot day</figcaption>
+        <div class="chart" id="dayChart" role="img" aria-label="Spend per shoot day"></div>
+        <details class="table-view">
+          <summary>Show daily figures as a table</summary>
+          <div class="table-scroll"><table id="dayTable"></table></div>
+        </details>
+      </figure>
+    </section>
+
+    <div class="lower">
+      <section class="ledger" aria-labelledby="ledgerTitle">
+        <div class="section-head">
+          <h2 id="ledgerTitle">By department</h2>
+          <ul class="legend" aria-label="Bar legend">
+            <li><i class="key fill spent"></i>Spent</li>
+            <li><i class="key fill committed"></i>Committed</li>
+            <li><i class="key fill tocome"></i>Still to come</li>
+            <li><i class="key tick"></i>Budget</li>
+          </ul>
+        </div>
+        <div class="table-scroll">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Department</th>
+                <th scope="col" class="num">Budget</th>
+                <th scope="col" class="num">Spent</th>
+                <th scope="col" class="num">Committed</th>
+                <th scope="col" class="num">Forecast at wrap</th>
+                <th scope="col" class="bar-col"><span class="visually-hidden">Progress against budget</span></th>
+                <th scope="col" class="num">Against budget</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+            <tfoot id="ledgerFoot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="receipts" aria-labelledby="receiptsTitle">
+          <div class="section-head">
+            <h2 id="receiptsTitle">Receipts to approve</h2>
+            <span class="count" id="receiptCount"></span>
+          </div>
+          <ul class="receipt-list" id="receiptList"></ul>
+        </section>
+
+        <section class="floats" aria-labelledby="floatsTitle">
+          <h2 id="floatsTitle">Cash floats still out</h2>
+          <p class="section-note">Petty cash handed to crew and not yet reconciled with receipts.</p>
+          <ul class="float-list" id="floatList"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

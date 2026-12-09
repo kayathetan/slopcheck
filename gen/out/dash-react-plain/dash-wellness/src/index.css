@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+
+  --color-paper: #f5f3ee;
+  --color-card: #fffefb;
+  --color-ink: #1d2621;
+  --color-muted: #6a716b;
+  --color-faint: #a3a8a2;
+  --color-line: #e4e0d6;
+
+  --color-sage: #3f6b55;
+  --color-sage-soft: #dfe9e2;
+  --color-deep: #36457a;
+  --color-rem: #7d8cc4;
+  --color-light: #c6cde8;
+  --color-awake: #e8b27c;
+  --color-heart: #bf5a3f;
+  --color-water: #3a7ca5;
+  --color-water-soft: #dcebf4;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

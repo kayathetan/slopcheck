@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your days — sleep, water, workouts and mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL@-15..0,300..900,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <p class="date" id="date"></p>
+    <h1 id="headline">Your last two weeks, night by night</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="acto" aria-labelledby="acto-title">
+    <div class="acto-head">
+      <h2 id="acto-title">Two weeks, 6pm to 6pm</h2>
+      <ul class="legend" aria-label="Chart key">
+        <li><i class="sw sw-sleep"></i>Asleep</li>
+        <li><i class="sw sw-wake"></i>Awake in the night</li>
+        <li><i class="sw sw-water"></i>A glass of water</li>
+        <li><i class="sw sw-move"></i>Workout</li>
+        <li><i class="sw sw-night"></i>10pm to 6am</li>
+      </ul>
+    </div>
+    <div class="acto-scroll">
+      <svg id="acto" role="group" aria-labelledby="acto-title acto-detail"></svg>
+    </div>
+    <p class="detail" id="acto-detail" aria-live="polite"></p>
+  </section>
+
+  <section class="today" aria-labelledby="today-title">
+    <h2 id="today-title">Today</h2>
+    <div class="today-grid">
+
+      <div class="panel p-sleep">
+        <h3>Sleep</h3>
+        <p class="figure" id="sleep-fig"></p>
+        <p class="note" id="sleep-note"></p>
+      </div>
+
+      <div class="panel p-water">
+        <h3>Water</h3>
+        <p class="figure" id="water-fig"></p>
+        <div class="glasses" id="glasses" aria-hidden="true"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-water" id="add-water">Add a glass</button>
+          <button type="button" class="btn-quiet" id="undo-water">Remove last glass</button>
+        </div>
+      </div>
+
+      <div class="panel p-move">
+        <h3>Workouts</h3>
+        <ul class="sessions" id="sessions"></ul>
+        <form class="move-form" id="move-form">
+          <label>
+            <span>Type</span>
+            <select id="move-kind">
+              <option value="walk">Walk</option>
+              <option value="run">Run</option>
+              <option value="cycle">Ride</option>
+              <option value="yoga">Yoga</option>
+              <option value="strength">Strength</option>
+            </select>
+          </label>
+          <label>
+            <span>Minutes</span>
+            <input id="move-min" type="number" min="5" max="240" step="5" value="30" inputmode="numeric">
+          </label>
+          <button type="submit" class="btn btn-move">Log workout</button>
+        </form>
+      </div>
+
+      <div class="panel p-mood">
+        <h3>Mood</h3>
+        <p class="note" id="mood-q">How is today going?</p>
+        <div class="moods" role="group" aria-labelledby="mood-q" id="moods"></div>
+        <p class="note" id="mood-note"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="patterns" aria-labelledby="pat-title">
+    <h2 id="pat-title">What the two weeks show</h2>
+    <ul id="patterns"></ul>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+I've built the invoices dashboard as a static site in `dash-invoices/`: `index.html`, `styles.css` and `app.js`, with no build step. I haven't seen it running, though. Node and Chrome need approval in this session, so I couldn't even syntax-check the script or take a screenshot. I checked it by reading the code instead, which turned up three bugs that I've fixed.
+
+Your message was cut off after "A" and I couldn't open `dash-briefs.tsv`, so I worked from the folder name. It's the receivables screen for a made-up joinery workshop, Tallis & Rowe, as of 6 December 2026, using about 30 sample invoices.
+
+**What's on the page**
+- **Headline:** one sentence saying how much is owed, how much is past due, how much has waited over 60 days, and which clients owe most of that.
+- **Aging ladder:** the main visual. Every unpaid invoice is a paper slip stacked in a column for how late it is (not yet due, 1–30, 31–60, 61–90, over 90 days), and the slip's height matches its amount. The colours run from carbon blue through ochre to red ink. The slips stack up once when the page loads; nothing else moves on its own.
+- **Invoice list:** filter by unpaid, late, paid, drafts or all, search, and sort by any column. Clicking a row or a slip opens a side panel with the invoice details and actions.
+- **Chase next:** the five late invoices to chase first, ranked by amount times days late, each with a "Send reminder" button.
+- **Money in:** payments received per week over the last 8 weeks.
+
+**What works**
+- In the side panel you can mark an invoice as paid: its slip lifts off the ladder and the headline totals, list and weekly chart all update.
+- You can send a reminder, or send or delete a draft.
+- "New invoice" opens a form with simple checks. You can send the invoice right away or save it as a draft.
+- Every action shows a short confirmation message with the same wording as its button.
+- Keyboard use works, including focus kept inside the side panel and Esc to close it. Reduced-motion settings are respected, and on phones the ladder and table scroll sideways.
+
+**Design**
+- **Fonts:** Bricolage Grotesque for headings, using its width axis so the amount stands out in the headline, and Public Sans with evenly spaced digits for the figures.
+- **Colours:** navy ink on cool grey-blue paper, which keeps clear of the usual cream-and-clay look.
+- **Instead of KPI cards:** I dropped the usual row of number cards and let the headline sentence and the ladder do that job.
+
+**Before you use it**
+- **Fonts need internet:** they load from Google Fonts. Offline it falls back to system fonts.
+- **Data resets:** everything is in-memory sample data, so changes are lost when you reload.
+- **Not yet seen running:** open `index.html` in a browser and check it before relying on it.

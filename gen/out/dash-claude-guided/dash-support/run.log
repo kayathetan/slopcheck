@@ -1,0 +1,21 @@
+I built a live support dashboard as three files in `dash-support/`: `index.html`, `style.css` and `app.js`. It opens directly from `index.html` with no build step. **I haven't seen it run:** the syntax check and the headless-Chrome screenshot both needed approval, so I only read through the code by hand. That turned up one bug, the hover effect losing the diamond shape, which I fixed.
+
+**What I assumed.** Your message was just "A", and I couldn't read `dash-briefs.tsv` because it's outside this folder. From the folder name, I made it a shift dashboard for a support team lead at an e-bike maker, "Lindgren Bikes". The tickets, agents and customer quotes are realistic made-up examples.
+
+**What's on the page:**
+- **Headline:** a large sentence that updates itself, such as "3 tickets have missed the reply deadline. 5 more will by 14:20, and 4 of these 8 have no owner."
+- **Deadline chart:** every open ticket is placed on a timeline by how long until its reply is due, with one row each for Urgent, High and Normal. A "now" line moves every 30 seconds, so tickets drift into the past-deadline zone in real time.
+  - Status is shown by shape and color: diamond for late, triangle for due within an hour, circle for on track. A hollow mark means no one owns the ticket.
+  - Hovering or tabbing to a ticket shows a tooltip; selecting it opens its details.
+- **Filters:** channel (email, chat, phone) and "Unassigned only". They apply to both the chart and the queue table.
+- **Queue table:** sortable by reply due, priority or owner. Selecting a row opens the ticket in the side panel with the customer's message and two actions: "Assign to me" and "Extend deadline 30 min". Both show a confirmation and update the whole page.
+- **Side panel:** when no ticket is open it shows who's on shift and how many tickets each person has, out of a limit of 8.
+- **Lower section:** a bar chart of this week's ticket topics, flagging big changes like "Error E-21, up 208% on last week". There's also a 14-day chart of customer ratings against a 90% target, plus recent customer comments.
+
+**Design:** a cool grey-green background with a dark lake-blue hero, one typeface (Schibsted Grotesk), and status colors used only for status. The only animation is the chart drawing in once on load. It works down to mobile widths, keyboard focus is visible, and it respects the reduced-motion setting.
+
+**Things to know:**
+- The font loads from Google Fonts, so offline it falls back to Helvetica or Arial.
+- There's no dark mode.
+
+To confirm it renders correctly, open `index.html` in a browser, or approve the screenshot command and I'll check the layout myself.

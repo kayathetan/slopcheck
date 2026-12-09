@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tally · fernwood.coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="brand-name">Tally</span>
+    </div>
+    <label class="site">
+      <span class="visually-hidden">Site</span>
+      <select id="site">
+        <option value="fernwood">fernwood.coffee</option>
+        <option value="docs">docs.fernwood.coffee</option>
+      </select>
+    </label>
+    <div class="live" title="Visitors on the site in the last 5 minutes">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="live-count">0</span> on site now
+    </div>
+    <div class="range" role="group" aria-label="Date range">
+      <button type="button" data-days="1">Today</button>
+      <button type="button" data-days="7">7 days</button>
+      <button type="button" data-days="30" class="active">30 days</button>
+      <button type="button" data-days="90">90 days</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2 id="chart-title">Visitors</h2>
+        <div class="legend">
+          <span><i class="sw current"></i>This period</span>
+          <span><i class="sw previous"></i>Previous period</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="chart" role="img" aria-label="Visitors over time"></svg>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Top pages</h2>
+          <span class="muted">Visitors</span>
+        </div>
+        <table class="list" id="pages"></table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Referrers</h2>
+          <span class="muted">Visitors</span>
+        </div>
+        <table class="list" id="referrers"></table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Conversions</h2>
+          <span class="muted">Completions · rate</span>
+        </div>
+        <table class="list goals" id="goals"></table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Checkout funnel</h2>
+          <span class="muted" id="funnel-total"></span>
+        </div>
+        <ol class="funnel" id="funnel"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    Sample data. Times shown in Europe/London.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

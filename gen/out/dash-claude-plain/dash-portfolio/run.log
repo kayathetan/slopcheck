@@ -1,0 +1,18 @@
+I built an investment portfolio dashboard in `dash-portfolio/`. Your message was cut off after "A", so I took the brief from the folder name. I couldn't run it to check: the browser screenshot and the `node --check` syntax check were both blocked by permissions. I read through the code by hand instead, so it hasn't been opened in a browser yet.
+
+**What's on the page**
+- **Summary cards:** total value, today's change, unrealized gain (with cost basis), and cash as a share of the total.
+- **Performance chart:** switch between 1M / 3M / YTD / 1Y. Hovering or tapping shows the date, value and % change in the selected range. A dashed line marks the starting value, and the line turns green or red depending on direction.
+- **Allocation:** a ring chart by asset class next to a table of actual vs target %, showing how much to buy or sell to get back to target. Classes more than 2 points off target are highlighted, and hovering a row highlights its slice.
+- **Holdings table:** sort by any column and filter by asset class. Each row has a 30-day mini chart, day change, value, weight bar, and gain in $ and %, with a totals row at the bottom.
+- **Recent activity** (buys, sells, dividends, deposits) and **Today's movers** (bars centred on zero).
+- **Hide balances** blurs dollar amounts, and the setting is remembered between visits.
+- Light and dark themes follow the system setting, and the layout works on narrow screens.
+
+**How it works**
+- There are four files: `index.html`, `styles.css`, `data.js` and `app.js`. They use plain scripts with no modules, libraries or external requests, so the page should open by double-clicking `index.html`.
+- `data.js` holds the holdings, target allocation, cash and activity. Edit it to use your own numbers.
+- Price history is simulated in the browser and ends at each holding's current price. The data is fixed, so it's the same on every load. The footer says the prices aren't real market quotes.
+- The value history assumes today's share counts for the whole period. It doesn't replay past buys and sells.
+
+If you meant something else by "A" (for example a personal portfolio site rather than an investment dashboard), tell me and I'll rebuild it.

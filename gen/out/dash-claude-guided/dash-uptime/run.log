@@ -1,0 +1,14 @@
+I've built an uptime dashboard in `dash-uptime/`. Your message seemed to start mid-sentence ("A Use the frontend-design skill…"), and I couldn't open the brief list, so I worked from the folder name. Open `index.html` directly; there's no build step. **I haven't seen it running:** taking a screenshot and running a JavaScript syntax check both needed approval, so I checked the code by reading it, and the radial chart's spacing is the most likely place for problems.
+
+**What's on the page.** The dashboard is for a made-up team called "Fernhill production" with 8 monitors and sample data that's the same on every load.
+- **Radial chart:** this is the main visual. Each monitor is one ring covering the last 24 hours in 15-minute segments. It reads clockwise from 24 hours ago at the top to a "Now" line at 9 o'clock. Monitor names sit in the open top-left corner, there are time ticks every 6 hours, and the centre shows "7/8 up right now". Hovering a segment shows the time window, status and response time or failed checks.
+- **Status summary:** a plain-language headline ("Search is slow. Everything else is up.") and a short explanation of when it started. Below that is an open-incident panel with an "Acknowledge" button that switches to "Acknowledged" and says paging is paused. Three totals follow: checks run, failed checks and 30-day uptime.
+- **Monitors table:** status with an icon and a word, so it never relies on colour alone. Also 24-hour and 30-day uptime, current response time, and a small response-time line chart you can hover. The "last check" times count up every second. Selecting a monitor highlights its ring and fades the others.
+- **Incident log:** the last 24 hours, newest first, generated from the same data as the chart, with what happened and how long it lasted.
+
+**Design choices:**
+- **Colours:** a cool grey-green background with slate text. "Up" is a muted sage so normal stays quiet and the amber (slow) and brick-red (down) segments stand out. Cobalt is used only for buttons, selection and keyboard focus.
+- **Type:** one typeface, Schibsted Grotesk, with fixed-width numbers. It loads from Google Fonts, so offline it falls back to Helvetica or Arial.
+- **Other:** dark mode uses its own colour values rather than a simple inversion. The layout works down to phone width, and keyboard focus is visible.
+
+The files are `index.html`, `styles.css` and `app.js`.

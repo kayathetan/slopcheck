@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lind household portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #E9EDEA;
+    --panel: #FBFCFB;
+    --ink: #17262B;
+    --ink-2: #51625F;
+    --ink-3: #7D8B88;
+    --rule: #D3DBD7;
+    --grid: #E4E9E6;
+    --focus: #2F5D8A;
+    --up: #1F7350;
+    --down: #B23B2E;
+
+    --c-us: #2F5D8A;
+    --c-bond: #C08A2E;
+    --c-intl: #3E8A83;
+    --c-re: #8A5A8C;
+    --c-cash: #7D8783;
+
+    --r-panel: 14px;
+    --r-control: 8px;
+    --font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #121A1C;
+      --panel: #1A2427;
+      --ink: #E6ECEA;
+      --ink-2: #A9B6B3;
+      --ink-3: #7F8D8A;
+      --rule: #2E3B3E;
+      --grid: #243033;
+      --focus: #8FB4DD;
+      --up: #5CC08F;
+      --down: #EE806F;
+      --c-us: #6E9CD0;
+      --c-bond: #D9A54A;
+      --c-intl: #5EB3AA;
+      --c-re: #B48AB6;
+      --c-cash: #9AA49F;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  button, input, select { font: inherit; color: inherit; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 28px 64px; }
+
+  /* Header */
+  .top {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 12px 32px; padding-bottom: 20px;
+  }
+  .top h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .top h1 span { font-weight: 400; color: var(--ink-2); }
+  .worth { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .worth .v { font-size: 17px; font-weight: 700; }
+  .worth .d { font-size: 14px; }
+  .worth .asof { font-size: 13px; color: var(--ink-3); }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .panel { background: var(--panel); border-radius: var(--r-panel); padding: 24px; min-width: 0; }
+  .span-8 { grid-column: span 8; }
+  .span-4 { grid-column: span 4; }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-12 { grid-column: span 12; }
+  @media (max-width: 980px) {
+    .span-8, .span-4, .span-7, .span-5 { grid-column: span 12; }
+  }
+
+  h2 { font-size: 16px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.005em; }
+  .sub { color: var(--ink-2); font-size: 14px; margin: 0 0 20px; max-width: 62ch; }
+
+  /* Hero: the drift instrument */
+  .hero { padding: 32px 32px 28px; }
+  .headline {
+    font-size: clamp(30px, 4.1vw, 50px);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+  .lede { font-size: 16px; color: var(--ink-2); margin: 0 0 32px; max-width: 54ch; }
+
+  .strips { display: grid; grid-template-columns: 64px 1fr; gap: 10px 14px; align-items: center; margin-bottom: 30px; }
+  .strips .lab { font-size: 13px; color: var(--ink-2); }
+  .strip { display: flex; gap: 2px; height: 34px; }
+  .strip .seg {
+    position: relative; height: 100%; min-width: 2px;
+    transition: flex-basis .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .strip .seg:first-child { border-radius: 6px 0 0 6px; }
+  .strip .seg:last-child { border-radius: 0 6px 6px 0; }
+  .strip .seg span {
+    position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; pointer-events: none;
+  }
+  .strip.target .seg { opacity: .38; }
+  .strip.target .seg span { color: var(--ink); }
+
+  .drift { width: 100%; border-collapse: collapse; }
+  .drift th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 0 8px; }
+  .drift th.num, .drift td.num { text-align: right; }
+  .drift td { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14px; vertical-align: middle; }
+  .drift td.cls { width: 30%; white-space: nowrap; }
+  .drift td.num { width: 13%; padding-left: 8px; }
+  .drift td.bar { width: 44%; padding: 0 18px; }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 9px; vertical-align: 0; }
+  .dbar { position: relative; height: 22px; }
+  .dbar .zero { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--ink-3); }
+  .dbar .fill { position: absolute; top: 5px; height: 12px; border-radius: 3px; }
+  .dbar .after {
+    position: absolute; top: 1px; width: 3px; height: 20px; margin-left: -1.5px; border-radius: 2px;
+    background: var(--ink); box-shadow: 0 0 0 2px var(--panel);
+    transition: left .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .drift-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-2); margin-top: 14px; }
+  .drift-legend i { display: inline-block; vertical-align: -3px; margin-right: 7px; }
+  .drift-legend .sw-bar { width: 18px; height: 10px; border-radius: 3px; background: var(--ink-3); vertical-align: 0; }
+  .drift-legend .sw-tick { width: 3px; height: 15px; border-radius: 2px; background: var(--ink); }
+
+  /* Planner */
+  .planner { display: flex; flex-direction: column; }
+  .amount { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px;
+    background: var(--page); border-radius: var(--r-control); padding: 6px 6px 6px 14px; }
+  .amount label { font-size: 22px; font-weight: 700; color: var(--ink-2); }
+  .amount input {
+    flex: 1; min-width: 0; border: 0; background: transparent; font-size: 28px; font-weight: 800;
+    letter-spacing: -0.02em; padding: 6px 0;
+  }
+  .amount input:focus-visible { outline: none; }
+  .amount:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip {
+    border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 4px 12px;
+    font-size: 13px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .toggle { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-2); margin-bottom: 20px; cursor: pointer; }
+  .toggle input { margin: 3px 0 0; accent-color: var(--c-us); width: 16px; height: 16px; }
+  .trades { list-style: none; margin: 0; padding: 0; }
+  .trades li {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 0; border-top: 1px solid var(--rule);
+  }
+  .trades .what { font-weight: 600; }
+  .trades .amt { font-weight: 700; text-align: right; }
+  .trades .why { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+  .trades .none { color: var(--ink-3); font-size: 14px; display: block; }
+  .planner .result { margin-top: auto; padding-top: 18px; font-size: 14px; color: var(--ink-2); }
+  .planner .result strong { color: var(--ink); }
+  .btn {
+    margin-top: 14px; width: 100%; border: 0; border-radius: var(--r-control); background: var(--c-us);
+    color: #fff; font-weight: 700; padding: 12px 16px; cursor: pointer; font-size: 15px;
+  }
+  @media (prefers-color-scheme: dark) { .btn { color: #0E1A22; } }
+  .btn:hover { filter: brightness(1.08); }
+  .toast { font-size: 13px; color: var(--up); min-height: 20px; margin-top: 8px; }
+
+  /* Value chart */
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .seg-ctl { display: inline-flex; background: var(--page); border-radius: var(--r-control); padding: 3px; }
+  .seg-ctl button { border: 0; background: transparent; padding: 4px 11px; border-radius: 6px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+  .seg-ctl button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); margin: 4px 0 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 16px; height: 2px; vertical-align: 4px; margin-right: 7px; border-radius: 2px; }
+  .legend i.dash { background: repeating-linear-gradient(90deg, var(--ink-3) 0 4px, transparent 4px 7px); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { font-family: var(--font); font-size: 12px; fill: var(--ink-3); }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 13px;
+    padding: 8px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transform: translate(-50%, -100%);
+    transition: opacity .12s;
+  }
+  .tip b { display: block; font-weight: 700; }
+
+  /* Activity */
+  .activity { list-style: none; margin: 0; padding: 0; }
+  .activity li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+  .activity .date { color: var(--ink-3); font-size: 13px; }
+  .activity .desc span { display: block; font-size: 13px; color: var(--ink-3); }
+  .activity .amt { font-weight: 600; text-align: right; }
+
+  /* Holdings */
+  .tools { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tools .sub { margin: 0; }
+  .table-scroll { overflow-x: auto; }
+  table.holdings { width: 100%; border-collapse: collapse; min-width: 760px; }
+  .holdings th {
+    text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 10px 10px; white-space: nowrap;
+  }
+  .holdings th button { all: unset; cursor: pointer; }
+  .holdings th button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+  .holdings th[aria-sort] button::after { content: ""; display: inline-block; margin-left: 5px; border: 4px solid transparent; vertical-align: 1px; }
+  .holdings th[aria-sort="ascending"] button::after { border-bottom-color: currentColor; vertical-align: 3px; }
+  .holdings th[aria-sort="descending"] button::after { border-top-color: currentColor; vertical-align: -1px; }
+  .holdings th.num, .holdings td.num { text-align: right; }
+  .holdings td { padding: 12px 10px; border-top: 1px solid var(--rule); font-size: 14px; white-space: nowrap; }
+  .holdings td:first-child, .holdings th:first-child { padding-left: 0; }
+  .holdings td:last-child, .holdings th:last-child { padding-right: 0; }
+  .holdings .tick { font-weight: 700; }
+  .holdings .name { color: var(--ink-2); font-size: 13px; white-space: normal; }
+  .weight { display: inline-flex; align-items: center; gap: 8px; }
+  .weight .w { width: 60px; height: 6px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+  .weight .w i { display: block; height: 100%; border-radius: 3px; }
+  .holdings tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+
+  .foot { color: var(--ink-3); font-size: 13px; margin-top: 20px; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 12px 48px; }
+    .panel { padding: 18px; }
+    .hero { padding: 22px 18px; }
+    .drift td.bar { padding: 0 8px; }
+    .drift td.cls { white-space: normal; }
+    .strips { grid-template-columns: 1fr; gap: 4px; }
+    .strip .seg span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Lind household <span>long-term portfolio, 3 accounts</span></h1>
+    <div class="worth">
+      <span class="v" id="total"></span>
+      <span class="d" id="today"></span>
+      <span class="asof">Prices at close, Fri 4 Dec 2026</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <section class="panel hero span-8" aria-labelledby="headline">
+      <h2 class="headline" id="headline"></h2>
+      <p class="lede" id="lede"></p>
+
+      <div class="strips" aria-hidden="true">
+        <div class="lab">Target</div><div class="strip target" id="stripTarget"></div>
+        <div class="lab">Now</div><div class="strip" id="stripNow"></div>
+      </div>
+
+      <table class="drift" aria-describedby="driftNote">
+        <thead>
+          <tr>
+            <th scope="col">Asset class</th>
+            <th scope="col" class="num">Target</th>
+            <th scope="col" class="num">Now</th>
+            <th scope="col"><span class="sr">Drift chart</span></th>
+            <th scope="col" class="num">Drift</th>
+          </tr>
+        </thead>
+        <tbody id="driftRows"></tbody>
+      </table>
+      <div class="drift-legend" id="driftNote">
+        <span><i class="sw-bar"></i>Points off target today, under to the left, over to the right</span>
+        <span><i class="sw-tick"></i>Where it lands after the planned trades</span>
+      </div>
+    </section>
+
+    <section class="panel planner span-4" aria-labelledby="plannerTitle">
+      <h2 id="plannerTitle">Plan your next contribution</h2>
+      <p class="sub">Enter what you're adding. The plan buys whatever is furthest below target first.</p>
+      <div class="amount">
+        <label for="amt">$</label>
+        <input id="amt" inputmode="numeric" autocomplete="off" value="2,000" aria-describedby="amtHelp">
+      </div>
+      <div class="presets" role="group" aria-label="Common amounts" id="presets">
+        <button class="chip" data-v="1000" aria-pressed="false">$1,000</button>
+        <button class="chip" data-v="2000" aria-pressed="true">$2,000</button>
+        <button class="chip" data-v="6500" aria-pressed="false">$6,500</button>
+        <button class="chip" data-v="20000" aria-pressed="false">$20,000</button>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="allowSell">
+        <span>Also sell what's over target, to land exactly on plan. Sales in the joint account may be taxable.</span>
+      </label>
+      <ul class="trades" id="trades" aria-live="polite"></ul>
+      <p class="result" id="result"></p>
+      <span id="amtHelp" class="sr">Whole dollars. Plan updates as you type.</span>
+      <button class="btn" id="save">Save plan</button>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <section class="panel span-7" aria-labelledby="valueTitle">
+      <div class="chart-head">
+        <div>
+          <h2 id="valueTitle">Value and money put in</h2>
+          <p class="sub" id="valueSub" style="margin-bottom:8px"></p>
+        </div>
+        <div class="seg-ctl" role="group" aria-label="Time range" id="range">
+          <button data-m="6" aria-pressed="false">6M</button>
+          <button data-m="12" aria-pressed="false">1Y</button>
+          <button data-m="36" aria-pressed="true">3Y</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--c-us)"></i>Portfolio value</span>
+        <span><i class="dash"></i>Total contributed</span>
+      </div>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    </section>
+
+    <section class="panel span-5" aria-labelledby="actTitle">
+      <h2 id="actTitle">Recent activity</h2>
+      <p class="sub">Last 30 days across all accounts</p>
+      <ul class="activity" id="activity"></ul>
+    </section>
+
+    <section class="panel span-12" aria-labelledby="holdTitle">
+      <div class="tools">
+        <div>
+          <h2 id="holdTitle">Holdings</h2>
+          <p class="sub" id="holdSub"></p>
+        </div>
+        <div class="seg-ctl" role="group" aria-label="Filter by account" id="acctFilter">
+          <button data-a="all" aria-pressed="true">All accounts</button>
+          <button data-a="401(k)" aria-pressed="false">401(k)</button>
+          <button data-a="Roth IRA" aria-pressed="false">Roth IRA</button>
+          <button data-a="Joint taxable" aria-pressed="false">Joint taxable</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="holdings">
+          <thead><tr id="holdHead"></tr></thead>
+          <tbody id="holdBody"></tbody>
+          <tfoot><tr id="holdFoot"></tr></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">Sample household with illustrative prices. Not investment advice.</p>
+</div>
+
+<script>
+(() => {
+  const CLASSES = [
+    { id: "us",   name: "US stocks",   target: 45, color: "var(--c-us)" },
+    { id: "intl", name: "International stocks", target: 20, color: "var(--c-intl)" },
+    { id: "bond", name: "Bonds",       target: 25, color: "var(--c-bond)" },
+    { id: "re",   name: "Real estate", target: 7,  color: "var(--c-re)" },
+    { id: "cash", name: "Cash",        target: 3,  color: "var(--c-cash)" },
+  ];
+  const byId = Object.fromEntries(CLASSES.map(c => [c.id, c]));
+
+  // Fund used when the plan buys each class
+  const BUY_WITH = { us: "VTI", intl: "VXUS", bond: "BND", re: "VNQ", cash: "Cash" };
+
+  const HOLDINGS = [
+    { t: "VTI",   n: "Vanguard Total Stock Market ETF",        c: "us",   a: "Joint taxable", q: 520,  p: 291.40, chg: 0.62, cost: 98200 },
+    { t: "FXAIX", n: "Fidelity 500 Index Fund",                c: "us",   a: "401(k)",        q: 430,  p: 214.30, chg: 0.58, cost: 61400 },
+    { t: "VXUS",  n: "Vanguard Total International Stock ETF", c: "intl", a: "Roth IRA",      q: 1180, p: 64.15,  chg: -0.21, cost: 66900 },
+    { t: "BND",   n: "Vanguard Total Bond Market ETF",         c: "bond", a: "401(k)",        q: 1240, p: 73.10,  chg: 0.08, cost: 94100 },
+    { t: "VTIP",  n: "Vanguard Short-Term Inflation-Protected", c: "bond", a: "401(k)",       q: 410,  p: 49.80,  chg: 0.04, cost: 20300 },
+    { t: "VNQ",   n: "Vanguard Real Estate ETF",               c: "re",   a: "Roth IRA",      q: 330,  p: 92.60,  chg: -0.44, cost: 27800 },
+    { t: "Cash",  n: "Settlement fund",                        c: "cash", a: "Joint taxable", q: 1,    p: 18400,  chg: 0, cost: 18400 },
+  ];
+  HOLDINGS.forEach(h => { h.v = h.q * h.p; h.dayAbs = h.v - h.v / (1 + h.chg / 100); });
+
+  const TOTAL = HOLDINGS.reduce((s, h) => s + h.v, 0);
+  const VALUE = Object.fromEntries(CLASSES.map(c => [c.id, HOLDINGS.filter(h => h.c === c.id).reduce((s, h) => s + h.v, 0)]));
+  const DAY = HOLDINGS.reduce((s, h) => s + h.dayAbs, 0);
+
+  const $ = id => document.getElementById(id);
+  const usd = (n, d = 0) => "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signUsd = (n, d = 0) => (n >= 0 ? "+" : "−") + usd(n, d);
+  const pts = n => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1);
+  const pct = n => n.toFixed(1) + "%";
+
+  // ---- header
+  $("total").textContent = usd(TOTAL);
+  const dayEl = $("today");
+  dayEl.textContent = `${signUsd(DAY)} today`;
+  dayEl.className = "d " + (DAY >= 0 ? "up" : "down");
+
+  // ---- drift
+  const nowPct = id => VALUE[id] / TOTAL * 100;
+  const driftNow = id => nowPct(id) - byId[id].target;
+
+  const worst = [...CLASSES].sort((a, b) => Math.abs(driftNow(b.id)) - Math.abs(driftNow(a.id)))[0];
+  const under = CLASSES.filter(c => driftNow(c.id) < 0).sort((a, b) => driftNow(a.id) - driftNow(b.id));
+  $("headline").textContent =
+    `${worst.name} are ${Math.abs(driftNow(worst.id)).toFixed(1)} points ${driftNow(worst.id) > 0 ? "over" : "under"} target.`;
+  $("lede").textContent =
+    `Strong US returns this year pushed the mix away from your 45 / 20 / 25 / 7 / 3 plan. ` +
+    `Sending new money to ${under.map(c => c.name.toLowerCase()).slice(0, 2).join(" and ")} moves it back without selling anything.`;
+
+  function renderStrip(el, getPct) {
+    el.innerHTML = "";
+    CLASSES.forEach(c => {
+      const s = document.createElement("div");
+      s.className = "seg";
+      s.style.background = c.color;
+      const v = getPct(c);
+      s.style.flex = `0 0 calc(${v}% - 2px)`;
+      s.title = `${c.name}: ${pct(v)}`;
+      if (v >= 9) { const sp = document.createElement("span"); sp.textContent = `${c.name.split(" ")[0]} ${Math.round(v)}%`; s.appendChild(sp); }
+      el.appendChild(s);
+    });
+  }
+  renderStrip($("stripTarget"), c => c.target);
+  renderStrip($("stripNow"), c => nowPct(c.id));
+
+  const SCALE = 8; // +/- points shown across half bar
+  const posOf = d => 50 + Math.max(-SCALE, Math.min(SCALE, d)) / SCALE * 50;
+  const tbody = $("driftRows");
+  CLASSES.forEach(c => {
+    const d = driftNow(c.id);
+    const tr = document.createElement("tr");
+    const a = posOf(0), b = posOf(d);
+    tr.innerHTML = `
+      <td class="cls"><span class="key" style="background:${c.color}"></span>${c.name}</td>
+      <td class="num">${c.target}%</td>
+      <td class="num">${pct(nowPct(c.id))}</td>
+      <td class="bar"><div class="dbar">
+        <div class="fill" style="left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%;background:${c.color}"></div>
+        <div class="zero"></div>
+        <div class="after" id="after-${c.id}" style="left:${b}%"></div>
+      </div></td>
+      <td class="num" id="drift-${c.id}"><strong>${pts(d)}</strong></td>`;
+    tbody.appendChild(tr);
+  });
+
+  // ---- planner
+  function plan(amount, allowSell) {
+    const T2 = TOTAL + amount;
+    const gap = Object.fromEntries(CLASSES.map(c => [c.id, c.target / 100 * T2 - VALUE[c.id]]));
+    const trades = {};
+    if (allowSell) {
+      CLASSES.forEach(c => { trades[c.id] = gap[c.id]; });
+    } else {
+      const deficits = CLASSES.filter(c => gap[c.id] > 0);
+      const need = deficits.reduce((s, c) => s + gap[c.id], 0);
+      if (need <= amount) {
+        deficits.forEach(c => trades[c.id] = gap[c.id]);
+        const rest = amount - need;
+        CLASSES.forEach(c => trades[c.id] = (trades[c.id] || 0) + rest * c.target / 100);
+      } else {
+        deficits.forEach(c => trades[c.id] = amount * gap[c.id] / need);
+      }
+    }
+    const after = Object.fromEntries(CLASSES.map(c => [c.id, ((VALUE[c.id] + (trades[c.id] || 0)) / T2 * 100) - c.target]));
+    return { trades, after };
+  }
+
+  const amtEl = $("amt"), sellEl = $("allowSell");
+  const parseAmt = () => Math.max(0, Math.min(1e7, parseInt(amtEl.value.replace(/[^\d]/g, ""), 10) || 0));
+
+  function renderPlan() {
+    const amount = parseAmt();
+    const { trades, after } = plan(amount, sellEl.checked);
+    const list = $("trades");
+    list.innerHTML = "";
+    const rows = CLASSES.filter(c => Math.abs(trades[c.id] || 0) >= 1)
+      .sort((a, b) => (trades[b.id] || 0) - (trades[a.id] || 0));
+    if (!rows.length) {
+      list.innerHTML = `<li><span class="none">Enter an amount to see where it should go.</span></li>`;
+    }
+    rows.forEach(c => {
+      const v = trades[c.id];
+      const fund = BUY_WITH[c.id];
+      const h = HOLDINGS.find(x => x.t === fund);
+      const li = document.createElement("li");
+      const verb = c.id === "cash" ? (v > 0 ? "Keep in cash" : "Move out of cash") : (v > 0 ? `Buy ${fund}` : `Sell ${fund}`);
+      li.innerHTML = `<span class="what"><span class="key" style="background:${c.color}"></span>${verb}</span>
+        <span class="amt ${v < 0 ? "down" : ""}">${v < 0 ? "−" : ""}${usd(v)}</span>
+        <span class="why">${c.name} in ${h ? h.a : "any account"}${c.id !== "cash" && h ? `, about ${Math.abs(v / h.p).toFixed(1)} shares` : ""}</span>`;
+      list.appendChild(li);
+    });
+    CLASSES.forEach(c => {
+      $("after-" + c.id).style.left = posOf(after[c.id]) + "%";
+      $("after-" + c.id).title = `After plan: ${pts(after[c.id])} points`;
+    });
+    const maxAfter = Math.max(...CLASSES.map(c => Math.abs(after[c.id])));
+    const maxNow = Math.max(...CLASSES.map(c => Math.abs(driftNow(c.id))));
+    $("result").innerHTML = amount || sellEl.checked
+      ? `Largest drift goes from <strong>${maxNow.toFixed(1)}</strong> to <strong>${maxAfter.toFixed(1)}</strong> points.`
+      : "";
+    document.querySelectorAll("#presets .chip").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === amount)));
+    $("save").textContent = amount ? `Save ${usd(amount)} plan` : "Save plan";
+    $("toast").textContent = "";
+  }
+
+  amtEl.addEventListener("input", () => {
+    const n = parseAmt();
+    amtEl.value = n ? n.toLocaleString("en-US") : "";
+    renderPlan();
+  });
+  sellEl.addEventListener("change", renderPlan);
+  $("presets").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    amtEl.value = (+b.dataset.v).toLocaleString("en-US");
+    renderPlan();
+  });
+  $("save").addEventListener("click", () => {
+    const amount = parseAmt();
+    $("toast").textContent = amount
+      ? `Plan saved. We'll remind you when the ${usd(amount)} lands.`
+      : "Enter an amount above to save a plan.";
+    $("toast").style.color = amount ? "var(--up)" : "var(--ink-2)";
+  });
+  renderPlan();
+
+  // ---- value series (36 months, deterministic)
+  const MONTHS = 37;
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const contrib = [], value = [];
+  let c = 342000, v = 342000;
+  const shocks = { 9: -0.055, 10: -0.03, 21: -0.04, 30: 0.035 };
+  for (let i = 0; i < MONTHS; i++) {
+    if (i > 0) {
+      const add = (i % 12 === 4) ? 13000 : 2000; // monthly + annual IRA
+      c += add;
+      v = (v + add) * (1 + 0.0065 + (rnd() - 0.5) * 0.03 + (shocks[i] || 0));
+    }
+    contrib.push(c); value.push(v);
+  }
+  const k = (TOTAL - contrib[MONTHS - 1]) / (value[MONTHS - 1] - contrib[MONTHS - 1]);
+  for (let i = 0; i < MONTHS; i++) value[i] = contrib[i] + (value[i] - contrib[i]) * k; // end exactly on today's total
+  const end = new Date(2026, 11, 1);
+  const dates = Array.from({ length: MONTHS }, (_, i) => new Date(end.getFullYear(), end.getMonth() - (MONTHS - 1 - i), 1));
+  const mFmt = d => d.toLocaleString("en-US", { month: "short", year: "numeric" });
+
+  let range = 36;
+  const chartEl = $("chart"), tip = $("tip");
+  const NS = "http://www.w3.org/2000/svg";
+
+  function drawChart() {
+    const s = MONTHS - 1 - range;
+    const V = value.slice(s), C = contrib.slice(s), D = dates.slice(s);
+    const W = chartEl.clientWidth, H = 260, m = { t: 12, r: 8, b: 26, l: 48 };
+    const lo = Math.min(...V, ...C) * 0.97, hi = Math.max(...V, ...C) * 1.02;
+    const x = i => m.l + i / (V.length - 1) * (W - m.l - m.r);
+    const y = n => m.t + (1 - (n - lo) / (hi - lo)) * (H - m.t - m.b);
+
+    const gain = V[V.length - 1] - C[C.length - 1] - (V[0] - C[0]);
+    const put = C[C.length - 1] - C[0];
+    $("valueSub").textContent = `Over ${range === 36 ? "3 years" : range === 12 ? "the past year" : "6 months"} you added ${usd(put)} and the market added ${signUsd(gain)}.`;
+
+    const old = chartEl.querySelector("svg"); if (old) old.remove();
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("height", H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Portfolio value rose from ${usd(V[0])} to ${usd(V[V.length - 1])}; contributions totaled ${usd(C[C.length - 1])}.`);
+
+    const step = (hi - lo) > 150000 ? 50000 : 25000;
+    let g = "";
+    for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" />`;
+      g += `<text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">$${t / 1000}k</text>`;
+    }
+    const every = range === 6 ? 1 : range === 12 ? 2 : 6;
+    D.forEach((d, i) => {
+      if (i % every === 0 || i === D.length - 1 && every === 1)
+        g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : "middle"}">${d.toLocaleString("en-US", { month: "short" })}${d.getMonth() === 0 || i === 0 ? " ’" + String(d.getFullYear()).slice(2) : ""}</text>`;
+    });
+    const path = arr => arr.map((n, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(n).toFixed(1)}`).join("");
+    const area = `${path(V)}L${x(V.length - 1)},${y(lo)}L${x(0)},${y(lo)}Z`;
+    g += `<path d="${area}" fill="var(--c-us)" opacity=".08"/>`;
+    g += `<path d="${path(C)}" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>`;
+    g += `<path d="${path(V)}" fill="none" stroke="var(--c-us)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const li = V.length - 1;
+    g += `<circle cx="${x(li)}" cy="${y(V[li])}" r="4.5" fill="var(--c-us)" stroke="var(--panel)" stroke-width="2"/>`;
+    g += `<g id="hover" style="display:none"><line id="hx" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink-3)"/>
+          <circle id="hv" r="4.5" fill="var(--c-us)" stroke="var(--panel)" stroke-width="2"/>
+          <circle id="hc" r="4" fill="var(--ink-3)" stroke="var(--panel)" stroke-width="2"/></g>`;
+    g += `<rect id="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/>`;
+    svg.innerHTML = g;
+    chartEl.appendChild(svg);
+
+    const hover = svg.querySelector("#hover"), hit = svg.querySelector("#hit");
+    const show = i => {
+      hover.style.display = "";
+      svg.querySelector("#hx").setAttribute("x1", x(i)); svg.querySelector("#hx").setAttribute("x2", x(i));
+      svg.querySelector("#hv").setAttribute("cx", x(i)); svg.querySelector("#hv").setAttribute("cy", y(V[i]));
+      svg.querySelector("#hc").setAttribute("cx", x(i)); svg.querySelector("#hc").setAttribute("cy", y(C[i]));
+      tip.innerHTML = `<b>${mFmt(D[i])}</b>Value ${usd(V[i])}<br>Contributed ${usd(C[i])}`;
+      const left = Math.max(70, Math.min(W - 70, x(i)));
+      tip.style.left = left + "px"; tip.style.top = (y(Math.max(V[i], C[i])) - 10) + "px"; tip.style.opacity = 1;
+    };
+    const hide = () => { hover.style.display = "none"; tip.style.opacity = 0; };
+    hit.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (W / r.width);
+      show(Math.max(0, Math.min(V.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (V.length - 1)))));
+    });
+    hit.addEventListener("pointerleave", hide);
+  }
+  $("range").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    range = +b.dataset.m;
+    $("range").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    drawChart();
+  });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawChart, 120); });
+  drawChart();
+
+  // ---- activity
+  const ACT = [
+    { d: "4 Dec", t: "Contribution", s: "401(k), payroll", a: 2000 },
+    { d: "1 Dec", t: "Dividend from VTI", s: "Joint taxable, reinvested", a: 412.38 },
+    { d: "28 Nov", t: "Bought 3 BND", s: "401(k)", a: -219.27 },
+    { d: "20 Nov", t: "Contribution", s: "401(k), payroll", a: 2000 },
+    { d: "14 Nov", t: "Dividend from VXUS", s: "Roth IRA, reinvested", a: 188.90 },
+    { d: "6 Nov", t: "Advisory fee", s: "Joint taxable", a: -46.10 },
+  ];
+  $("activity").innerHTML = ACT.map(r =>
+    `<li><span class="date">${r.d}</span><span class="desc">${r.t}<span>${r.s}</span></span><span class="amt ${r.a < 0 ? "" : "up"}">${signUsd(r.a, 2)}</span></li>`).join("");
+
+  // ---- holdings
+  const COLS = [
+    { k: "t", label: "Holding" },
+    { k: "c", label: "Asset class" },
+    { k: "a", label: "Account" },
+    { k: "q", label: "Shares", num: true },
+    { k: "p", label: "Price", num: true },
+    { k: "chg", label: "Today", num: true },
+    { k: "v", label: "Value", num: true },
+    { k: "gain", label: "Gain since bought", num: true },
+    { k: "v", label: "Share of portfolio", num: true, id: "w" },
+  ];
+  HOLDINGS.forEach(h => h.gain = h.v - h.cost);
+  let sortKey = "v", sortDir = -1, acct = "all";
+
+  function renderHoldings() {
+    $("holdHead").innerHTML = COLS.map((c, i) => {
+      const active = (c.id || c.k) === sortKey;
+      return `<th scope="col" class="${c.num ? "num" : ""}" ${active ? `aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""}>
+        <button data-i="${i}">${c.label}</button></th>`;
+    }).join("");
+    const key = COLS.find(c => (c.id || c.k) === sortKey).k;
+    const rows = HOLDINGS.filter(h => acct === "all" || h.a === acct)
+      .sort((a, b) => (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]) * sortDir);
+    const maxW = Math.max(...HOLDINGS.map(h => h.v / TOTAL));
+    $("holdBody").innerHTML = rows.map(h => {
+      const cl = byId[h.c], w = h.v / TOTAL * 100, isCash = h.t === "Cash";
+      return `<tr>
+        <td><div class="tick">${h.t}</div><div class="name">${h.n}</div></td>
+        <td><span class="key" style="background:${cl.color}"></span>${cl.name}</td>
+        <td>${h.a}</td>
+        <td class="num">${isCash ? "" : h.q.toLocaleString("en-US")}</td>
+        <td class="num">${isCash ? "" : usd(h.p, 2)}</td>
+        <td class="num ${h.chg > 0 ? "up" : h.chg < 0 ? "down" : ""}">${isCash ? "" : (h.chg >= 0 ? "+" : "−") + Math.abs(h.chg).toFixed(2) + "%"}</td>
+        <td class="num">${usd(h.v)}</td>
+        <td class="num ${h.gain > 0 ? "up" : h.gain < 0 ? "down" : ""}">${isCash ? "" : signUsd(h.gain)}</td>
+        <td class="num"><span class="weight">${pct(w)}<span class="w"><i style="width:${w / 100 / maxW * 100}%;background:${cl.color}"></i></span></span></td>
+      </tr>`;
+    }).join("");
+    const sum = rows.reduce((s, h) => s + h.v, 0), g = rows.reduce((s, h) => s + h.gain, 0);
+    $("holdFoot").innerHTML = `<td colspan="6">${acct === "all" ? "All accounts" : acct}</td>
+      <td class="num">${usd(sum)}</td><td class="num ${g >= 0 ? "up" : "down"}">${signUsd(g)}</td><td class="num">${pct(sum / TOTAL * 100)}</td>`;
+    $("holdSub").textContent = `${rows.length} ${rows.length === 1 ? "holding" : "holdings"}${acct === "all" ? "" : " in " + acct}. Select a column to sort.`;
+  }
+  $("holdHead").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const c = COLS[+b.dataset.i], k = c.id || c.k;
+    if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = c.num ? -1 : 1; }
+    renderHoldings();
+    $("holdHead").querySelector(`button[data-i="${b.dataset.i}"]`).focus();
+  });
+  $("acctFilter").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    acct = b.dataset.a;
+    $("acctFilter").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderHoldings();
+  });
+  renderHoldings();
+})();
+</script>
+</body>
+</html>

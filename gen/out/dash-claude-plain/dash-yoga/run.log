@@ -1,0 +1,16 @@
+I've built the yoga studio dashboard in `dash-yoga/`. Open `index.html` directly in a browser; there's no build step and nothing to install. It's three files: `index.html`, `styles.css` and `app.js`.
+
+I couldn't run it: the permission settings blocked both the JavaScript syntax check and the headless-browser screenshot. I read through the code by hand and checked that the numbers add up, but I haven't seen it render.
+
+Your message started with a stray "A", so I took the brief from `dash-briefs.tsv` for this folder: a yoga studio dashboard showing class attendance, memberships and instructor schedules. All the data is made up, for a studio called Juniper Street Yoga, and the view is fixed at Monday 7 December, 12:40. That way, which classes count as finished, in progress or upcoming always stays the same.
+
+**What's on the page:**
+- **Summary row:** people checked in today, total bookings against spots and waitlists, how full classes were over the last 4 weeks compared with the 4 before, and active memberships. These numbers are calculated from the page's data, not typed in.
+- **Today's classes:** a table with time, class and level, instructor, room, how full each class is, waitlist and status. The class in progress is highlighted. You can filter it to All, Upcoming or Full / waitlist.
+- **Attendance:**
+  - A bar chart of check-ins for the last 12 weeks, with a dashed line for spots offered. Hovering a bar shows its numbers.
+  - A grid showing how full classes are by day and time. It shows weekday evenings and weekend mornings as the busiest times.
+- **Memberships:** the mix of plans, with prices and change this month for each. Next to it is a short list of members to contact, such as an intro offer ending, a declined card or a pack with one class left.
+- **Instructor schedule:** each instructor's classes for the week, with a dropdown to show one person. One class is flagged as needing a cover teacher, with a note below the table.
+
+The layout stacks into one column on narrow screens.

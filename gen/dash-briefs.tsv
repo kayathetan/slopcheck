@@ -1,0 +1,15 @@
+dash-invoices	saas	A dashboard for a freelancer invoicing app: outstanding invoices, payments received and overdue clients.
+dash-uptime	saas	A dashboard for an API uptime monitoring tool showing services, response times and incidents.
+dash-crm	saas	A sales CRM dashboard showing the pipeline, deals by stage and recent activity.
+dash-analytics	saas	A website analytics dashboard showing visitors, top pages, referrers and conversions.
+dash-support	saas	A customer support dashboard showing open tickets, response times and agent workload.
+dash-salon	beauty	A dashboard for a hair salon owner showing today's bookings, stylists' schedules and revenue.
+dash-skincare	beauty	A dashboard for a skincare brand's online store: orders, best-selling products and stock levels.
+dash-yoga	beauty	A dashboard for a yoga studio showing class attendance, memberships and instructor schedules.
+dash-clinic	beauty	A dashboard for a dental clinic: appointments, patient check-ins and treatment revenue.
+dash-wellness	beauty	A personal wellness app dashboard for one user: sleep, water, workouts and mood.
+dash-budget	fintech	A personal budgeting app dashboard showing spending by category, accounts and upcoming bills.
+dash-portfolio	fintech	A stock portfolio dashboard showing holdings, performance and a watchlist.
+dash-expenses	fintech	A company expense management dashboard: card spend, receipts pending and spend by team.
+dash-payroll	fintech	A payroll dashboard for a small business: the next pay run, employees and tax filings.
+dash-lending	fintech	A dashboard for a small-business lender showing loan applications, approvals and repayments.

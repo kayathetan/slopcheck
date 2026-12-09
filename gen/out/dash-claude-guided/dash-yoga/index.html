@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today at Harbour Yoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="studio">Harbour Yoga</p>
+    <h1 id="today-heading">Today</h1>
+    <p class="summary" id="summary"></p>
+  </header>
+
+  <main>
+    <section class="day" aria-labelledby="day-title">
+      <div class="day-head">
+        <h2 id="day-title">The day by room</h2>
+        <p class="legend">
+          <span class="key key-booked"></span>Booked
+          <span class="key key-open"></span>Open places
+          <span class="key key-full"></span>Full, with waitlist
+        </p>
+      </div>
+      <div class="timeline-scroll">
+        <div class="timeline" id="timeline">
+          <div class="hours" id="hours" aria-hidden="true"></div>
+          <div class="lanes" id="lanes"></div>
+          <div class="now" id="now" aria-hidden="true"><span id="now-label"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="detail" id="detail" aria-live="polite" aria-labelledby="detail-title"></section>
+
+      <div class="side">
+        <section class="week" aria-labelledby="week-title">
+          <h2 id="week-title">Check-ins this week</h2>
+          <p class="week-note" id="week-note"></p>
+          <div class="chart" id="chart" role="img"></div>
+        </section>
+
+        <section class="tasks" aria-labelledby="cover-title">
+          <h2 id="cover-title">Cover needed</h2>
+          <ul class="cover-list" id="cover-list"></ul>
+        </section>
+
+        <section class="tasks" aria-labelledby="renew-title">
+          <h2 id="renew-title">Memberships ending soon</h2>
+          <ul class="renew-list" id="renew-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

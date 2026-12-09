@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wellness</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Wellness</h1>
+      <p class="date" id="today"></p>
+    </div>
+    <div class="range" role="group" aria-label="Date range">
+      <button data-range="7" aria-pressed="false">7 days</button>
+      <button data-range="30" aria-pressed="true">30 days</button>
+      <button data-range="90" aria-pressed="false">90 days</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="tiles" id="tiles" aria-label="Averages for the selected range"></section>
+
+    <section class="grid">
+      <article class="card span-2">
+        <div class="card-head">
+          <h2>Sleep</h2>
+          <div class="legend">
+            <span><i class="sw deep"></i>Deep</span>
+            <span><i class="sw rem"></i>REM</span>
+            <span><i class="sw light"></i>Light</span>
+            <span><i class="sw goal"></i>8 h target</span>
+          </div>
+        </div>
+        <div class="chart" id="sleepChart"></div>
+      </article>
+
+      <article class="card today">
+        <h2>Today</h2>
+
+        <div class="block">
+          <div class="row">
+            <h3>Water</h3>
+            <span class="muted" id="waterLabel"></span>
+          </div>
+          <div class="glasses" id="glasses"></div>
+          <div class="row btns">
+            <button id="waterMinus" aria-label="Remove a glass">−</button>
+            <button id="waterPlus" class="primary">Add a glass</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Mood</h3>
+          <div class="mood" id="mood" role="radiogroup" aria-label="Mood"></div>
+        </div>
+
+        <div class="block">
+          <h3>Habits</h3>
+          <ul class="checks" id="checks"></ul>
+        </div>
+
+        <div class="block">
+          <label for="note"><h3>Note</h3></label>
+          <textarea id="note" rows="3" placeholder="Slept badly after the late coffee…"></textarea>
+        </div>
+      </article>
+
+      <article class="card span-2">
+        <div class="card-head">
+          <h2>Steps</h2>
+          <span class="muted" id="stepsGoalNote"></span>
+        </div>
+        <div class="chart" id="stepsChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Resting heart rate</h2>
+          <span class="muted">bpm</span>
+        </div>
+        <div class="chart" id="hrChart"></div>
+      </article>
+
+      <article class="card span-2">
+        <div class="card-head">
+          <h2>Habit streaks</h2>
+          <span class="muted">Last 12 weeks</span>
+        </div>
+        <div id="heat" class="heat"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Mood vs. sleep</h2>
+          <span class="muted" id="corr"></span>
+        </div>
+        <div class="chart" id="scatter"></div>
+      </article>
+
+      <article class="card span-3">
+        <div class="card-head">
+          <h2>Daily log</h2>
+          <span class="muted">Most recent first</span>
+        </div>
+        <div class="table-wrap">
+          <table id="log">
+            <thead>
+              <tr><th>Date</th><th>Sleep</th><th>Steps</th><th>Resting HR</th><th>HRV</th><th>Water</th><th>Mood</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="tip" id="tip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

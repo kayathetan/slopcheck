@@ -1,0 +1,17 @@
+I built the expense dashboard as a static site in `dash-expenses/`, using the `dash-expenses` brief from `gen/dash-briefs.tsv`: card spend, receipts pending and spend by team. Your message started with a stray "A" and the folder was empty, so that brief was my best guess at what you meant. Open `index.html` directly; there's no build step and nothing to install.
+
+**I haven't run or opened it.** The syntax check I tried (`node --check app.js`) needed permission and didn't run, so no part of the page has been checked yet.
+
+**Files:**
+- `index.html`: the page layout
+- `styles.css`: styling, with a single-column layout on narrow screens
+- `app.js`: plain JavaScript and SVG, no libraries. The sample data is generated from a fixed seed, so the numbers are the same on every load.
+
+**What's on the page:** it shows a made-up company ("Northwind Labs") closing its November books, with the close due 10 Dec 2026.
+- **Summary figures:** card spend against budget and October, receipts pending (with how many are older than 14 days), teams over budget, and active cards.
+- **Cumulative spend chart:** November against October and a dashed budget line, with a tooltip on hover.
+- **Spend by team:** a bar per team with a marker for its budget; overspend shows in orange.
+- **Receipts pending:** oldest first, with a "Remind" button per row and a "Remind all" button. Each shows a confirmation message.
+- **Top merchants** and the latest 12 **transactions**, each tagged with its receipt status: attached, missing, or under $75 (not required).
+
+**Interaction:** choosing a team in the dropdown, or clicking a team's bar, filters the whole page to that team. Clicking the same bar again clears the filter.

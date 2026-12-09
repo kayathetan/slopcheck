@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio dashboard · Juniper Street Yoga</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Juniper Street</strong>
+          <span>Yoga studio</span>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <a href="#" class="active" aria-current="page">Overview</a>
+        <a href="#today">Today's classes</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#memberships">Memberships</a>
+        <a href="#instructors">Instructors</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="avatar" aria-hidden="true">RA</span>
+        <div>
+          <strong>Rosa Alvarez</strong>
+          <span>Studio manager</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-date">Monday 7 December</p>
+          <h1>Studio overview</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="now-label">Front desk open · updated 12:40</span>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Key numbers" id="stats"></section>
+
+      <section class="panel" id="today">
+        <div class="panel-head">
+          <div>
+            <h2>Today's classes</h2>
+            <p class="sub" id="today-sub"></p>
+          </div>
+          <div class="seg" role="tablist" aria-label="Filter classes">
+            <button role="tab" aria-selected="true" data-filter="all">All</button>
+            <button role="tab" aria-selected="false" data-filter="upcoming">Upcoming</button>
+            <button role="tab" aria-selected="false" data-filter="full">Full / waitlist</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="classes">
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Class</th>
+                <th scope="col">Instructor</th>
+                <th scope="col">Room</th>
+                <th scope="col" class="w-fill">Booked</th>
+                <th scope="col" class="num">Waitlist</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="class-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid-2" id="attendance">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Weekly check-ins</h2>
+              <p class="sub">Last 12 weeks, against bookable spots</p>
+            </div>
+            <dl class="legend">
+              <div><dt><span class="key key-bar"></span></dt><dd>Check-ins</dd></div>
+              <div><dt><span class="key key-line"></span></dt><dd>Spots offered</dd></div>
+            </dl>
+          </div>
+          <div id="weekly-chart" class="chart"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>When people come</h2>
+              <p class="sub">Average class fill by day and time, last 4 weeks</p>
+            </div>
+          </div>
+          <div id="heatmap" class="heatmap"></div>
+          <div class="heat-scale" aria-hidden="true">
+            <span>Under 50%</span><i></i><span>Full</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" id="memberships">
+        <div class="panel-head">
+          <div>
+            <h2>Memberships</h2>
+            <p class="sub" id="members-sub"></p>
+          </div>
+        </div>
+        <div class="members-layout">
+          <div>
+            <div class="mix-bar" id="mix-bar"></div>
+            <ul class="mix-list" id="mix-list"></ul>
+          </div>
+          <div class="members-side">
+            <h3>Needs a nudge this week</h3>
+            <ul class="nudges" id="nudges"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="instructors">
+        <div class="panel-head">
+          <div>
+            <h2>Instructor schedule</h2>
+            <p class="sub">Week of 7–13 December</p>
+          </div>
+          <label class="select">
+            <span class="visually-hidden">Show instructor</span>
+            <select id="instructor-filter">
+              <option value="all">All instructors</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="week" id="week-table"></table>
+        </div>
+        <p class="note" id="cover-note"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

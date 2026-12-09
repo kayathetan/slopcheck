@@ -1,0 +1,17 @@
+I built the CRM dashboard as a static site in `dash-crm/`. It uses three files: `index.html`, `styles.css` and `app.js`. It has no dependencies or build step, and all the data is inside `app.js`, so opening `index.html` directly from the folder should work. I haven't opened it in a browser. I also didn't get the JavaScript syntax check to run (it needed a permission you hadn't granted), so this is untested.
+
+I took the brief from `dash-briefs.tsv`: a sales CRM dashboard showing the pipeline, deals by stage and recent activity. The company ("Ledgerline"), four sales reps and 22 deals are all invented.
+
+**What's on the page:**
+- **Summary figures:** total value of open deals, a forecast that weights each deal by its stage, deals won this quarter against a quota (with a progress bar), and the win rate.
+- **Deals by stage:** a bar chart that switches between total value and number of deals. Under each bar is the share of deals that got to the next stage or further.
+- **Recent activity:** a feed of calls, emails, meetings, stage changes and notes, which you can filter by type. Each item links to its deal.
+- **Pipeline board:** one column per stage, from Lead through Negotiation, plus Won and Lost. You can drag a deal to another column. That updates the totals and chart and adds an entry to the activity feed. Cards are tagged when a deal closes within 14 days, is past its close date, or has had no activity for 7+ days.
+- **Deal details:** clicking a card or feed link opens a side panel with the deal's details, its activity history and a stage dropdown. You can also move deals with the keyboard there instead of dragging.
+- **Controls:** a search box (deal, company or contact), a filter by sales rep, and a "New deal" form.
+
+Two limits to know about:
+- **Fixed date:** "today" is set to Dec 6, 2026 so the "x days ago" and "closes in" labels stay correct for the sample data.
+- **Changes aren't saved:** new deals and moves are lost when you reload the page.
+
+The layout adjusts for narrower screens.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline · Ledgerline CRM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Ledgerline</span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#" class="active">Pipeline</a>
+        <a href="#">Deals</a>
+        <a href="#">Contacts</a>
+        <a href="#">Companies</a>
+        <a href="#">Tasks <span class="count">6</span></a>
+        <a href="#">Reports</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="me">
+          <span class="avatar" style="--c:#3b6e8f">MR</span>
+          <div>
+            <div class="me-name">Maya Reyes</div>
+            <div class="me-role">Sales lead</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Pipeline</h1>
+          <p class="sub">Q4 · Oct 1 – Dec 31, 2026</p>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <span class="sr-only">Search deals</span>
+            <input id="search" type="search" placeholder="Search deals or companies">
+          </label>
+          <label>
+            <span class="sr-only">Owner</span>
+            <select id="owner"></select>
+          </label>
+          <button id="newDeal" class="btn primary" type="button">New deal</button>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+      <section class="grid">
+        <div class="card stages-card">
+          <div class="card-head">
+            <h2>Deals by stage</h2>
+            <div class="seg" role="tablist" id="stageMetric">
+              <button role="tab" aria-selected="true" data-m="value">Value</button>
+              <button role="tab" aria-selected="false" data-m="count">Count</button>
+            </div>
+          </div>
+          <div id="stageChart" class="stage-chart"></div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="card-head">
+            <h2>Recent activity</h2>
+            <select id="activityType" aria-label="Activity type">
+              <option value="all">All types</option>
+              <option value="call">Calls</option>
+              <option value="email">Emails</option>
+              <option value="meeting">Meetings</option>
+              <option value="stage">Stage changes</option>
+              <option value="note">Notes</option>
+            </select>
+          </div>
+          <ol id="activity" class="activity"></ol>
+        </div>
+      </section>
+
+      <section class="card board-card">
+        <div class="card-head">
+          <h2>Pipeline board</h2>
+          <p class="hint">Drag a deal to move it between stages.</p>
+        </div>
+        <div id="board" class="board"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="icon-btn close" data-close aria-label="Close">×</button>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

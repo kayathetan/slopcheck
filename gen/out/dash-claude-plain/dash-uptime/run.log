@@ -1,0 +1,14 @@
+I've built the uptime dashboard as three files in `dash-uptime/`: `index.html`, `styles.css` and `app.js`. There are no dependencies or build step, so opening `index.html` should load it. I haven't run or opened it, though. Running `node --check` on the script needed approval, so I read through the code by hand instead. Opening it once in a browser is the real test.
+
+The brief wasn't in your message, so I took it from line 2 of `dash-briefs.tsv`: an API uptime monitoring tool showing services, response times and incidents. All the data is made up for a fictional "Pollard Labs" API. It's generated from fixed seeds, so the numbers come out the same on every load.
+
+What's on the page:
+- **Header:** a one-line status that names whichever services are down or degraded, and a 24h / 7d / 30d range switch.
+- **Summary strip:** services currently operational, uptime over the selected range with total downtime, the median p95 response time against a 400 ms target, and how many incidents are open.
+- **Services table:** problem services sort to the top. Each row shows uptime, a bar of the last 90 checks, p95 and time since the last check. Clicking a row (or pressing Enter on it) shows that service in the chart.
+- **Response time chart:** p50 and p95 lines with a dashed 400 ms target line and shaded outage periods. Hovering shows a tooltip, and three figures sit underneath: median p50, p95, and the share of time over the target.
+- **Incidents:** All / Open / Resolved filters, each with a status badge, how long it lasted, and a timeline of updates that's expanded for open incidents.
+
+Uptime, the 90-check bars, the outage shading and each service's status all come from the same incident list, so they always agree. The layout collapses to one column on narrow screens.
+
+One limitation: in the 30-day view the chart plots a point every 6 hours, so a short outage like the 12-minute Payments one may not appear as a shaded band. It still counts toward the uptime figures.

@@ -1,0 +1,24 @@
+I built a CRM dashboard as three static files (`index.html`, `styles.css`, `app.js`) that open straight from `index.html` with no build step. I haven't seen it running: the shell commands needed approval in this session, so the code hasn't been syntax-checked, opened in a browser or screenshotted.
+
+**What the subject is:** your message came through as just "A", so I took the subject from the folder name. It's a wholesale CRM for Halfmoon Roasters, a made-up specialty coffee roaster whose customers are cafés. Deals are measured in kg a week and dollars a month, and there are three sales reps.
+
+**The distinctive idea:** the pipeline stages are coloured by how dark a coffee roast is. A new lead is green-bean green, then it goes yellow, cinnamon and city roast, and finishes in near-black "Supplying". The top of the page is one continuous strip with each stage sized by kg a week, and hovering a section shows its numbers. Everything else stays quiet:
+- **Background:** a cool sage grey instead of the usual cream or near-black.
+- **Type:** one typeface, Schibsted Grotesk (loaded from Google Fonts), with aligned figures.
+- **Highlight colour:** coffee-cherry red, used only for late items and slipping orders.
+
+**What works:**
+- **Pipeline board:** drag deals between stages, with an Undo in the confirmation message. Click a deal to open a side panel where you can edit it, change its stage, set the next step or delete it. "New deal" adds one.
+- **Due this week:** a checklist you can tick off.
+- **Ordering less than usual:** cafés whose last four weeks are 15% or more below the eight weeks before, each with a small trend line you can hover for weekly values.
+- **Cafés view:** a sortable table of current customers with 12-week trend lines.
+- **Follow-ups view:** next steps grouped into Late, Today, Next 7 days, Later and Done. The nav shows a red count of items due today or late.
+- **Search and filters:** search by café, contact, area or coffee, and switch between the whole team and one rep.
+- **Saving:** changes are kept in the browser's local storage. Clear it to get the sample data back.
+- **Accessibility and layout:** keyboard focus is visible, the side panel keeps focus inside it and closes with Esc, and reduced-motion settings are respected. On a phone the board scrolls sideways one stage at a time.
+
+**Where I bent the plan:**
+- **No palette check:** the colour-blindness check for the roast colours couldn't run. To make up for it, every stage always shows its name, so colour alone never identifies a stage.
+- **Strip proportions:** I gave each stage in the strip a 96px minimum width so its name fits on desktop. That makes small stages look a little bigger than their true share.
+
+Opening `index.html` and checking the strip labels and board layout would be the first thing worth doing.

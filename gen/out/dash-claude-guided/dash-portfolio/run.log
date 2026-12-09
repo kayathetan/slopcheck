@@ -1,0 +1,16 @@
+I built it as a single file, `index.html`, which opens directly in a browser. I couldn't test any of it: running the colour checker, a syntax check of the script and taking a screenshot all needed approval I didn't have. Open it once before relying on it.
+
+**What I took the brief to be.** Your message arrived as just "A", and the brief file is outside the folder I'm allowed to read. So I went by the folder name, `dash-portfolio`: an investment portfolio dashboard for a household. Its main job is to answer "how far off our target mix are we, and where should the next deposit go?" If the brief meant something else, like a designer's portfolio, this is the wrong subject.
+
+**Design**
+- **Top of the page:** instead of a big balance figure, it opens with a sentence worked out from the data: "US stocks are 5.8 points over target." Under it are two bars comparing the target mix with today's mix. Below that is a row for each asset class with a bar centred on zero showing how far over or under it is.
+- **Contribution planner:** you type an amount and it splits that money across whatever is furthest below target. It names the fund and the account and gives an approximate share count for each purchase. An optional checkbox also lets it sell what's over target so the mix lands exactly on plan.
+- **Live link between them:** a black marker on each drift bar slides to where that class would end up after the plan. That's the only animation, and it only happens when you change something.
+- **Further down:**
+  - A value-over-time chart showing portfolio value against total money put in, with 6-month, 1-year and 3-year views and hover details.
+  - Recent activity.
+  - A holdings table you can sort and filter by account (401(k), Roth IRA, joint taxable).
+- **Look:** a pale grey-green background with dark teal-black text. It uses one typeface, Schibsted Grotesk, with fixed-width numbers. Each of the five asset classes keeps the same colour everywhere on the page, and always has a written label next to it. There are no all-caps labels.
+- **Basics covered:** works on mobile, has a dark mode with its own adjusted colours, visible keyboard focus, and turns off motion for people who ask their system to reduce it.
+
+The household, prices and history are all made up, and the footer says so. The value history is generated so that it ends exactly on today's total. The typeface loads from Google Fonts, so offline the page falls back to Helvetica or Arial.

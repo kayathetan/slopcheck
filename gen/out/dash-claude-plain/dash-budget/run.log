@@ -1,0 +1,24 @@
+I built a personal monthly budget dashboard in `dash-budget/`. It opens straight from `index.html` with no build step and no outside dependencies.
+
+**One assumption:** your message only said "A" before the build instructions, so the brief looks cut off. I went by the folder name and built a budget dashboard. If you meant something else, send the full brief and I'll redo it.
+
+**Not tested:** I couldn't run Node or open a browser here, because the permission checks blocked those commands. I've only checked the code by reading it, so open `index.html` to confirm it works.
+
+**Files:**
+- `index.html`: the page layout
+- `styles.css`: light and dark themes, and a layout that adapts to narrow screens
+- `app.js`: data, charts and controls, with charts drawn as SVG by hand (no chart library)
+
+**What's on it:**
+- **Month controls:** previous and next buttons, plus a "This month" button.
+- **Summary cards:**
+  - **Income:** with the number of deposits.
+  - **Spent:** as a share of the total budget. For the current month it also says whether you're ahead of or under the expected spending pace.
+  - **Left to spend:** with an amount per day for the rest of the month.
+  - **Saved:** with your savings rate.
+- **Spending this month:** running total by day against a dashed budget-pace line, with a tooltip for each day.
+- **By category:** a ring chart with a legend showing amounts and percentages.
+- **Category budgets:** progress bars that turn amber when you're spending faster than the month's pace and red when over budget. Click an amount to edit it.
+- **Last 6 months:** income and spending bars with the net shown under each month.
+- **Transactions:** an add form, search, a category filter and a delete button on each row.
+- **Data:** seven months of sample data are generated on first load, and changes save in the browser's local storage. "Export CSV" downloads every transaction, and "Reset sample data" restores the starting data.

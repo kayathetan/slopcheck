@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhill Seeds site analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="site">
+      <span class="site-mark" aria-hidden="true"></span>
+      <div>
+        <p class="site-name">fernhillseeds.com</p>
+        <h1>Site analytics</h1>
+      </div>
+    </div>
+    <div class="range" role="radiogroup" aria-label="Date range">
+      <button type="button" role="radio" data-days="7" aria-checked="false">Last 7 days</button>
+      <button type="button" role="radio" data-days="30" aria-checked="true">Last 30 days</button>
+      <button type="button" role="radio" data-days="90" aria-checked="false">Last 90 days</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="overview" aria-labelledby="visitors-h">
+      <div class="trend">
+        <div class="trend-head">
+          <h2 id="visitors-h">Visitors per day</h2>
+          <ul class="legend" aria-label="Chart legend">
+            <li><span class="key key-now" aria-hidden="true"></span><span id="legend-now">This period</span></li>
+            <li><span class="key key-prev" aria-hidden="true"></span><span id="legend-prev">Previous period</span></li>
+          </ul>
+        </div>
+        <div class="chart" id="trend-chart">
+          <div class="tooltip" id="trend-tip" role="status" hidden></div>
+        </div>
+        <details class="table-view">
+          <summary>Show daily numbers as a table</summary>
+          <div class="table-scroll"><table id="trend-table"></table></div>
+        </details>
+      </div>
+
+      <dl class="totals" id="totals" aria-live="polite"></dl>
+    </section>
+
+    <section class="path" aria-labelledby="path-h">
+      <div class="path-head">
+        <h2 id="path-h">From first visit to order</h2>
+        <p id="path-summary"></p>
+      </div>
+      <div class="river" id="river">
+        <div class="tooltip" id="river-tip" role="status" hidden></div>
+      </div>
+    </section>
+
+    <div class="lists">
+      <section aria-labelledby="pages-h">
+        <h2 id="pages-h">Top pages</h2>
+        <table class="rank" id="pages-table">
+          <thead><tr><th scope="col">Page</th><th scope="col" class="num">Visitors</th><th scope="col" class="bar-col"><span class="sr">Share of visitors</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section aria-labelledby="refs-h">
+        <h2 id="refs-h">Where visitors came from</h2>
+        <table class="rank" id="refs-table">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Ordered</th><th scope="col" class="bar-col"><span class="sr">Share of visitors</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Visitors are counted once per day per device. Orders are counted on the day the checkout finished. Times are in London time.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

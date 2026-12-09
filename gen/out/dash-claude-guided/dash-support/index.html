@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support shift · Lindgren Bikes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/><path d="M8 21 L14 10 H21 L24 21 M14 10 L18 21 H8"/></svg>
+    <span>Lindgren support</span>
+  </div>
+  <p class="shift"><span id="shiftLabel">Saturday shift</span>, 09:00 to 17:00 <span class="clock" id="clock"></span></p>
+</header>
+
+<main>
+  <section class="river-wrap" aria-labelledby="headline">
+    <h1 id="headline" class="headline" aria-live="polite"></h1>
+
+    <div class="filters" role="group" aria-label="Filter tickets">
+      <div class="seg" role="radiogroup" aria-label="Channel">
+        <button role="radio" aria-checked="true" data-channel="all">All channels</button>
+        <button role="radio" aria-checked="false" data-channel="Email">Email</button>
+        <button role="radio" aria-checked="false" data-channel="Chat">Chat</button>
+        <button role="radio" aria-checked="false" data-channel="Phone">Phone</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="unassignedOnly"> Unassigned only</label>
+    </div>
+
+    <figure class="river">
+      <figcaption class="sr-only">Open tickets placed by time left before their reply deadline, one row per priority. Tickets left of the now line have missed it.</figcaption>
+      <div class="river-plot" id="riverPlot"></div>
+      <ul class="legend" aria-label="Legend">
+        <li><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" class="s-breach" transform="rotate(45 7 7)"/></svg>Past deadline</li>
+        <li><svg viewBox="0 0 14 14"><path d="M7 1.5 L13 12.5 H1 Z" class="s-soon"/></svg>Due within an hour</li>
+        <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" class="s-ok"/></svg>On track</li>
+        <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" class="hollow"/></svg>Hollow: no owner yet</li>
+        <li class="legend-note">Select a ticket to open it</li>
+      </ul>
+    </figure>
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+  </section>
+
+  <div class="grid">
+    <section class="queue" aria-labelledby="qh">
+      <div class="sec-head">
+        <h2 id="qh">Open queue</h2>
+        <p class="count" id="queueCount"></p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button class="sort" data-key="due" aria-sort="ascending">Reply due</button></th>
+              <th scope="col">Ticket</th>
+              <th scope="col"><button class="sort" data-key="priority">Priority</button></th>
+              <th scope="col">Channel</th>
+              <th scope="col"><button class="sort" data-key="assignee">Owner</button></th>
+            </tr>
+          </thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="queueEmpty" hidden>No tickets match these filters. Switch to all channels or turn off “Unassigned only” to see the full queue.</p>
+    </section>
+
+    <aside class="detail" id="detail" aria-labelledby="dh" tabindex="-1">
+      <div id="detailEmpty" class="detail-empty">
+        <h2 id="dh">On shift now</h2>
+        <ul class="roster" id="roster"></ul>
+      </div>
+      <div id="detailTicket" hidden></div>
+    </aside>
+  </div>
+
+  <div class="grid lower">
+    <section aria-labelledby="th">
+      <div class="sec-head">
+        <h2 id="th">What customers are writing about</h2>
+        <p class="count">New tickets, last 7 days</p>
+      </div>
+      <ol class="topics" id="topics"></ol>
+    </section>
+
+    <section aria-labelledby="ch">
+      <div class="sec-head">
+        <h2 id="ch">Customer ratings</h2>
+        <p class="count">Share rating “good”, last 14 days</p>
+      </div>
+      <div class="csat" id="csat"></div>
+      <ul class="quotes" id="quotes"></ul>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

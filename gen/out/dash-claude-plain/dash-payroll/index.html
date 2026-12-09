@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll · Hollis &amp; Pine Bakery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="org">
+      <span class="org-mark" aria-hidden="true">H&amp;P</span>
+      <div>
+        <div class="org-name">Hollis &amp; Pine Bakery</div>
+        <div class="org-meta">Payroll · Biweekly, Fridays · Portland, OR</div>
+      </div>
+    </div>
+    <div class="today" id="today"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="run card" aria-labelledby="run-title">
+    <div class="run-head">
+      <div>
+        <p class="eyebrow">Next pay run</p>
+        <h1 id="run-title">Pay date <span id="pay-date"></span></h1>
+        <p class="sub" id="run-period"></p>
+      </div>
+      <div class="deadline" id="deadline"></div>
+    </div>
+
+    <div class="run-body">
+      <dl class="totals" id="totals"></dl>
+
+      <div class="checks">
+        <h2 class="h-small">Before you approve</h2>
+        <ul id="issues" class="issues"></ul>
+        <div class="approve-row">
+          <button id="approve" class="btn primary" type="button">Approve pay run</button>
+          <p class="hint" id="approve-hint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card employees" aria-labelledby="emp-title">
+      <div class="card-head">
+        <h2 id="emp-title">Employees <span class="count" id="emp-count"></span></h2>
+        <div class="filters" role="tablist" aria-label="Filter employees">
+          <button class="chip is-on" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="attention" type="button">Needs attention</button>
+          <button class="chip" data-filter="hourly" type="button">Hourly</button>
+          <button class="chip" data-filter="salaried" type="button">Salaried</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="emp-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Pay</th>
+              <th scope="col" class="num">Reg hrs</th>
+              <th scope="col" class="num">OT hrs</th>
+              <th scope="col" class="num">Gross</th>
+              <th scope="col" class="num">Net</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="emp-body"></tbody>
+        </table>
+      </div>
+      <p class="foot-note">Hours come from timesheets. You can correct hourly entries here until the run is approved.</p>
+    </section>
+
+    <aside class="side">
+      <section class="card detail" id="detail" aria-live="polite"></section>
+
+      <section class="card" aria-labelledby="tax-title">
+        <div class="card-head">
+          <h2 id="tax-title">Tax filings</h2>
+        </div>
+        <ul class="filings" id="filings"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="hist-title">
+        <div class="card-head">
+          <h2 id="hist-title">Recent pay runs</h2>
+          <span class="muted small">Total cost</span>
+        </div>
+        <div id="history"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>Approve pay run?</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn">Cancel</button>
+      <button value="ok" class="btn primary">Approve</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

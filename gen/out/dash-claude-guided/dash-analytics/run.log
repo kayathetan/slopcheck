@@ -1,0 +1,16 @@
+I've built the dashboard as three files in the folder: `index.html`, `styles.css` and `app.js`. It opens directly from `index.html` with no build step. I haven't been able to look at it or run it: the shell commands for a syntax check, a browser screenshot and the colour checker all needed approval. Open it once in a browser to check the layout before relying on it.
+
+**What it shows.** The brief didn't name a site, so I made one up: **fernhillseeds.com**, a small online seed shop, seen by the owner. Every name, page and number is made-up sample data, generated the same way on every load.
+
+- **Date range** (last 7, 30 or 90 days) sits in one row at the top. Changing it updates every number on the page.
+- **Visitors per day:** a line for the chosen period, with the period before it as a dashed grey line. Hovering, or using the arrow keys, shows a vertical line and a tooltip for each day. There's also a "Show daily numbers as a table" option. To the right are four totals (visitors, pages viewed, orders and the share of visitors who ordered), each with its change on the previous period.
+- **From first visit to order:** a full-width band that narrows across five steps, from visiting the site to placing an order. Each step shows its count and its percentage of the step before. A one-line summary points out where the biggest drop is (between looking at a packet and adding it to the basket). On phones it becomes a simple stacked bar list.
+- **Top pages** and **Where visitors came from:** ranked tables with a thin bar in each row. The sources table includes the share of each source's visitors who ordered. Orders by source add up to the total orders shown above.
+
+**Design choices.** It uses a cool grey-green background with one pine-green colour for the data, and one typeface (Schibsted Grotesk) with figures that line up in columns. The narrowing band is the one standout element, and everything around it is kept plain. I avoided the common generated-page defaults: cream and terracotta, a black page with a neon accent, rows of identical cards, and all-caps labels.
+
+**Other details:**
+- Ups and downs are marked with ▲/▼ and words like "Up 12%", not with red or green.
+- Dark mode has its own set of colours and follows the system setting.
+- Keyboard focus is visible, reduced-motion settings are respected, and the layout adjusts down to phone width.
+- The font loads from Google Fonts. Without a connection it falls back to Helvetica or Arial.

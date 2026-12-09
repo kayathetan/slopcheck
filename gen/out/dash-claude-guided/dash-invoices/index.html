@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receivables for Tallis &amp; Rowe Joinery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to invoice list</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M7 26V12l9-6 9 6v14M12 26v-8h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div>
+      <p class="brand-name">Tallis &amp; Rowe Joinery</p>
+      <p class="brand-sub" id="asof"></p>
+    </div>
+  </div>
+  <button class="btn btn-primary" id="newInvoice" type="button">New invoice</button>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="owed">
+    <h1 id="owed" class="owed"></h1>
+    <p class="owed-sub" id="owedSub"></p>
+
+    <div class="ladder" id="ladder" role="group" aria-label="Unpaid invoices by how late they are. Slip height shows the amount."></div>
+    <p class="ladder-note">Each slip is one unpaid invoice, sized by amount. Select a slip to open it.</p>
+  </section>
+
+  <div class="work">
+    <section class="ledger" id="ledger" aria-labelledby="ledgerTitle">
+      <div class="ledger-head">
+        <h2 id="ledgerTitle">Invoices</h2>
+        <div class="tools">
+          <div class="filters" role="radiogroup" aria-label="Filter invoices" id="filters"></div>
+          <label class="search">
+            <span class="sr">Search invoices</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Client, project or number" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="no">Invoice</button></th>
+              <th scope="col"><button type="button" data-sort="client">Client and job</button></th>
+              <th scope="col"><button type="button" data-sort="issued">Issued</button></th>
+              <th scope="col"><button type="button" data-sort="due">Due</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="amount">Amount</button></th>
+              <th scope="col"><button type="button" data-sort="status">Status</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="chase" aria-labelledby="chaseTitle">
+        <h2 id="chaseTitle">Chase next</h2>
+        <p class="side-note">Ranked by amount and days late.</p>
+        <ol id="chase"></ol>
+      </section>
+
+      <section class="received" aria-labelledby="recTitle">
+        <h2 id="recTitle">Money in</h2>
+        <p class="side-note" id="recNote"></p>
+        <div id="recChart"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-inner" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

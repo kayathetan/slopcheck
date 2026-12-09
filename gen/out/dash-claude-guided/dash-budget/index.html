@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <p class="brand">Payday</p>
+    <nav class="month" aria-label="Month">
+      <button type="button" class="month-step" disabled aria-label="Previous month">‹</button>
+      <span>December 2026</span>
+      <button type="button" class="month-step" disabled aria-label="Next month">›</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline" class="headline"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+
+      <div class="runway" aria-label="December, day by day">
+        <div class="runway-days" id="runway" role="group"></div>
+        <p class="runway-detail" id="runway-detail" aria-live="polite"></p>
+        <ul class="key" aria-label="Key">
+          <li><span class="swatch swatch-spent"></span>Spent that day</li>
+          <li><span class="swatch swatch-bill"></span>Bill due</li>
+          <li><span class="swatch swatch-today"></span>Today</li>
+          <li><span class="swatch swatch-payday"></span>Payday</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="categories" aria-labelledby="cat-title">
+        <div class="section-head">
+          <h2 id="cat-title">Spending by category</h2>
+          <p class="section-note" id="cat-note"></p>
+        </div>
+        <ul class="cat-list" id="cat-list"></ul>
+      </section>
+
+      <aside class="side">
+        <section aria-labelledby="acc-title">
+          <h2 id="acc-title">Accounts</h2>
+          <ul class="accounts" id="accounts"></ul>
+          <p class="net" id="net"></p>
+        </section>
+
+        <section aria-labelledby="bills-title">
+          <h2 id="bills-title">Bills before payday</h2>
+          <ol class="bills" id="bills"></ol>
+          <p class="bills-total" id="bills-total"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

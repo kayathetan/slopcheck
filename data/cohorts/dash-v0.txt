@@ -1,0 +1,15 @@
+# v0-built sites from v0.app community templates (dashboard and app categories)
+https://3dwarehousetemplate.vercel.app	dashboards,dashboards
+https://v0-daily-bossfight-app.vercel.app	dashboards,dashboards,v0-app
+https://v0-marketing-platform-plan.vercel.app	dashboards,dashboards,v0-app
+https://v0-orbit-internal-app.vercel.app	dashboards,dashboards,v0-app
+https://v0-e-commerce-dashboard-sooty.vercel.app	dashboards,dashboards,v0-app
+https://v0-financial-analytics-dashboard-red.vercel.app	dashboards,dashboards,v0-app
+https://v0-finance-app-design-eta-seven.vercel.app	dashboards,dashboards,v0-app
+https://v0-user-research-dashboard.vercel.app	dashboards,dashboards,v0-app
+https://v0-sales-operations-dashboard.vercel.app	dashboards,dashboards,v0-app
+https://v0-dashboard-ui-redesign-nine.vercel.app	dashboards,dashboards,v0-app
+https://v0-dashboard-ui-alpha.vercel.app	dashboards,dashboards,v0-app
+https://v0-vet-clinic-crm.vercel.app	dashboards,dashboards,v0-app
+https://v0-vibeboard.vercel.app	dashboards,dashboards,v0-app
+https://v0-zones-gules.vercel.app	dashboards,dashboards,v0-app

@@ -1,0 +1,23 @@
+I've built the clinic dashboard as a static site in `dash-clinic/`. Open `index.html` directly; there's no build step. **I couldn't run or see it**: this session blocked Chrome and Node, so I only checked the code by reading it. Nothing has been opened in a browser yet.
+
+The prompt only said "A", so I took the subject from the folder name. It's a same-day dashboard for a GP surgery's front desk, called Harbour Street Surgery.
+
+**What's on the page**
+- **Headline:** a plain sentence that updates with the time, e.g. "Morning clinic is running 12 minutes behind." Below it is the clinician furthest behind, how many patients are waiting for them, and a short row of counts for the day.
+- **Clinician lists:** one row per clinician. Each booked slot is drawn as an outline, with the actual or expected consultation underneath. A slanted line joins the two, so a list that's slipping looks like a growing slope. The line is green, amber or red depending on how late it is. There's a red "now" line, and breaks are shaded. Click any appointment to open a side panel with its times.
+- **Waiting room:** sorted by longest wait, with a bar showing the wait and an estimate of when each patient will be seen. Patients more than 10 minutes past their booking get a "Mark as updated" button.
+- **Did not attend:** missed appointments, each with a "Send rebooking text" button. Both buttons show a short confirmation message.
+- **Time slider and "Play the day":** these let you see the clinic at any minute from 07:45 to 18:00. It opens at 10:42.
+
+**Design choices**
+- **Typeface:** one family, Atkinson Hyperlegible Next, which was designed for readers with low vision. It loads from Google Fonts and falls back to the system font offline.
+- **Colour:** grey-green paper with dark ink. The only colours are the three lateness levels.
+- **Avoided defaults:** no cream-and-terracotta palette, no dark background, no grid of cards, no all-caps labels.
+- **Other details:** keyboard focus is visible, Escape closes the panel, reduced-motion settings are respected, and on narrow screens the clinician lists scroll sideways.
+
+All patients and timings are simulated from a fixed random seed. Because I couldn't run it, I tuned how far each clinician falls behind by estimate. If the default view looks too calm or too chaotic, change the `pace` values near the top of `app.js`.
+
+Files are in `dash-clinic/`:
+- `index.html`
+- `styles.css`
+- `app.js`

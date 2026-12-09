@@ -1,0 +1,25 @@
+I built a front-desk dashboard for a made-up clinic in this folder. I haven't run it yet: the permission settings blocked both the headless Chrome screenshot and `node --check`, so I only fixed problems I found by reading the code. To try it, open `index.html` in a browser.
+
+Your brief arrived as just "A", so I worked from the folder name `dash-clinic` and made it a dashboard for the front desk of a small family practice, "Alder Street Family Clinic."
+
+**Files** (no build step, no outside libraries, nothing loaded from the internet)
+- `index.html`: the page itself.
+- `styles.css`: the layout, including smaller screens.
+- `data.js`: four providers, six exam rooms, a full day of appointments and an inbox. The data comes from a fixed random seed, so the day is the same on every load.
+- `app.js`: everything the page does.
+
+**What's on it**
+- **Summary numbers:** booked today, waiting, in rooms, seen, average wait to be roomed, and no-show rate. Waiting and average wait turn amber when they run long.
+- **Schedule:** one column per provider from 8am to 5pm, with a lunch block, a red line at the current time, and colours for each status. A booked patient who is more than 10 minutes late gets a red edge.
+- **Waiting room:** a list ordered by arrival, with live wait times that turn amber after 15 minutes and red after 30, and a one-click **Room** button.
+- **Exam rooms:** six rooms showing who is in each and for how long. A visit that runs more than 10 minutes over its slot is highlighted, and each room has **Check out**.
+- **Arrivals by hour:** a chart of actual arrivals against booked appointments.
+- **Inbox:** labs, refills, calls and prior authorisations that you can tick off.
+
+**What you can do**
+- Click any appointment to open a side panel with insurance, balance due and visit times. From there you can check in, room the patient, check them out, mark a no-show or reset to booked. Every panel on the page updates when you do.
+- Search by name or patient number, filter by provider, and add walk-ins, who go straight into the waiting room.
+
+**Clock:** between 8am and 5pm it uses the real time and updates every 20 seconds. Outside those hours it shows the day as of 10:40am and says so in the header.
+
+Changes you make aren't saved, so reloading the page resets the day.

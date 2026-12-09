@@ -1,0 +1,14 @@
+I built the website analytics dashboard in `dash-analytics/`. I took the brief from row 4 of `dash-briefs.tsv`, since your message only had "A" for it. Open `index.html` directly; there's no build step and nothing to install.
+
+**I haven't run it yet.** The shell here blocked both the JavaScript syntax check and the headless-browser screenshot, so I checked the code only by reading it. Opening the page once in a browser will confirm it works.
+
+There are three files: `index.html`, `styles.css` and `app.js`, with no libraries. The page is for a made-up analytics tool called "Tally" tracking two sample sites, a coffee shop store and its docs site. It has:
+
+- **Top bar:** a site switcher, a "visitors on site now" count that updates every few seconds, and date ranges of Today, 7, 30 and 90 days.
+- **Summary row:** unique visitors, pageviews, bounce rate, visit duration and conversions. Each shows the change against the previous period, coloured by whether the change is good or bad (a falling bounce rate shows green). Clicking a figure switches the main chart to that measure.
+- **Main chart:** this period as a solid line against the previous period as a dashed line, with a hover tooltip. "Today" shows hours instead of days and compares with the same hours yesterday.
+- **Top pages and referrers:** visitor counts with bars and each one's share of total visitors.
+- **Conversions:** completed goals with their conversion rates.
+- **Checkout funnel:** four steps with the drop-off between each. Its last step matches the Conversions figure at the top.
+
+All the data is sample data, generated so the numbers stay the same on every reload. It includes a couple of traffic spikes, quieter weekends and slow growth so the chart looks realistic. The layout collapses to one column on narrow screens.

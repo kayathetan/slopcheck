@@ -1,0 +1,18 @@
+I've built a customer support dashboard in `dash-support/`. It opens straight from `index.html` with no build step and no dependencies, but I haven't run it: permissions blocked even `node --check`, so I haven't seen it in a browser or confirmed it loads without errors. I reviewed the code by hand and fixed two bugs (the chart tooltip could show when it should be hidden, and changing a field in the ticket panel lost keyboard focus).
+
+Your message started with "A" and then went straight to the instructions, so the description of what to build may have been cut off. I couldn't read the briefs file outside this folder, so I went by the folder name and made a dashboard for a support team.
+
+**What's on the page**
+- **Period switch (7, 30 or 90 days)** with six headline numbers: open backlog, tickets created, tickets solved, median first-response time, share of tickets answered within the response-time target, and satisfaction. Each is compared with the previous period, coloured green or red depending on whether the change is good or bad.
+- **Daily volume chart** showing tickets created (bars) and solved (line), with a tooltip on hover.
+- **Open backlog by priority**, including how many are overdue for a first response. Clicking a row filters the queue to that priority.
+- **Breakdowns** by channel, by category, and of 1–5 star ratings.
+- **Agents table** with each agent's open tickets, tickets solved, median first response, target hit rate and satisfaction, plus an unassigned row. Clicking a name filters the queue to that person.
+- **Queue**: search, filters for status, priority, assignee and overdue-only, sortable columns, 25 per page, and a countdown or overdue time for the first response.
+- **Ticket side panel**: details, the message thread, and controls to change status, priority and assignee or send a reply. Edits are saved in the browser, so they survive a reload, and the numbers update straight away.
+
+**Data:** the roughly 3,000 tickets over 200 days are made up. They're generated the same way every time but dated relative to today, so the page looks current. Response-time targets are 1h for urgent, 4h for high, 8h for normal and 24h for low.
+
+It also has a dark mode that follows your system setting, layouts for smaller screens, and keyboard support for rows, sorting and closing the panel with Esc.
+
+The files are `index.html`, `styles.css`, `data.js` and `app.js`.

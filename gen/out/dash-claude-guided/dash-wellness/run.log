@@ -1,0 +1,24 @@
+I built the wellness dashboard as three files in `dash-wellness/`: `index.html`, `styles.css` and `app.js`. It opens straight from `index.html` with no build step. I couldn't test it: running `node --check` and taking headless Chrome screenshots both needed permission I didn't have, so it hasn't been syntax-checked or opened in a browser yet. I read through the code by hand instead.
+
+There was no brief in the folder. I used row 10 of `dash-briefs.tsv`: *a personal wellness app dashboard for one user: sleep, water, workouts and mood.*
+
+**The main chart.** The top of the page is an actogram, the chart sleep researchers use. Each of the last 14 days is one row running from 6pm to 6pm, so a night's sleep is one unbroken bar. On each row:
+- Sleep is an indigo bar, with pale gaps where you woke in the night.
+- Each glass of water is a blue dot.
+- Workouts are short green bars.
+- That day's mood is a coloured dot and word at the end of the row.
+
+A shaded band marks 10pm to 6am, and a "now" line shows the current time. Hovering, focusing or tapping a row shows a plain-sentence summary of that day underneath. When the page loads, the sleep bars sweep in row by row. That's the only animation that runs without you doing something, and it's skipped if reduced motion is turned on.
+
+**The rest of the page:**
+- **Opening sentence:** last night's sleep compared with your two-week average, plus today's water and workouts so far.
+- **Today:** four columns for sleep, water, workouts and mood. You can add or remove a glass of water, log a workout (type and minutes), and pick today's mood. Each change appears on the chart straight away, and new marks pop in.
+- **What the two weeks show:** sentences worked out from the data, such as how sleep length relates to mood, workout days compared with rest days, how often you hit the water goal, and the range of bedtimes.
+
+**Design.** It uses a cool lavender background, deep indigo text, and one colour each for sleep, water, workouts and mood that matches throughout the page. Each "Today" column has a thin top bar in its colour, so it's clear which chart line it belongs to. All the text is in one font, Recursive: headings use its rounder "casual" style and body text uses the plain style. It works on narrow screens (the chart scrolls sideways on phones), and it has visible keyboard focus and accessible labels.
+
+**Things to know:**
+- The 14 days of history are made up, but they come out the same on every visit. Anything you log is saved in the browser's local storage, so it's still there after a refresh.
+- The font loads from Google Fonts. Offline, the page falls back to the system font.
+
+To check it, open `index.html` in a browser.

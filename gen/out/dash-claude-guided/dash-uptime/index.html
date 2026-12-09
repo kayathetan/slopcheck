@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime for Fernhill production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+    <span class="brand-name">Fernhill production</span>
+  </div>
+  <p class="clock" aria-live="off"><span id="now-time">--:--</span> local time</p>
+</header>
+
+<main>
+  <section class="overview" aria-labelledby="overview-title">
+    <figure class="dial-wrap">
+      <svg id="dial" viewBox="0 0 560 560" role="img" aria-labelledby="dial-desc"></svg>
+      <figcaption id="dial-desc" class="dial-caption">
+        Last 24 hours, one ring per monitor, one segment per 15 minutes. Read clockwise from the top to now.
+      </figcaption>
+      <ul class="key" aria-label="Legend">
+        <li><span class="sw sw-up" aria-hidden="true"></span>Up</li>
+        <li><span class="sw sw-degraded" aria-hidden="true"></span>Slow</li>
+        <li><span class="sw sw-down" aria-hidden="true"></span>Down</li>
+      </ul>
+    </figure>
+
+    <div class="summary">
+      <h1 id="overview-title" class="headline"></h1>
+      <p class="lede" id="lede"></p>
+
+      <div class="open-incident" id="open-incident"></div>
+
+      <dl class="facts">
+        <div><dt>Checks in the last 24 hours</dt><dd id="fact-checks">–</dd></div>
+        <div><dt>Failed checks</dt><dd id="fact-failed">–</dd></div>
+        <div><dt>Fleet uptime, 30 days</dt><dd id="fact-30d">–</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="monitors" aria-labelledby="monitors-title">
+    <div class="section-head">
+      <h2 id="monitors-title">Monitors</h2>
+      <p class="hint">Select a monitor to trace its ring on the chart.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Monitor</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="num">24 h</th>
+            <th scope="col" class="num">30 days</th>
+            <th scope="col" class="num">Response p95</th>
+            <th scope="col">Response time, 24 h</th>
+            <th scope="col" class="num">Last check</th>
+          </tr>
+        </thead>
+        <tbody id="monitor-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="incidents" aria-labelledby="incidents-title">
+    <div class="section-head">
+      <h2 id="incidents-title">Incidents in the last 24 hours</h2>
+    </div>
+    <ol class="log" id="incident-log"></ol>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

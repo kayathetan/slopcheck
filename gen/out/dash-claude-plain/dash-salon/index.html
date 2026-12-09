@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today · Fennel &amp; Fringe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Fennel &amp; Fringe</span>
+      <span class="brand-sub">14 Calder Street</span>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#" aria-current="page">Today</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#revenue">Revenue</a>
+    </nav>
+    <div class="clock">
+      <span id="today-date"></span>
+      <span id="now-time" class="clock-time"></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="summary" aria-label="Today at a glance">
+      <div class="stat stat-lead">
+        <span class="stat-label">Taken so far</span>
+        <span class="stat-value" id="stat-taken"></span>
+        <span class="stat-note" id="stat-taken-note"></span>
+        <div class="meter" aria-hidden="true"><span id="taken-meter"></span></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Appointments</span>
+        <span class="stat-value" id="stat-appts"></span>
+        <span class="stat-note" id="stat-appts-note"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Chairs booked</span>
+        <span class="stat-value" id="stat-util"></span>
+        <span class="stat-note" id="stat-util-note"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Next in</span>
+        <span class="stat-value stat-value-small" id="stat-next"></span>
+        <span class="stat-note" id="stat-next-note"></span>
+      </div>
+    </section>
+
+    <section class="panel schedule" id="schedule" aria-labelledby="schedule-h">
+      <div class="panel-head">
+        <h2 id="schedule-h">Stylists today</h2>
+        <ul class="legend" aria-label="Service types">
+          <li><i class="sw sw-cut"></i>Cut</li>
+          <li><i class="sw sw-colour"></i>Colour</li>
+          <li><i class="sw sw-style"></i>Styling</li>
+          <li><i class="sw sw-treat"></i>Treatment</li>
+        </ul>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel bookings" aria-labelledby="bookings-h">
+        <div class="panel-head">
+          <h2 id="bookings-h">Bookings</h2>
+          <div class="filters" role="group" aria-label="Filter bookings">
+            <button type="button" data-filter="upcoming" aria-pressed="true">Upcoming</button>
+            <button type="button" data-filter="all" aria-pressed="false">All</button>
+            <button type="button" data-filter="done" aria-pressed="false">Finished</button>
+          </div>
+        </div>
+        <ol class="booking-list" id="booking-list"></ol>
+        <p class="empty" id="booking-empty" hidden>Nothing here.</p>
+      </section>
+
+      <section class="panel revenue" id="revenue" aria-labelledby="revenue-h">
+        <div class="panel-head">
+          <h2 id="revenue-h">Revenue</h2>
+          <span class="panel-meta" id="week-total"></span>
+        </div>
+        <div class="chart" id="chart" role="img"></div>
+
+        <div class="rev-cols">
+          <div>
+            <h3>By stylist, today</h3>
+            <table class="rev-table" id="by-stylist"></table>
+          </div>
+          <div>
+            <h3>By service, today</h3>
+            <table class="rev-table" id="by-service"></table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

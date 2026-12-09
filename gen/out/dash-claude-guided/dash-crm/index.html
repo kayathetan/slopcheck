@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halfmoon Wholesale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Main">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#3E2318"/><path d="M16 3a13 13 0 0 1 0 26c-5-4-5-22 0-26z" fill="#9DB06A"/></svg>
+      <span>Halfmoon<br><small>Wholesale</small></span>
+    </div>
+    <nav>
+      <button class="nav-item is-active" data-view="pipeline" aria-current="page">Pipeline</button>
+      <button class="nav-item" data-view="accounts">Cafés</button>
+      <button class="nav-item" data-view="followups">Follow-ups <span class="nav-count" id="navDue"></span></button>
+    </nav>
+    <div class="rail-foot">
+      <label for="owner">Showing deals for</label>
+      <select id="owner">
+        <option value="all">Whole team</option>
+        <option value="MR">Maya Reyes</option>
+        <option value="TO">Tomás Ortega</option>
+        <option value="JA">Joel Adeyemi</option>
+      </select>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <p class="date" id="today"></p>
+        <h1 id="viewTitle">Pipeline</h1>
+      </div>
+      <div class="top-actions">
+        <label class="search">
+          <span class="sr-only">Search cafés and contacts</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search cafés or contacts" autocomplete="off">
+        </label>
+        <button class="btn btn-primary" id="newDeal">New deal</button>
+      </div>
+    </header>
+
+    <!-- PIPELINE -->
+    <section class="view" id="view-pipeline">
+      <div class="roast" aria-labelledby="roastTitle">
+        <div class="roast-head">
+          <h2 id="roastTitle"><span id="pipeKg"></span> kg a week in play</h2>
+          <p id="pipeSub"></p>
+        </div>
+        <div class="roast-strip" id="strip" role="img"></div>
+        <div class="roast-scale" id="stripLabels"></div>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="lower">
+        <section class="panel" aria-labelledby="dueTitle">
+          <div class="panel-head">
+            <h2 id="dueTitle">Due this week</h2>
+            <button class="link" data-goto="followups">All follow-ups</button>
+          </div>
+          <ul class="tasks" id="dueList"></ul>
+        </section>
+        <section class="panel" aria-labelledby="riskTitle">
+          <div class="panel-head">
+            <h2 id="riskTitle">Ordering less than usual</h2>
+            <p class="panel-note">Last 4 weeks against the 8 before</p>
+          </div>
+          <ul class="risk" id="riskList"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="view" id="view-accounts" hidden>
+      <div class="table-wrap">
+        <table class="accounts">
+          <caption class="sr-only">Cafés we supply, with weekly volume over the last 12 weeks</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button data-sort="name">Café</button></th>
+              <th scope="col"><button data-sort="blend">Main coffee</button></th>
+              <th scope="col" class="num"><button data-sort="kg">kg / week</button></th>
+              <th scope="col">Last 12 weeks</th>
+              <th scope="col" class="num"><button data-sort="change">Change</button></th>
+              <th scope="col"><button data-sort="owner">Owner</button></th>
+            </tr>
+          </thead>
+          <tbody id="acctBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOLLOW-UPS -->
+    <section class="view" id="view-followups" hidden>
+      <div class="fu" id="fuGroups"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <form id="dealForm" novalidate>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Deal</h2>
+      <button type="button" class="icon-btn" id="closeDrawer" aria-label="Close">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <label>Café<input name="cafe" required></label>
+      <div class="row2">
+        <label>Contact<input name="contact"></label>
+        <label>Neighbourhood<input name="area"></label>
+      </div>
+      <div class="row2">
+        <label>kg a week<input name="kg" type="number" min="1" step="1" required></label>
+        <label>Coffee<select name="blend">
+          <option>Halfmoon House</option><option>Night Shift Espresso</option><option>Kiambu AA</option><option>Huila Decaf</option><option>Guji Natural</option>
+        </select></label>
+      </div>
+      <fieldset class="stage-pick">
+        <legend>Stage</legend>
+        <div id="stagePick"></div>
+      </fieldset>
+      <div class="row2">
+        <label>Next step<input name="next"></label>
+        <label>Due<input name="due" type="date"></label>
+      </div>
+      <label>Owner<select name="owner">
+        <option value="MR">Maya Reyes</option><option value="TO">Tomás Ortega</option><option value="JA">Joel Adeyemi</option>
+      </select></label>
+      <label>Notes<textarea name="notes" rows="4"></textarea></label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-quiet" id="deleteDeal">Delete deal</button>
+      <button type="submit" class="btn btn-primary" id="saveDeal">Save deal</button>
+    </div>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

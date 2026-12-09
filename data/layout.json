@@ -1,0 +1,975 @@
+{
+ "landing": {
+  "measures": [
+   {
+    "id": "centred",
+    "label": "Share of sections whose heading is centred",
+    "median": {
+     "claude": 0,
+     "builders": 0.09090909090909091,
+     "ref": 0.14285714285714285,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.225,
+     "builders": 0.522,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "intro",
+    "label": "Share of sections opening with a centred heading + quieter centred paragraph",
+    "median": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.443,
+     "builders": 0.661,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "hero-centred",
+    "label": "Hero heading is centred",
+    "median": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.35,
+     "builders": 0.544,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "card-grids",
+    "label": "Sections that are a row of equal boxed cards",
+    "median": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.546,
+     "builders": 0.598,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "icon-cards",
+    "label": "Card rows where every card starts with a small icon",
+    "median": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.517,
+     "builders": 0.634,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "threes",
+    "label": "Rows of exactly 3 or 4 equal items",
+    "median": {
+     "claude": 1,
+     "builders": 1,
+     "ref": 1,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.505,
+     "builders": 0.474,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "equal-grids",
+    "label": "Share of rows whose items are all the same width",
+    "median": {
+     "claude": 0.5714285714285714,
+     "builders": 0.75,
+     "ref": 0.6666666666666666,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.376,
+     "builders": 0.503,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "splits-even",
+    "label": "Text + media splits that are 50/50",
+    "median": {
+     "claude": 0,
+     "builders": 0.5,
+     "ref": 1,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.217,
+     "builders": 0.477,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "zigzag",
+    "label": "Alternating media-left / media-right splits",
+    "median": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.482,
+     "builders": 0.49,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "cta-band",
+    "label": "A short call-to-action band right before the footer",
+    "median": {
+     "claude": 1,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.665,
+     "builders": 0.507,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "template",
+    "label": "Canonical skeleton parts present (hero, grid, stats/quotes, pricing/faq, cta)",
+    "median": {
+     "claude": 3,
+     "builders": 3,
+     "ref": 3,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.683,
+     "builders": 0.46,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "no-breaks",
+    "label": "Nothing breaks out of its band (no overlap, rotation, offset)",
+    "median": {
+     "claude": 1,
+     "builders": 1,
+     "ref": 0,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.701,
+     "builders": 0.668,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "one-edge",
+    "label": "Median distinct left edges per section",
+    "median": {
+     "claude": 4,
+     "builders": 2,
+     "ref": 1,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.777,
+     "builders": 0.524,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "height-cv",
+    "label": "Variation in section heights (low = uniform bands)",
+    "median": {
+     "claude": 0.28057942381124773,
+     "builders": 0.3186508300107863,
+     "ref": 0.47809875291768805,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.288,
+     "builders": 0.353,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "width-cv",
+    "label": "Variation in content width across sections (low = one column width)",
+    "median": {
+     "claude": 0.31098163474811663,
+     "builders": 0.23162226448302037,
+     "ref": 0.3388531486554131,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.431,
+     "builders": 0.339,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "media",
+    "label": "Average share of each section covered by images/video",
+    "median": {
+     "claude": 0,
+     "builders": 0.022727272727272728,
+     "ref": 0.22666666666666668,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.097,
+     "builders": 0.284,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "zebra",
+    "label": "Share of section boundaries where the background colour flips",
+    "median": {
+     "claude": 0.6666666666666666,
+     "builders": 0.16666666666666666,
+     "ref": 0.2222222222222222,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.835,
+     "builders": 0.472,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "sections",
+    "label": "Number of sections",
+    "median": {
+     "claude": 9,
+     "builders": 7,
+     "ref": 11,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.36,
+     "builders": 0.309,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "words-per-screen",
+    "label": "Words per 900px of page",
+    "median": {
+     "claude": 118.09954751131222,
+     "builders": 81.2409213529778,
+     "ref": 90.01512859304084,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.675,
+     "builders": 0.419,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "kinds",
+    "label": "Distinct section types used",
+    "median": {
+     "claude": 6,
+     "builders": 5,
+     "ref": 6,
+     "era-2021": null
+    },
+    "auc": {
+     "claude": 0.561,
+     "builders": 0.362,
+     "era-2021": null
+    }
+   }
+  ],
+  "rates": [
+   {
+    "id": "centred",
+    "label": "3 in 4 sections or more centred",
+    "rate": {
+     "claude": 0,
+     "builders": 0.23846153846153847,
+     "ref": 0.04285714285714286,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "intro",
+    "label": "half or more of sections open this way",
+    "rate": {
+     "claude": 0,
+     "builders": 0.23846153846153847,
+     "ref": 0.02142857142857143,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "hero-centred",
+    "label": "centred hero",
+    "rate": {
+     "claude": 0,
+     "builders": 0.38846153846153847,
+     "ref": 0.3,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "card-grids",
+    "label": "2 or more equal card rows",
+    "rate": {
+     "claude": 0.06666666666666667,
+     "builders": 0.17692307692307693,
+     "ref": 0.03571428571428571,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "icon-cards",
+    "label": "at least one icon-card row",
+    "rate": {
+     "claude": 0.08333333333333333,
+     "builders": 0.31153846153846154,
+     "ref": 0.05,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "threes",
+    "label": "3 or more such rows",
+    "rate": {
+     "claude": 0.18333333333333332,
+     "builders": 0.25,
+     "ref": 0.20714285714285716,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "equal-grids",
+    "label": "every row symmetric",
+    "rate": {
+     "claude": 0.06666666666666667,
+     "builders": 0.3076923076923077,
+     "ref": 0.24285714285714285,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "splits-even",
+    "label": "every split 50/50",
+    "rate": {
+     "claude": 0,
+     "builders": 0.4583333333333333,
+     "ref": 0.5166666666666667,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "zigzag",
+    "label": "zig-zag of 3+ splits",
+    "rate": {
+     "claude": 0,
+     "builders": 0,
+     "ref": 0,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "cta-band",
+    "label": "CTA band before footer",
+    "rate": {
+     "claude": 0.6166666666666667,
+     "builders": 0.3,
+     "ref": 0.2857142857142857,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "template",
+    "label": "4 or 5 of the 5 parts",
+    "rate": {
+     "claude": 0.45,
+     "builders": 0.2153846153846154,
+     "ref": 0.2357142857142857,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "no-breaks",
+    "label": "no grid-breaking element",
+    "rate": {
+     "claude": 0.7666666666666667,
+     "builders": 0.7,
+     "ref": 0.36428571428571427,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "one-edge",
+    "label": "2 or fewer alignment edges",
+    "rate": {
+     "claude": 0.11666666666666667,
+     "builders": 0.5731225296442688,
+     "ref": 0.6793893129770993,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "height-cv",
+    "label": "uniform section heights",
+    "rate": {
+     "claude": 0.7833333333333333,
+     "builders": 0.5923076923076923,
+     "ref": 0.35,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "width-cv",
+    "label": "one content width everywhere",
+    "rate": {
+     "claude": 0.08333333333333333,
+     "builders": 0.36538461538461536,
+     "ref": 0.16428571428571428,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "media",
+    "label": "almost no imagery",
+    "rate": {
+     "claude": 1,
+     "builders": 0.6038461538461538,
+     "ref": 0.22857142857142856,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "zebra",
+    "label": "alternating backgrounds",
+    "rate": {
+     "claude": 0.8166666666666667,
+     "builders": 0.2692307692307692,
+     "ref": 0.2571428571428571,
+     "era-2021": null
+    }
+   },
+   {
+    "id": "words-per-screen",
+    "label": "under 90 words per screen",
+    "rate": {
+     "claude": 0.05,
+     "builders": 0.5769230769230769,
+     "ref": 0.5,
+     "era-2021": null
+    }
+   }
+  ]
+ },
+ "dashboards": {
+  "measures": [
+   {
+    "id": "sidebar",
+    "label": "Left sidebar navigation",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.368
+    }
+   },
+   {
+    "id": "sidebar-w",
+    "label": "Sidebar width (px)",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 260,
+     "dash-ref": 228
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.727
+    }
+   },
+   {
+    "id": "kpi-row",
+    "label": "Stat cards in a row",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.579
+    }
+   },
+   {
+    "id": "kpi-icon",
+    "label": "Stat cards with a small icon top-right",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.607
+    }
+   },
+   {
+    "id": "from-last",
+    "label": "\"+12% from last month\" lines",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.571
+    }
+   },
+   {
+    "id": "delta-colour",
+    "label": "Green/red percentage changes",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.397
+    }
+   },
+   {
+    "id": "welcome",
+    "label": "\"Welcome back\" greeting",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.536
+    }
+   },
+   {
+    "id": "recharts",
+    "label": "Charts drawn with Recharts",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.643
+    }
+   },
+   {
+    "id": "charts",
+    "label": "Charts of any kind",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 2
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.31
+    }
+   },
+   {
+    "id": "badges",
+    "label": "Pill-shaped status badges in tables",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.389
+    }
+   },
+   {
+    "id": "stock",
+    "label": "Stock demo data (shadcn example values, \"John Doe\", \"Acme\")",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.5
+    }
+   },
+   {
+    "id": "card-share",
+    "label": "Share of the first screen inside boxed cards",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0.58
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.287
+    }
+   },
+   {
+    "id": "radius-kinds",
+    "label": "Distinct corner radii among cards",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 2
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.172
+    }
+   },
+   {
+    "id": "tabular",
+    "label": "Numbers set in tabular figures",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.389
+    }
+   },
+   {
+    "id": "numbers",
+    "label": "Big numbers on the first screen",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.462
+    }
+   },
+   {
+    "id": "search-avatar",
+    "label": "Top bar with a search box and avatar",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.5
+    }
+   }
+  ],
+  "rates": [
+   {
+    "id": "sidebar",
+    "label": "sidebar",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.14285714285714285,
+     "dash-ref": 0.4074074074074074
+    }
+   },
+   {
+    "id": "sidebar-w",
+    "label": "sidebar 240-288px (w-64/w-72)",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 1,
+     "dash-ref": 0.18181818181818182
+    }
+   },
+   {
+    "id": "kpi-row",
+    "label": "row of 4+ stat cards",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.2857142857142857,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "kpi-icon",
+    "label": "icon in stat-card corner",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.21428571428571427,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "from-last",
+    "label": "2+ \"from last month\" lines",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.14285714285714285,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "delta-colour",
+    "label": "3+ coloured % changes",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.14285714285714285,
+     "dash-ref": 0.37037037037037035
+    }
+   },
+   {
+    "id": "welcome",
+    "label": "\"Welcome back\"",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.07142857142857142,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "recharts",
+    "label": "Recharts",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.2857142857142857,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "badges",
+    "label": "3+ table badges",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0.18518518518518517
+    }
+   },
+   {
+    "id": "stock",
+    "label": "any stock demo data",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "card-share",
+    "label": "half the screen in cards",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.35714285714285715,
+     "dash-ref": 0.5925925925925926
+    }
+   },
+   {
+    "id": "radius-kinds",
+    "label": "one radius on every card",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.35714285714285715,
+     "dash-ref": 0.2962962962962963
+    }
+   },
+   {
+    "id": "tabular",
+    "label": "no tabular figures",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 1,
+     "dash-ref": 0.7777777777777778
+    }
+   },
+   {
+    "id": "numbers",
+    "label": "6 or fewer numbers on screen",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 1,
+     "dash-ref": 0.9629629629629629
+    }
+   },
+   {
+    "id": "search-avatar",
+    "label": "search + avatar top bar",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    }
+   }
+  ]
+ },
+ "dashStructure": {
+  "measures": [
+   {
+    "id": "card-grids",
+    "label": "Sections that are a row of equal boxed cards",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.48
+    }
+   },
+   {
+    "id": "icon-cards",
+    "label": "Card rows where every card starts with a small icon",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.499
+    }
+   },
+   {
+    "id": "threes",
+    "label": "Rows of exactly 3 or 4 equal items",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.311
+    }
+   },
+   {
+    "id": "equal-grids",
+    "label": "Share of rows whose items are all the same width",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0.6
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.328
+    }
+   },
+   {
+    "id": "no-breaks",
+    "label": "Nothing breaks out of its band (no overlap, rotation, offset)",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 1,
+     "dash-ref": 1
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.63
+    }
+   },
+   {
+    "id": "media",
+    "label": "Average share of each section covered by images/video",
+    "median": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0.2
+    },
+    "auc": {
+     "dash-claude": null,
+     "dash-builders": 0.3
+    }
+   }
+  ],
+  "rates": [
+   {
+    "id": "card-grids",
+    "label": "2 or more equal card rows",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0
+    }
+   },
+   {
+    "id": "icon-cards",
+    "label": "at least one icon-card row",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.07142857142857142,
+     "dash-ref": 0.07407407407407407
+    }
+   },
+   {
+    "id": "threes",
+    "label": "3 or more such rows",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0,
+     "dash-ref": 0.037037037037037035
+    }
+   },
+   {
+    "id": "equal-grids",
+    "label": "every row symmetric",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.2857142857142857,
+     "dash-ref": 0.25925925925925924
+    }
+   },
+   {
+    "id": "no-breaks",
+    "label": "no grid-breaking element",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 1,
+     "dash-ref": 0.7407407407407407
+    }
+   },
+   {
+    "id": "media",
+    "label": "almost no imagery",
+    "rate": {
+     "dash-claude": null,
+     "dash-builders": 0.6428571428571429,
+     "dash-ref": 0.4074074074074074
+    }
+   }
+  ]
+ }
+}

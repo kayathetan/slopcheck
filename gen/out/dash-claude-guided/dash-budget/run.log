@@ -1,0 +1,16 @@
+I built the budgeting dashboard in `dash-budget/` (the brief from row 11 of `dash-briefs.tsv`). It's three files, `index.html`, `styles.css` and `app.js`, and it opens directly from `index.html`. I haven't seen it rendered: running headless Chrome for screenshots and `node --check` both needed approval, so neither ran. The only check was reading the code through, which turned up two small bugs that I fixed.
+
+**What's on the page**
+- **Headline:** a sentence instead of a stat tile: "£1,284 to spend before payday". The line under it says that's about £61 a day for the next 21 days, after £615.39 of bills.
+- **Month strip:** December as 31 day slots. Past days show bars for what was spent each day, bills are marked in yellow on the day they're due, today is outlined and payday (the 28th) is solid green. Clicking a day, or using the left and right arrow keys, shows a sentence about that day. The bars grow in once on page load; that's the only animation that runs without you doing anything.
+- **Spending by category:** seven rows. Each bar is measured against that category's own budget, with green for spent and crimson for overspending. A thin line marks where you'd be if you spent evenly through the month. Click a row to open its transactions.
+- **Accounts and bills:** a side panel with four account balances and a total, then the bills still due before payday. Clicking a bill selects its day on the month strip, and bills due within three days are highlighted.
+
+**Design choices:** pale grey-green background, navy text, green, crimson and yellow. I avoided cream with terracotta, a dark theme with one neon accent, rounded-card grids and all-caps labels. It uses one font, Schibsted Grotesk, with figures that line up in columns.
+
+**Things to know**
+- The data is made up and "today" is fixed at 7 December 2026, so the totals always add up. Spent amounts are worked out from the transactions, and the headline figure is the current account balance minus the bills still due.
+- The font loads from Google Fonts. Offline, the page falls back to Helvetica or Arial.
+- It works with a keyboard, shows a focus outline, and turns off the bar animation for people who set their system to reduce motion. On phones, the day numbers only show for Mondays, today and the selected day.
+
+To check the layout, open `index.html` in a browser, or approve the headless Chrome command and I'll take desktop and mobile screenshots.

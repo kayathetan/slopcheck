@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime · Pollard Labs API</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="org">Pollard Labs</span>
+    <span class="sep">/</span>
+    <span class="env">production</span>
+  </div>
+  <div class="overall" id="overall" role="status"></div>
+  <div class="range" role="tablist" aria-label="Time range">
+    <button role="tab" data-range="24h" aria-selected="true">24h</button>
+    <button role="tab" data-range="7d" aria-selected="false">7d</button>
+    <button role="tab" data-range="30d" aria-selected="false">30d</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <div class="grid">
+    <section class="panel services" aria-labelledby="svc-h">
+      <div class="panel-head">
+        <h2 id="svc-h">Services</h2>
+        <span class="hint">Click a row to chart it</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col" class="num">Uptime</th>
+            <th scope="col" class="hist-col">Last 90 checks</th>
+            <th scope="col" class="num">p95</th>
+            <th scope="col" class="num">Checked</th>
+          </tr>
+        </thead>
+        <tbody id="svc-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-h">
+      <div class="panel-head">
+        <h2 id="chart-h">Response time</h2>
+        <span class="chart-name" id="chart-name"></span>
+      </div>
+      <div class="legend">
+        <span><i class="sw p50"></i>p50</span>
+        <span><i class="sw p95"></i>p95</span>
+        <span><i class="sw slo"></i>SLO 400&nbsp;ms</span>
+      </div>
+      <div class="chart" id="chart">
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <dl class="chart-foot" id="chart-foot"></dl>
+    </section>
+
+    <section class="panel incidents" aria-labelledby="inc-h">
+      <div class="panel-head">
+        <h2 id="inc-h">Incidents</h2>
+        <div class="filter" role="tablist" aria-label="Incident filter">
+          <button data-f="all" aria-selected="true">All</button>
+          <button data-f="open" aria-selected="false">Open</button>
+          <button data-f="resolved" aria-selected="false">Resolved</button>
+        </div>
+      </div>
+      <ol class="inc-list" id="inc-list"></ol>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front Desk · Alder Street Family Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <div>
+        <div class="brand-name">Alder Street</div>
+        <div class="brand-sub">Family Clinic</div>
+      </div>
+    </div>
+    <nav>
+      <a class="active" href="#">Front desk</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#queue">Waiting room</a>
+      <a href="#rooms">Exam rooms</a>
+      <a href="#inbox">Inbox</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="who">Signed in as <strong>M. Okafor</strong></div>
+      <div class="muted">Reception, desk 1</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="today-label">Today</h1>
+        <div class="muted" id="clock-label"></div>
+      </div>
+      <div class="topbar-tools">
+        <input id="search" type="search" placeholder="Find patient by name or MRN" autocomplete="off">
+        <select id="provider-filter" aria-label="Filter by provider">
+          <option value="all">All providers</option>
+        </select>
+        <button id="walkin-btn" class="btn primary">Add walk-in</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid">
+      <div class="card span-2" id="schedule">
+        <div class="card-head">
+          <h2>Schedule</h2>
+          <div class="legend">
+            <span><i class="dot booked"></i>Booked</span>
+            <span><i class="dot arrived"></i>Waiting</span>
+            <span><i class="dot roomed"></i>In room</span>
+            <span><i class="dot done"></i>Done</span>
+            <span><i class="dot noshow"></i>No-show</span>
+          </div>
+        </div>
+        <div class="schedule-wrap">
+          <div class="schedule" id="schedule-grid"></div>
+        </div>
+      </div>
+
+      <div class="card" id="queue">
+        <div class="card-head">
+          <h2>Waiting room</h2>
+          <span class="muted" id="queue-count"></span>
+        </div>
+        <ol class="queue" id="queue-list"></ol>
+      </div>
+
+      <div class="card" id="rooms">
+        <div class="card-head">
+          <h2>Exam rooms</h2>
+          <span class="muted" id="rooms-free"></span>
+        </div>
+        <div class="rooms" id="rooms-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Arrivals by hour</h2>
+          <span class="muted">vs. booked slots</span>
+        </div>
+        <div id="arrivals-chart" class="chart"></div>
+      </div>
+
+      <div class="card" id="inbox">
+        <div class="card-head">
+          <h2>Inbox</h2>
+          <span class="muted" id="inbox-count"></span>
+        </div>
+        <ul class="inbox" id="inbox-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <dialog id="walkin-dialog">
+    <form method="dialog" id="walkin-form">
+      <h2>Add walk-in</h2>
+      <label>Patient name <input name="name" required></label>
+      <label>Reason for visit <input name="reason" required placeholder="e.g. sore throat"></label>
+      <label>Provider
+        <select name="provider" id="walkin-provider"></select>
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate class="btn">Cancel</button>
+        <button value="ok" class="btn primary">Check in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

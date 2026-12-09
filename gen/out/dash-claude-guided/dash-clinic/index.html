@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbour Street Surgery: today's clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="practice">
+      <p class="practice-name">Harbour Street Surgery</p>
+      <p class="practice-date">Monday 7 December</p>
+    </div>
+    <div class="clock" role="group" aria-label="Clinic time">
+      <label for="time" class="clock-label">Showing the clinic at <output id="time-out" for="time">10:42</output></label>
+      <input id="time" type="range" min="465" max="1080" step="1" value="642">
+      <button id="play" type="button" class="btn btn-quiet" aria-pressed="false">Play the day</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="status" aria-live="polite">
+      <h1 id="headline">Morning clinic is running on time.</h1>
+      <p id="subline" class="subline"></p>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Clinician lists</h2>
+        <div class="legend" aria-hidden="true">
+          <span class="key key-booked">Booked time</span>
+          <span class="key key-actual">Actual or expected time</span>
+          <span class="key key-drift"><i class="sw ok"></i>On time</span>
+          <span class="key key-drift"><i class="sw late"></i>Up to 15 min late</span>
+          <span class="key key-drift"><i class="sw very"></i>More than 15 min late</span>
+        </div>
+      </div>
+      <div class="lanes-scroll">
+        <div class="lanes" id="lanes"></div>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="waiting" aria-labelledby="waiting-title">
+        <h2 id="waiting-title">Waiting room</h2>
+        <p class="section-note">Longest wait first. Mark a patient as updated once you've told them how long they'll be.</p>
+        <ol class="wait-list" id="wait-list"></ol>
+      </section>
+
+      <section class="missed" aria-labelledby="missed-title">
+        <h2 id="missed-title">Did not attend</h2>
+        <p class="section-note">Patients more than 10 minutes past their booking who haven't checked in.</p>
+        <ul class="missed-list" id="missed-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Patients and timings are simulated for this demo. Drag the time slider to see the clinic at any point in the day.</p>
+  </footer>
+
+  <aside class="detail" id="detail" aria-labelledby="detail-title" hidden tabindex="-1">
+    <button type="button" class="btn btn-quiet detail-close" id="detail-close">Close</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

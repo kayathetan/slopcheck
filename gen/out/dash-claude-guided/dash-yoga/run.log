@@ -1,0 +1,31 @@
+I built the dashboard, but I haven't opened it in a browser. Running headless Chrome and Node both needed approval here, so there's no screenshot and no syntax check. I only re-read the code myself, and that turned up two problems, which I fixed.
+
+**What I based it on:** your message only said "A", and the brief file is outside the folders I can access. So I went by the folder name and built a daily front desk dashboard for a yoga studio. If the real brief says something different, the layout and content will need changing.
+
+It's three files in `dash-yoga/` (`index.html`, `styles.css`, `app.js`) and opens straight from `index.html`, with no build step.
+
+**What's on the page:**
+- **Header:** today's real date as a large, light, condensed headline, followed by one plain sentence instead of stat tiles: classes, mats booked, which classes are full and who's waiting.
+- **The day by room:** the main feature. The Upper room and Garden room are lanes on a 6am–9pm time axis, with a live "Now" line. Each class block fills from the bottom with its bookings, and full classes with a waitlist turn marigold. Finished classes are faded. On narrow screens the timeline scrolls sideways and starts at the current time.
+- **Class panel:** click any class to see:
+  - a bar showing checked in, still to arrive and free mats
+  - the booked list, with "Check in" per person and "Check in all"
+  - "Cancel booking" for anyone not yet checked in
+  - the waitlist, with "Add to class" once a mat is free
+- **Side panels:**
+  - this week's check-ins against last week, where today's bar updates as people check in
+  - cover requests, where you choose a teacher and press "Assign cover"
+  - memberships ending soon, each with "Send reminder"
+
+**Fixes from the code review:**
+- **Unreadable labels:** on well-booked classes the dark fill ran up behind the class name. The fill now sits in its own gauge below the label.
+- **Waitlist that never moved:** "Add to class" stayed disabled on full classes because there was no way to free a mat. Cancelling a booking now frees one.
+
+**Visual choices:**
+- **Colours:** a cool stone background with plum, indigo, marigold and eucalyptus, chosen to stay away from the usual cream-and-terracotta or dark-with-neon looks.
+- **Type:** Bricolage Grotesque throughout, loaded from Google Fonts. Without a connection it falls back to the system font.
+- **Accessibility:** visible keyboard focus and reduced-motion support are in place.
+
+**Things to know:**
+- **Sample data:** the schedule, member names and figures are invented and fixed, so they're the same on every reload. Nothing is saved.
+- **Opening it outside 6am–9pm:** class status and the "Now" line follow your computer's clock. Late at night every class shows as finished, and early in the morning none have started.
