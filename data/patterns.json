@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T16:00:35.849Z",
+  "generated": "2026-12-07T09:40:49.689Z",
   "cohorts": [
     [
       "ref-saas-gallery",
@@ -984,6 +984,78 @@
           "k": 4,
           "n": 40,
           "p": 0.1
+        }
+      }
+    },
+    {
+      "id": "tracked-caps",
+      "label": "Small text spaced out wide (3+ labels, buttons or nav items)",
+      "vibe": {
+        "k": 61,
+        "n": 294,
+        "p": 0.20748299319727892
+      },
+      "strict": {
+        "k": 8,
+        "n": 65,
+        "p": 0.12307692307692308
+      },
+      "ref": {
+        "k": 52,
+        "n": 614,
+        "p": 0.08469055374592833
+      },
+      "lift": 2.2967760203496606,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "41/194",
+          "ref": "39/509"
+        },
+        "beauty-wellness": {
+          "vibe": "12/44",
+          "ref": "10/50"
+        },
+        "fintech": {
+          "vibe": "7/31",
+          "ref": "3/55"
+        }
+      },
+      "byGenerator": {
+        "vibe-bolt": {
+          "k": 1,
+          "n": 17,
+          "p": 0.058823529411764705
+        },
+        "vibe-claude-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-claude-plain": {
+          "k": 7,
+          "n": 15,
+          "p": 0.4666666666666667
+        },
+        "vibe-lovable": {
+          "k": 26,
+          "n": 177,
+          "p": 0.14689265536723164
+        },
+        "vibe-react-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-react-plain": {
+          "k": 11,
+          "n": 15,
+          "p": 0.7333333333333333
+        },
+        "vibe-v0": {
+          "k": 16,
+          "n": 40,
+          "p": 0.4
         }
       }
     },
@@ -4240,6 +4312,96 @@
       ]
     ]
   },
+  "aiOnlyFaces": [
+    [
+      "playfair display",
+      21
+    ],
+    [
+      "schibsted grotesk",
+      11
+    ],
+    [
+      "iowan old style",
+      7
+    ],
+    [
+      "cormorant garamond",
+      6
+    ],
+    [
+      "orbitron",
+      5
+    ],
+    [
+      "hanken grotesk",
+      4
+    ],
+    [
+      "syne",
+      4
+    ],
+    [
+      "bebas neue",
+      4
+    ],
+    [
+      "kalam",
+      3
+    ],
+    [
+      "young serif",
+      3
+    ],
+    [
+      "gloock",
+      3
+    ],
+    [
+      "atkinson hyperlegible",
+      3
+    ],
+    [
+      "prata",
+      2
+    ],
+    [
+      "familjen grotesk",
+      2
+    ],
+    [
+      "courier prime",
+      2
+    ],
+    [
+      "quicksand",
+      2
+    ],
+    [
+      "cabinet grotesk",
+      2
+    ],
+    [
+      "libre baskerville",
+      2
+    ],
+    [
+      "host grotesk",
+      2
+    ],
+    [
+      "tahoma",
+      2
+    ],
+    [
+      "vt323",
+      2
+    ],
+    [
+      "geistpixelline",
+      2
+    ]
+  ],
   "refRaw": {
     "saas": [
       {

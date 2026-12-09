@@ -145,6 +145,15 @@ writeFileSync('data/patterns.json', JSON.stringify({ generated: new Date().toISO
   // swapping in the tool's own next default.
   toolFaces: Object.fromEntries([...new Set(vibe.map((r) => r.cohort))].map((c) => [c,
     countBy(vibe.filter((r) => r.cohort === c).flatMap((r) => Object.keys(r.facts.fontFamilies).map(firstFace)), (x) => x.replace(/ variable$/, '')).slice(0, 10)])),
+  // Faces found on 2+ generated pages and on no reference page at all: a
+  // face only AI builds reach for is a tell whichever tool picked it.
+  aiOnlyFaces: (() => {
+    const faces = (rs: Row[]) => rs.map((r) => new Set(Object.keys(r.facts.fontFamilies).map(firstFace).map((x) => x.replace(/ variable$/, ''))));
+    const refSeen = new Set(faces(ref).flatMap((s) => [...s]));
+    const n: Record<string, number> = {};
+    for (const s of faces(vibe)) for (const f of s) if (!refSeen.has(f) && !/^(-apple-system|system-ui|ui-|sans-serif|serif|monospace|__)/.test(f)) n[f] = (n[f] || 0) + 1;
+    return Object.entries(n).filter(([, k]) => k >= 2).sort((a, b) => b[1] - a[1]);
+  })(),
   refRaw: Object.fromEntries(['saas', 'beauty-wellness', 'fintech'].map((ind) => [ind, ref.filter((r) => industryOf(r) === ind).map((r) => ({
     h1: r.facts.layout.h1SizePx, centred: r.facts.layout.h1Centered,
     radii: Object.keys(r.facts.radii).slice(0, 6),

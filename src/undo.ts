@@ -36,6 +36,7 @@ type Patterns = {
   features: PatternFeature[];
   alternatives: Record<string, { h1Centered: string; heroImage: string; h1SizePx: { p10: number; p50: number; p90: number } }>;
   toolFaces: Record<string, [string, number][]>;
+  aiOnlyFaces?: [string, number][];
   refRaw: Record<string, any[]>;
 };
 const loadPatterns = (): Patterns => JSON.parse(readFileSync('data/patterns.json', 'utf8'));
@@ -123,7 +124,7 @@ const TAG = `(() => {
       if (r.height < 56 && r.width < 520 && parseFloat(s.borderRadius) >= r.height / 2 - 1)
         p.setAttribute('data-sc', (p.getAttribute('data-sc') || '') + ' pill'); }
   }
-  let n = { glass: 0, card: 0, grid3: 0, grad: 0, round: 0 };
+  let n = { glass: 0, card: 0, grid3: 0, grad: 0, round: 0, tracked: 0 };
   for (const e of all) {
     const s = cs(e), r = e.getBoundingClientRect(), tags = [];
     if (s.backdropFilter && s.backdropFilter !== 'none') { tags.push('glass'); n.glass++; }
@@ -145,7 +146,8 @@ const TAG = `(() => {
     if (l) l.setAttribute('data-sc', ((l.getAttribute('data-sc') || '') + ' lede').trim());
   }
   for (const h2 of document.querySelectorAll('h2')) {
-    const p = h2.previousElementSibling;
+    let p = h2.previousElementSibling, hops = 0;
+    while (p && hops < 2 && !(p.textContent || '').trim()) { p = p.previousElementSibling; hops++; }
     if (p && vis(p) && (p.textContent || '').trim().length < 40 && parseFloat(cs(p).fontSize) <= 15)
       p.setAttribute('data-sc', ((p.getAttribute('data-sc') || '') + ' eyebrow').trim());
   }
@@ -159,9 +161,31 @@ const TAG = `(() => {
     if ((e.tagName === 'BUTTON' || e.tagName === 'A') && r.height >= 24 && r.height <= 64 && parseFloat(s.borderRadius) >= r.height / 2 - 1 && (e.textContent || '').trim().length < 40)
       e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' pillbtn').trim());
   }
+  // Small text letter-spaced 0.12em or wider (spaced-out labels, buttons, nav).
+  let tracked = 0;
+  for (const e of all) {
+    const s = cs(e), fs = parseFloat(s.fontSize), ls = parseFloat(s.letterSpacing);
+    const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (own && fs <= 15 && ls / fs >= 0.12) { e.setAttribute('data-sc', ((e.getAttribute('data-sc') || '') + ' tracked' + (fs < 13 ? ' trackedsm' : '')).trim()); tracked++; }
+  }
+  n.tracked = tracked;
   const bg = cs(document.body).backgroundColor;
   return { ...n, widths: Object.keys(widths).map(Number), ink: h1 ? cs(h1).color : 'rgb(0,0,0)', bodyBg: bg === 'rgba(0, 0, 0, 0)' ? 'rgb(255, 255, 255)' : bg, h1Size: h1 ? parseFloat(cs(h1).fontSize) : 0 };
 })()`;
+
+// Share of boundaries between top-level sections where the background
+// changes. Claude Code pages flip at most boundaries (87% at 0.5+ against
+// 21% of references, data/structure). Run before and after the patch.
+const BGFLIPS = `(() => {
+  const secs = [...document.querySelectorAll('[data-sc~="section"]')].filter((e) => !e.parentElement.closest('[data-sc~="section"]'))
+    .filter((e) => e.getBoundingClientRect().height > 120);
+  const paint = (e) => { const s = getComputedStyle(e); return s.backgroundImage !== 'none' ? s.backgroundImage.slice(0, 80) : s.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'page' : s.backgroundColor; };
+  const p = secs.map(paint);
+  if (p.length < 3) return 0;
+  let f = 0; for (let i = 1; i < p.length; i++) if (p[i] !== p[i - 1]) f++;
+  return f / (p.length - 1);
+})()`;
+const BGFLIP_RATE = { tool: 0.87, ref: 0.21 };
 
 export type Fix = { id: string; label: string; what: string };
 export type RunResult = {
@@ -215,18 +239,24 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
     const fav = favouriteFaces(tool, P);
     const pageFaces = Object.keys(before.facts.fontFamilies).map(firstFace).map((f) => f.replace(/ variable$/, ''));
     const usesFavourite = pageFaces.filter((f) => fav.includes(f));
+    // Faces that appear on AI-built pages and on none of ~630 reference pages.
+    const aiOnly = new Map(P.aiOnlyFaces ?? []);
+    const usesAiOnly = pageFaces.filter((f) => aiOnly.has(f) && !usesFavourite.includes(f));
     const active = new Set(tells.map((t) => t.id).filter((t) => beforePresent.includes(t)));
     // A tool's favourite faces are a tell even when no generic font feature fires.
     if (usesFavourite.length) active.add('tool-faces');
+    if (usesAiOnly.length) active.add('ai-faces');
 
     const tag = await page.evaluate<any>(TAG);
+    const flipsBefore = await page.evaluate<number>(BGFLIPS);
+    if (flipsBefore >= 0.5) active.add('bg-flips');
     const alt = P.alternatives[industry];
     const fixes: Fix[] = [], advice: Fix[] = [];
     let css = '';
     const fonts: string[] = [];
 
     // Typography: one coherent set (faces, weights, tracking, sizes) together.
-    const typeTells = ['font-generic-sans', 'font-single', 'weights-round', 'tool-faces'];
+    const typeTells = ['font-generic-sans', 'font-single', 'weights-round', 'tool-faces', 'ai-faces'];
     if (typeTells.some((t) => active.has(t))) {
       const pool = (POOL[industry] ?? POOL.saas).filter((f) => !fav.includes(f.name.toLowerCase()) && !pageFaces.includes(f.name.toLowerCase()));
       const display = pick(pool.filter((f) => f.role !== 'text'));
@@ -238,7 +268,8 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       css += `body, body * { font-family: "${text.name}", system-ui, sans-serif !important; font-weight: ${bw}; }\n`;
       css += `:is(h1, h2, h3), :is(h1, h2, h3) * { font-family: "${display.name}", "${text.name}", serif !important; font-weight: ${hw} !important; }\n`;
       css += `b, strong, button, a[class*="btn"], a[class*="button"] { font-weight: ${bw + 140} !important; }\n`;
-      const why = usesFavourite.length ? `swapped ${usesFavourite.join(', ')} (a ${TOOLS[tool]?.label ?? 'tool'} favourite)` : 'swapped the default face';
+      const why = usesFavourite.length ? `swapped ${usesFavourite.join(', ')} (a ${TOOLS[tool]?.label ?? 'tool'} favourite)`
+        : usesAiOnly.length ? `swapped ${usesAiOnly.join(', ')} (found on ${usesAiOnly.map((f) => aiOnly.get(f)).join('/')} AI-built pages and on none of the ~630 reference sites)` : 'swapped the default face';
       fixes.push({ id: 'type', label: 'Typeface and weights', what: `${why} for ${display.name === text.name ? display.name + ' throughout' : display.name + ' headings over ' + text.name + ' text'}, at weights ${hw}/${bw}. Drawn from what ${INDUSTRIES[industry]} references use (${display.like}).` });
     }
     if (active.has('tracking-default')) {
@@ -289,6 +320,15 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       const tpl = pick(['1.35fr 1fr 1fr', '1fr 1fr', '2fr 1fr 1fr', '1fr 1.2fr']);
       css += `/* Break the even three-up grid */\n@media (min-width: 900px) { [data-sc~="grid3"] { grid-template-columns: ${tpl} !important; } }\n`;
       fixes.push({ id: 'three-col-grid', label: 'Three-up grid', what: `columns ${tpl} instead of three equal ones.` });
+    }
+    if (active.has('tracked-caps') && tag.tracked) {
+      css += `/* Spaced-out small capitals set as plain text */\n[data-sc~="tracked"] { letter-spacing: ${between(0, 0.02).toFixed(3)}em !important; text-transform: none !important; }\n[data-sc~="trackedsm"] { font-size: ${pick([13, 13.5, 14])}px !important; }\n`;
+      fixes.push({ id: 'tracked-caps', label: 'Spaced-out capitals', what: `set ${tag.tracked} labels, buttons and nav items as normal text instead of small, widely spaced capitals; 60% of Claude Code pages do this against 8% of reference sites.` });
+    }
+    if (active.has('bg-flips')) {
+      const ink = String(tag.ink).replace(/rgba?\(([^)]+)\)/, (_m: string, v: string) => `rgb(${v.split(',').slice(0, 3).join(',')})`);
+      css += `/* One ground for the page; sections separated by a hairline, not a colour change */\n[data-sc~="section"]:not([data-sc~="hero"]) { background: ${tag.bodyBg} !important; }\n[data-sc~="section"]:not([data-sc~="hero"]) + [data-sc~="section"] { border-top: 1px solid color-mix(in srgb, ${ink} 12%, transparent) !important; }\n`;
+      fixes.push({ id: 'bg-flips', label: 'Section backgrounds', what: `the background changed at ${Math.round(flipsBefore * 100)}% of section boundaries; now one ground with hairline rules. ${Math.round(BGFLIP_RATE.tool * 100)}% of Claude Code pages flip at half or more of their boundaries, against ${Math.round(BGFLIP_RATE.ref * 100)}% of references.` });
     }
     if (active.has('lucide-icons')) {
       const sw = between(1.2, 1.6).toFixed(2);
@@ -351,6 +391,10 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       const n = await page.evaluate<number>(`(() => { const e = document.querySelectorAll('[data-sc~="eyebrow"]'); e.forEach((x) => (x.style.display = 'none')); return e.length; })()`);
       if (n) copy.push({ id: 'eyebrows', label: 'Labels above headings', what: `hid ${n} small labels above section headings; 95% of references don't use them.` });
     }
+    if (active.has('tracked-caps') && tag.tracked) {
+      const n = await page.evaluate<number>(`(() => { let n = 0; for (const e of document.querySelectorAll('[data-sc~="tracked"]')) { for (const t of e.childNodes) { if (t.nodeType !== 3) continue; const v = t.textContent; if (/[A-Z]{3}/.test(v) && v === v.toUpperCase() && !/^\\s*[A-Z0-9&]{2,4}\\s*$/.test(v)) { const l = v.toLowerCase(); t.textContent = l.replace(/^(\\s*)(\\S)/, (m, a, b) => a + b.toUpperCase()); n++; } } } return n; })()`);
+      if (n) copy.push({ id: 'tracked-caps', label: 'Text typed in capitals', what: `${n} labels were typed in ALL CAPS in the source, not just styled; rewrote them in sentence case.` });
+    }
     // Copywriting tells (bin/copy.ts). Mechanical ones are previewed in the page.
     const WALK = `const walk = (fn) => { const it = document.createNodeIterator(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE)$/.test(n.parentElement.tagName) ? 1 : 2 }); let t; while ((t = it.nextNode())) fn(t); };`;
     if (active.has('head-title')) {
@@ -411,6 +455,30 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
     if (css) await page.addStyleTag({ content: css });
     await page.evaluate('document.fonts && document.fonts.ready').catch(() => {});
     await page.waitForTimeout(900);
+    if (fonts.length) {
+      // Gradient-clipped headline text is only painted inside its own box, so
+      // an italic overhang in the new face would be cut off. Widen the paint
+      // box without moving the text.
+      const clip = `/* Room for the new face's overhang in gradient-clipped headline text */\nh1[data-sc~="grad"], h1 [data-sc~="grad"], h1[data-sc~="grad"] * { padding-inline: 0.14em !important; margin-inline: -0.14em !important; }\n`;
+      if (tag.grad) { css += clip; await page.addStyleTag({ content: clip }); }
+      // A new face can set wider than the old one; never let the headline
+      // run out of its box (or get clipped by an overflow-hidden parent).
+      const fit = await page.evaluate<number>(`(() => { const h = document.querySelector('h1'); if (!h) return 1;
+        let box = h.getBoundingClientRect().width, p = h.parentElement;
+        while (p && p !== document.body) { const s = getComputedStyle(p); if (s.overflow !== 'visible' || s.overflowX !== 'visible') { box = Math.min(box, p.getBoundingClientRect().width); break; } p = p.parentElement; }
+        box = Math.min(box, document.documentElement.clientWidth - 32);
+        let w = 0; const it = document.createNodeIterator(h, NodeFilter.SHOW_TEXT); let t;
+        while ((t = it.nextNode())) { const r = document.createRange(); r.selectNodeContents(t); for (const q of r.getClientRects()) w = Math.max(w, q.width); }
+        const span = document.createRange(); span.selectNodeContents(h); const all = span.getBoundingClientRect().width;
+        return Math.max(w, all) > box ? box / Math.max(w, all) : 1; })()`);
+      if (fit < 1) {
+        const size = await page.evaluate<number>(`parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)`);
+        const px = Math.floor(size * fit * 0.95);
+        const extra = `/* Headline resized to fit the new face */\nh1, [data-sc~="h1"] { font-size: ${px}px !important; }\n`;
+        css += extra; await page.addStyleTag({ content: extra }); await page.waitForTimeout(300);
+        const tf = fixes.find((f) => f.id === 'type'); if (tf) tf.what += ` Headline set at ${px}px so it fits.`;
+      }
+    }
     const after = await measure(page, url);
     const shotA = `data/app/${id}-after.jpg`;
     await page.screenshot({ path: shotA, type: 'jpeg', quality: 78 });
@@ -423,15 +491,21 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       afterPresent = afterPresent.filter((p) => p !== 'h1-gradient');
     if (usesFavourite.length && !fonts.length) afterPresent.push('tool-faces');
     if (usesFavourite.length) beforePresent.push('tool-faces');
-    const tellIds = new Set([...tells.map((t) => t.id), 'tool-faces']);
+    if (usesAiOnly.length && !fonts.length) afterPresent.push('ai-faces');
+    if (usesAiOnly.length) beforePresent.push('ai-faces');
+    if (flipsBefore >= 0.5) beforePresent.push('bg-flips');
+    if ((await page.evaluate<number>(BGFLIPS)) >= 0.5) afterPresent.push('bg-flips');
+    const tellIds = new Set([...tells.map((t) => t.id), 'tool-faces', 'ai-faces', 'bg-flips']);
     // Tell score: share of this tool's tells present, each weighted by how
     // strongly it separates the tool from good sites (log of the rate ratio).
-    const w = (id: string) => { const t = tells.find((x) => x.id === id); return t ? Math.log((t.toolRate + 0.01) / (t.refRate + 0.01)) : 1; };
-    const totalW = tells.reduce((a, t) => a + w(t.id), 0) + (usesFavourite.length ? 1 : 0);
+    const w = (id: string) => { if (id === 'bg-flips') return Math.log((BGFLIP_RATE.tool + 0.01) / (BGFLIP_RATE.ref + 0.01)); const t = tells.find((x) => x.id === id); return t ? Math.log((t.toolRate + 0.01) / (t.refRate + 0.01)) : 1; };
+    const totalW = tells.reduce((a, t) => a + w(t.id), 0) + (usesFavourite.length ? 1 : 0) + (usesAiOnly.length ? 1 : 0) + w('bg-flips');
     const tellScore = (ids: string[]) => Math.round(100 * ids.filter((i) => tellIds.has(i)).reduce((a, i) => a + w(i), 0) / (totalW || 1));
     return {
       id, url, tool, industry, seed, note: TOOLS[tool]?.note,
-      tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : [])],
+      tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : []),
+        ...(usesAiOnly.length ? [{ id: 'ai-faces', label: `Fonts only AI-built sites use (${usesAiOnly.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : []),
+        { id: 'bg-flips', label: 'Background colour changes at most section boundaries', toolRate: BGFLIP_RATE.tool, refRate: BGFLIP_RATE.ref, n: 30 }],
       before: { score: tellScore(beforePresent), slop: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
       after: { score: tellScore(afterPresent), slop: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
       fixes, copy, advice, css, fonts, copyMode,

@@ -217,7 +217,9 @@ export function collectFacts(): Omit<PageFacts, 'url'> {
     }
     // Eyebrows: a short small line directly above an h2.
     for (const h2 of Array.from(document.querySelectorAll('h2'))) {
-      const prev = h2.previousElementSibling;
+      // Skip up to two decorative siblings with no text (a divider line).
+      let prev = h2.previousElementSibling, hops = 0;
+      while (prev && hops < 2 && !(prev.textContent || '').trim()) { prev = prev.previousElementSibling; hops++; }
       if (!prev || !vis(prev)) continue;
       const pcs = getComputedStyle(prev), t = (prev.textContent || '').trim();
       if (t.length > 0 && t.length < 40 && px(pcs.fontSize) <= 15) eyebrows++;

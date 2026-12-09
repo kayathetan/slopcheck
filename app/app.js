@@ -45,7 +45,9 @@ fetch('/api/options').then((r) => r.json()).then((o) => {
 });
 
 async function run(seed) {
-  const url = $('url').value.trim();
+  let url = $('url').value.trim();
+  // Accept a bare domain like kestiny.com: add https:// for them.
+  if (url && !/^https?:\/\//i.test(url)) { url = 'https://' + url; $('url').value = url; }
   if (!state.tool || !state.industry) { $('status').textContent = 'Pick a tool and an industry first.'; return; }
   $('status').textContent = 'Loading your page, measuring it, rewriting it… about 15 seconds.';
   document.querySelector('.go').disabled = true;

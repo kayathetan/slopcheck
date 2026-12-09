@@ -1,6 +1,6 @@
 # Vibecoded UI patterns
 
-Generated 2026-12-04 by `npm run patterns`.
+Generated 2026-12-07 by `npm run patterns`.
 
 Usable pages: 943 (51 dropped as blank, walled or broken). ref-saas-gallery 481, vibe-lovable 177, ref-fintech 55, ref-beauty-wellness 50, vibe-v0 40, era-2021 35, ref-saas 28, vibe-bolt 17, vibe-claude-guided 15, vibe-claude-plain 15, vibe-react-guided 15, vibe-react-plain 15.
 
@@ -21,6 +21,7 @@ References are curated quality examples, not verified high-converters. "Tell" me
 |  | Counting in words ("two", "three", "four"…) 3+ times | 21% (62/294) | 2% | 8% (50/614) | 2.4x | 23/194 / 42/509 | 22/44 / 3/50 | 14/31 / 5/55 |
 | **tell** | All spacing locked to a 4px grid | 58% (171/294) | 69% | 24% (145/614) | 2.4x | 123/194 / 118/509 | 23/44 / 4/50 | 10/31 / 23/55 |
 | **tell** | A "How it works" section | 25% (74/294) | 15% | 10% (62/614) | 2.4x | 53/194 / 53/509 | 8/44 / 5/50 | 10/31 / 4/55 |
+|  | Small text spaced out wide (3+ labels, buttons or nav items) | 21% (61/294) | 12% | 8% (52/614) | 2.3x | 41/194 / 39/509 | 12/44 / 10/50 | 7/31 / 3/55 |
 | **tell** | No customer-logo strip | 73% (216/294) | 74% | 33% (200/614) | 2.2x | 136/194 / 174/509 | 36/44 / 17/50 | 24/31 / 9/55 |
 | **tell** | Sparse first screen (under 100 elements) | 67% (197/294) | 63% | 30% (183/614) | 2.2x | 124/194 / 161/509 | 33/44 / 7/50 | 24/31 / 15/55 |
 | **tell** | Tailwind utility classes dominate the markup | 83% (244/294) | 98% | 38% (233/614) | 2.2x | 168/194 / 197/509 | 34/44 / 17/50 | 21/31 / 19/55 |
@@ -77,6 +78,7 @@ Share of each tool's pages showing the feature, against the references. Small gr
 | Counting in words ("two", "three", "four"…) 3+ times | 12% | 73% | 87% | 7% | 80% | 73% | 3% | 8% |
 | All spacing locked to a 4px grid | 82% | 0% | 0% | 61% | 47% | 53% | 85% | 24% |
 | A "How it works" section | 18% | 33% | 47% | 23% | 53% | 47% | 10% | 10% |
+| Small text spaced out wide (3+ labels, buttons or nav items) | 6% | 0% | 47% | 15% | 0% | 73% | 40% | 8% |
 | No customer-logo strip | 76% | 100% | 100% | 63% | 100% | 100% | 80% | 33% |
 | Sparse first screen (under 100 elements) | 65% | 87% | 93% | 57% | 80% | 87% | 83% | 30% |
 | Tailwind utility classes dominate the markup | 82% | 0% | 0% | 90% | 100% | 100% | 100% | 38% |
