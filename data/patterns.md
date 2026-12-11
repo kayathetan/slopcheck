@@ -1,6 +1,6 @@
 # Vibecoded UI patterns
 
-Generated 2026-12-07 by `npm run patterns`.
+Generated 2026-12-11 by `npm run patterns`.
 
 Usable pages: 943 (51 dropped as blank, walled or broken). ref-saas-gallery 481, vibe-lovable 177, ref-fintech 55, ref-beauty-wellness 50, vibe-v0 40, era-2021 35, ref-saas 28, vibe-bolt 17, vibe-claude-guided 15, vibe-claude-plain 15, vibe-react-guided 15, vibe-react-plain 15.
 
@@ -14,6 +14,7 @@ References are curated quality examples, not verified high-converters. "Tell" me
 | **tell** | Content widths on Tailwind max-w steps | 61% (178/294) | 72% | 9% (56/614) | 6.1x | 126/194 / 53/509 | 23/44 / 1/50 | 14/31 / 2/55 |
 | **tell** | No image above the fold | 52% (153/294) | 52% | 13% (79/614) | 3.8x | 90/194 / 69/509 | 30/44 / 2/50 | 24/31 / 8/55 |
 | **tell** | Small labels above section headings (2+) | 31% (90/294) | 17% | 8% (51/614) | 3.4x | 66/194 / 45/509 | 11/44 / 4/50 | 10/31 / 2/55 |
+| **tell** | Zero-padded numbering (01, 02, 03) | 26% (76/294) | 11% | 7% (45/614) | 3.2x | 54/194 / 44/509 | 10/44 / 0/50 | 10/31 / 1/55 |
 | **tell** | Six or more bordered/shadowed cards | 32% (95/294) | 40% | 11% (65/614) | 2.9x | 73/194 / 60/509 | 7/44 / 0/50 | 6/31 / 5/55 |
 | **tell** | All letter-spacing is normal or a stock utility value | 49% (144/294) | 72% | 17% (107/614) | 2.7x | 100/194 / 95/509 | 15/44 / 6/50 | 10/31 / 6/55 |
 | **tell** | Thin footer (under 10 links) | 66% (195/294) | 85% | 26% (159/614) | 2.5x | 119/194 / 145/509 | 37/44 / 4/50 | 21/31 / 10/55 |
@@ -22,6 +23,7 @@ References are curated quality examples, not verified high-converters. "Tell" me
 | **tell** | All spacing locked to a 4px grid | 58% (171/294) | 69% | 24% (145/614) | 2.4x | 123/194 / 118/509 | 23/44 / 4/50 | 10/31 / 23/55 |
 | **tell** | A "How it works" section | 25% (74/294) | 15% | 10% (62/614) | 2.4x | 53/194 / 53/509 | 8/44 / 5/50 | 10/31 / 4/55 |
 |  | Small text spaced out wide (3+ labels, buttons or nav items) | 21% (61/294) | 12% | 8% (52/614) | 2.3x | 41/194 / 39/509 | 12/44 / 10/50 | 7/31 / 3/55 |
+|  | Monospace text plus wide letter-spacing (the "terminal" look) | 9% (25/294) | 3% | 3% (20/614) | 2.2x | 20/194 / 17/509 | 0/44 / 1/50 | 5/31 / 2/55 |
 | **tell** | No customer-logo strip | 73% (216/294) | 74% | 33% (200/614) | 2.2x | 136/194 / 174/509 | 36/44 / 17/50 | 24/31 / 9/55 |
 | **tell** | Sparse first screen (under 100 elements) | 67% (197/294) | 63% | 30% (183/614) | 2.2x | 124/194 / 161/509 | 33/44 / 7/50 | 24/31 / 15/55 |
 | **tell** | Tailwind utility classes dominate the markup | 83% (244/294) | 98% | 38% (233/614) | 2.2x | 168/194 / 197/509 | 34/44 / 17/50 | 21/31 / 19/55 |
@@ -32,6 +34,7 @@ References are curated quality examples, not verified high-converters. "Tell" me
 | **tell** | Subheading greyed out against the headline | 50% (146/294) | 51% | 26% (158/614) | 1.9x | 90/194 / 143/509 | 28/44 / 3/50 | 19/31 / 12/55 |
 | **tell** | Gradient-filled headline text | 27% (78/294) | 45% | 14% (88/614) | 1.8x | 57/194 / 82/509 | 8/44 / 2/50 | 4/31 / 4/55 |
 | **tell** | One typeface on the whole page | 28% (81/294) | 14% | 15% (92/614) | 1.8x | 54/194 / 80/509 | 7/44 / 6/50 | 7/31 / 6/55 |
+|  | Middle-dot separators between facts (3+ "a · b") | 25% (73/294) | 22% | 14% (84/614) | 1.8x | 47/194 / 77/509 | 13/44 / 1/50 | 11/31 / 6/55 |
 | **tell** | Headline ends with a full stop | 39% (114/294) | 15% | 22% (136/614) | 1.7x | 62/194 / 121/509 | 26/44 / 3/50 | 21/31 / 12/55 |
 |  | "Ready to…?" closing call to action | 12% (34/294) | 22% | 7% (40/614) | 1.7x | 28/194 / 34/509 | 3/44 / 1/50 | 2/31 / 5/55 |
 | **tell** | Oversized section padding (96px+) | 48% (140/294) | 25% | 29% (179/614) | 1.6x | 91/194 / 165/509 | 25/44 / 3/50 | 21/31 / 11/55 |
@@ -47,6 +50,7 @@ References are curated quality examples, not verified high-converters. "Tell" me
 |  | A three-column grid of items | 76% (223/294) | 66% | 60% (366/614) | 1.3x | 152/194 / 310/509 | 29/44 / 20/50 | 29/31 / 36/55 |
 |  | Glassmorphism (backdrop blur) | 64% (188/294) | 77% | 51% (314/614) | 1.2x | 130/194 / 259/509 | 26/44 / 19/50 | 17/31 / 36/55 |
 |  | Every font weight is a round default (400/500/600/700) | 96% (282/294) | 100% | 83% (507/614) | 1.2x | 187/194 / 414/509 | 41/44 / 45/50 | 29/31 / 48/55 |
+|  | Interface text in a monospace or pixel font (5+ elements) | 22% (64/294) | 9% | 21% (129/614) | 1.0x | 51/194 / 108/509 | 0/44 / 8/50 | 11/31 / 13/55 |
 |  | Three or more gradient backgrounds | 51% (149/294) | 57% | 52% (317/614) | 1.0x | 109/194 / 271/509 | 20/44 / 20/50 | 8/31 / 26/55 |
 |  | Buttons are full pills | 29% (86/294) | 18% | 33% (201/614) | 0.9x | 45/194 / 161/509 | 23/44 / 16/50 | 13/31 / 24/55 |
 |  | Emoji in headings | 4% (12/294) | 8% | 5% (29/614) | 0.9x | 10/194 / 20/509 | 2/44 / 8/50 | 0/31 / 1/55 |
@@ -71,6 +75,7 @@ Share of each tool's pages showing the feature, against the references. Small gr
 | Content widths on Tailwind max-w steps | 65% | 0% | 0% | 64% | 20% | 100% | 90% | 9% |
 | No image above the fold | 47% | 100% | 100% | 33% | 100% | 93% | 68% | 13% |
 | Small labels above section headings (2+) | 6% | 0% | 93% | 26% | 0% | 67% | 48% | 8% |
+| Zero-padded numbering (01, 02, 03) | 6% | 0% | 80% | 20% | 0% | 80% | 38% | 7% |
 | Six or more bordered/shadowed cards | 53% | 0% | 0% | 44% | 0% | 0% | 23% | 11% |
 | All letter-spacing is normal or a stock utility value | 82% | 0% | 0% | 58% | 20% | 20% | 53% | 17% |
 | Thin footer (under 10 links) | 65% | 100% | 100% | 62% | 100% | 73% | 48% | 26% |
@@ -79,6 +84,7 @@ Share of each tool's pages showing the feature, against the references. Small gr
 | All spacing locked to a 4px grid | 82% | 0% | 0% | 61% | 47% | 53% | 85% | 24% |
 | A "How it works" section | 18% | 33% | 47% | 23% | 53% | 47% | 10% | 10% |
 | Small text spaced out wide (3+ labels, buttons or nav items) | 6% | 0% | 47% | 15% | 0% | 73% | 40% | 8% |
+| Monospace text plus wide letter-spacing (the "terminal" look) | 0% | 0% | 13% | 4% | 0% | 47% | 23% | 3% |
 | No customer-logo strip | 76% | 100% | 100% | 63% | 100% | 100% | 80% | 33% |
 | Sparse first screen (under 100 elements) | 65% | 87% | 93% | 57% | 80% | 87% | 83% | 30% |
 | Tailwind utility classes dominate the markup | 82% | 0% | 0% | 90% | 100% | 100% | 100% | 38% |
@@ -89,6 +95,7 @@ Share of each tool's pages showing the feature, against the references. Small gr
 | Subheading greyed out against the headline | 53% | 33% | 80% | 49% | 73% | 87% | 25% | 26% |
 | Gradient-filled headline text | 47% | 0% | 0% | 37% | 0% | 0% | 10% | 14% |
 | One typeface on the whole page | 59% | 27% | 0% | 28% | 53% | 0% | 25% | 15% |
+| Middle-dot separators between facts (3+ "a · b") | 6% | 0% | 67% | 26% | 0% | 87% | 8% | 14% |
 | Headline ends with a full stop | 12% | 93% | 100% | 25% | 100% | 100% | 20% | 22% |
 | "Ready to…?" closing call to action | 6% | 0% | 0% | 14% | 0% | 0% | 20% | 7% |
 | Oversized section padding (96px+) | 35% | 93% | 100% | 28% | 80% | 93% | 75% | 29% |
@@ -104,6 +111,7 @@ Share of each tool's pages showing the feature, against the references. Small gr
 | A three-column grid of items | 59% | 73% | 100% | 75% | 67% | 93% | 78% | 60% |
 | Glassmorphism (backdrop blur) | 59% | 0% | 100% | 71% | 13% | 73% | 60% | 51% |
 | Every font weight is a round default (400/500/600/700) | 94% | 73% | 100% | 97% | 87% | 100% | 100% | 83% |
+| Interface text in a monospace or pixel font (5+ elements) | 6% | 13% | 60% | 14% | 0% | 67% | 43% | 21% |
 | Three or more gradient backgrounds | 53% | 20% | 33% | 60% | 20% | 13% | 50% | 52% |
 | Buttons are full pills | 29% | 47% | 60% | 24% | 27% | 53% | 28% | 33% |
 | Emoji in headings | 0% | 0% | 0% | 6% | 0% | 0% | 3% | 5% |

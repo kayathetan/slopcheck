@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T09:40:49.689Z",
+  "generated": "2026-12-11T09:11:55.780Z",
   "cohorts": [
     [
       "ref-saas-gallery",
@@ -480,6 +480,78 @@
           "k": 19,
           "n": 40,
           "p": 0.475
+        }
+      }
+    },
+    {
+      "id": "zero-pad",
+      "label": "Zero-padded numbering (01, 02, 03)",
+      "vibe": {
+        "k": 76,
+        "n": 294,
+        "p": 0.2585034013605442
+      },
+      "strict": {
+        "k": 7,
+        "n": 65,
+        "p": 0.1076923076923077
+      },
+      "ref": {
+        "k": 45,
+        "n": 614,
+        "p": 0.0732899022801303
+      },
+      "lift": 3.223720931469968,
+      "tell": true,
+      "byIndustry": {
+        "saas": {
+          "vibe": "54/194",
+          "ref": "44/509"
+        },
+        "beauty-wellness": {
+          "vibe": "10/44",
+          "ref": "0/50"
+        },
+        "fintech": {
+          "vibe": "10/31",
+          "ref": "1/55"
+        }
+      },
+      "byGenerator": {
+        "vibe-bolt": {
+          "k": 1,
+          "n": 17,
+          "p": 0.058823529411764705
+        },
+        "vibe-claude-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-claude-plain": {
+          "k": 12,
+          "n": 15,
+          "p": 0.8
+        },
+        "vibe-lovable": {
+          "k": 36,
+          "n": 177,
+          "p": 0.2033898305084746
+        },
+        "vibe-react-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-react-plain": {
+          "k": 12,
+          "n": 15,
+          "p": 0.8
+        },
+        "vibe-v0": {
+          "k": 15,
+          "n": 40,
+          "p": 0.375
         }
       }
     },
@@ -1056,6 +1128,78 @@
           "k": 16,
           "n": 40,
           "p": 0.4
+        }
+      }
+    },
+    {
+      "id": "mono-tracked",
+      "label": "Monospace text plus wide letter-spacing (the \"terminal\" look)",
+      "vibe": {
+        "k": 25,
+        "n": 294,
+        "p": 0.08503401360544217
+      },
+      "strict": {
+        "k": 2,
+        "n": 65,
+        "p": 0.03076923076923077
+      },
+      "ref": {
+        "k": 20,
+        "n": 614,
+        "p": 0.03257328990228013
+      },
+      "lift": 2.23224500205591,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "20/194",
+          "ref": "17/509"
+        },
+        "beauty-wellness": {
+          "vibe": "0/44",
+          "ref": "1/50"
+        },
+        "fintech": {
+          "vibe": "5/31",
+          "ref": "2/55"
+        }
+      },
+      "byGenerator": {
+        "vibe-bolt": {
+          "k": 0,
+          "n": 17,
+          "p": 0
+        },
+        "vibe-claude-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-claude-plain": {
+          "k": 2,
+          "n": 15,
+          "p": 0.13333333333333333
+        },
+        "vibe-lovable": {
+          "k": 7,
+          "n": 177,
+          "p": 0.03954802259887006
+        },
+        "vibe-react-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-react-plain": {
+          "k": 7,
+          "n": 15,
+          "p": 0.4666666666666667
+        },
+        "vibe-v0": {
+          "k": 9,
+          "n": 40,
+          "p": 0.225
         }
       }
     },
@@ -1776,6 +1920,78 @@
           "k": 10,
           "n": 40,
           "p": 0.25
+        }
+      }
+    },
+    {
+      "id": "dot-seps",
+      "label": "Middle-dot separators between facts (3+ \"a · b\")",
+      "vibe": {
+        "k": 73,
+        "n": 294,
+        "p": 0.24829931972789115
+      },
+      "strict": {
+        "k": 14,
+        "n": 65,
+        "p": 0.2153846153846154
+      },
+      "ref": {
+        "k": 84,
+        "n": 614,
+        "p": 0.13680781758957655
+      },
+      "lift": 1.759438454769527,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "47/194",
+          "ref": "77/509"
+        },
+        "beauty-wellness": {
+          "vibe": "13/44",
+          "ref": "1/50"
+        },
+        "fintech": {
+          "vibe": "11/31",
+          "ref": "6/55"
+        }
+      },
+      "byGenerator": {
+        "vibe-bolt": {
+          "k": 1,
+          "n": 17,
+          "p": 0.058823529411764705
+        },
+        "vibe-claude-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-claude-plain": {
+          "k": 10,
+          "n": 15,
+          "p": 0.6666666666666666
+        },
+        "vibe-lovable": {
+          "k": 46,
+          "n": 177,
+          "p": 0.2598870056497175
+        },
+        "vibe-react-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-react-plain": {
+          "k": 13,
+          "n": 15,
+          "p": 0.8666666666666667
+        },
+        "vibe-v0": {
+          "k": 3,
+          "n": 40,
+          "p": 0.075
         }
       }
     },
@@ -2856,6 +3072,78 @@
           "k": 40,
           "n": 40,
           "p": 1
+        }
+      }
+    },
+    {
+      "id": "mono-ui",
+      "label": "Interface text in a monospace or pixel font (5+ elements)",
+      "vibe": {
+        "k": 64,
+        "n": 294,
+        "p": 0.21768707482993196
+      },
+      "strict": {
+        "k": 6,
+        "n": 65,
+        "p": 0.09230769230769231
+      },
+      "ref": {
+        "k": 129,
+        "n": 614,
+        "p": 0.21009771986970685
+      },
+      "lift": 1.034481751854212,
+      "tell": false,
+      "byIndustry": {
+        "saas": {
+          "vibe": "51/194",
+          "ref": "108/509"
+        },
+        "beauty-wellness": {
+          "vibe": "0/44",
+          "ref": "8/50"
+        },
+        "fintech": {
+          "vibe": "11/31",
+          "ref": "13/55"
+        }
+      },
+      "byGenerator": {
+        "vibe-bolt": {
+          "k": 1,
+          "n": 17,
+          "p": 0.058823529411764705
+        },
+        "vibe-claude-guided": {
+          "k": 2,
+          "n": 15,
+          "p": 0.13333333333333333
+        },
+        "vibe-claude-plain": {
+          "k": 9,
+          "n": 15,
+          "p": 0.6
+        },
+        "vibe-lovable": {
+          "k": 25,
+          "n": 177,
+          "p": 0.14124293785310735
+        },
+        "vibe-react-guided": {
+          "k": 0,
+          "n": 15,
+          "p": 0
+        },
+        "vibe-react-plain": {
+          "k": 10,
+          "n": 15,
+          "p": 0.6666666666666666
+        },
+        "vibe-v0": {
+          "k": 17,
+          "n": 40,
+          "p": 0.425
         }
       }
     },

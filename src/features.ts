@@ -40,6 +40,16 @@ export const lum = (rgb: string) => {
 export const trackedSmall = (r: Row) => Object.entries(r.facts.trackingBySize ?? {}).reduce((n, [size, vals]) =>
   +size > 15 ? n : n + (vals as string[]).filter((v) => /px$/.test(v) && parseFloat(v) / +size >= 0.12).length, 0);
 export const medianHue = (h: number[]) => (h.length ? [...h].sort((a, b) => a - b)[Math.floor(h.length / 2)] : -1);
+// Monospace or pixel faces used for interface text: the "terminal" costume
+// generated sites put on labels, counters and buttons (IBM Plex Mono, Space
+// Mono, JetBrains, VT323, Press Start...). Counts text elements set in one.
+const MONO = /mono|courier|consolas|menlo|vt323|press start|pixel|silkscreen|code\b|fira code|ocr/i;
+export const monoText = (r: Row) => Object.entries(r.facts.fontFamilies ?? {})
+  .filter(([f]) => MONO.test(f.split(',')[0])).reduce((n, [, c]) => n + (c as number), 0);
+// Middle-dot separators between short facts: "DIVE #149 · STREAK 0".
+export const dotSeps = (r: Row) => ((r.facts.layout?.text || '').match(/\S ?[·•] ?\S/g) || []).length;
+// Zero-padded step or section numbers: 01, 02, 03 standing on their own.
+export const zeroPadded = (r: Row) => new Set((r.facts.layout?.text || '').match(/(?<![\d.,:/$#])0[1-9](?![\d.,:%/])/g) || []).size;
 
 
 // ---- Copy helpers ----------------------------------------------------------
@@ -126,6 +136,10 @@ export const FEATURES: { id: string; label: string; test: (r: Row) => boolean }[
   { id: 'lede-grey', label: 'Subheading greyed out against the headline', test: (r) => (r.facts.rhythm?.lede?.lumDiff ?? 0) >= 0.15 },
   { id: 'eyebrows', label: 'Small labels above section headings (2+)', test: (r) => (r.facts.rhythm?.eyebrows ?? 0) >= 2 },
   { id: 'tracked-caps', label: 'Small text spaced out wide (3+ labels, buttons or nav items)', test: (r) => trackedSmall(r) >= 3 },
+  { id: 'mono-ui', label: 'Interface text in a monospace or pixel font (5+ elements)', test: (r) => monoText(r) >= 5 },
+  { id: 'mono-tracked', label: 'Monospace text plus wide letter-spacing (the "terminal" look)', test: (r) => monoText(r) >= 3 && trackedSmall(r) >= 3 },
+  { id: 'dot-seps', label: 'Middle-dot separators between facts (3+ "a · b")', test: (r) => dotSeps(r) >= 3 },
+  { id: 'zero-pad', label: 'Zero-padded numbering (01, 02, 03)', test: (r) => zeroPadded(r) >= 3 },
   { id: 'h2-period', label: 'Section headings end with full stops', test: (r) => (r.facts.rhythm?.h2Period ?? 0) >= 0.5 },
   { id: 'emdash', label: 'Heavy em-dash use in copy', test: (r) => !!r.facts.rhythm && r.facts.rhythm.emDashes / Math.max(1, r.facts.layout.text.length) * 1000 >= 0.6 },
   { id: 'container-tw', label: 'Content widths on Tailwind max-w steps', test: (r) => {
