@@ -19,7 +19,7 @@ async function launch(): Promise<Browser> {
 export async function analyse(
   url: string,
   browser?: Browser,
-  opts: { shot?: boolean } = {}
+  opts: { shot?: boolean; offline?: boolean } = {}
 ): Promise<Report> {
   const own = !browser;
   const b = browser ?? (await launch());
@@ -30,6 +30,11 @@ export async function analyse(
       userAgent:
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     });
+    // Offline: local files only. Used for third-party page datasets, so a page
+    // can't fetch anything or call out while it is measured.
+    if (opts.offline) {
+      await page.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
+    }
     // networkidle never settles on sites with polling or persistent sockets -
     // lovable.dev simply times out. Get the DOM first, then give the network a
     // short chance to quieten, and carry on either way.

@@ -173,21 +173,45 @@ function shadcnSignal(f: PageFacts): Signal {
   };
 }
 
+/** Share of class names that are Tailwind utilities. */
+export function tailwindShare(f: PageFacts): number {
+  const toks = Object.keys(f.classTokens);
+  const tw = toks.filter((t) =>
+    /^(bg|text|border|rounded|shadow|flex|grid|gap|p[xytblr]?|m[xytblr]?|max-w|space-[xy]|items|justify|font|leading|tracking)-/.test(t));
+  return toks.length ? tw.length / toks.length : 0;
+}
+
+/**
+ * The size, tracking, radius and colour tests ask "is this value on
+ * Tailwind's default scale?". That question only means something on a page
+ * built with Tailwind. On plain CSS nothing is on that scale, so every value
+ * reads as off-scale, i.e. as "hand-tuned" - and models writing raw CSS got
+ * scored as more hand-made than real sites (Kombai's Design Creativity Bench:
+ * 300 pages from 15 models, median 30/100, 223 called human). So on plain CSS
+ * those tests are skipped. What is left (round weights, the typeface) does not
+ * separate AI pages from good plain-CSS sites either, so a plain-CSS page gets
+ * a neutral 50 and "unclear" instead of a number that means nothing.
+ */
+const SCALE_TESTS = new Set(['font-size', 'tracking', 'radius', 'palette', 'utility-classes']);
+
 export function scoreFacts(facts: PageFacts): Report {
+  const plainCss = tailwindShare(facts) <= 0.2;
   const signals = [
     weightSignal(facts), sizeSignal(facts), trackingSignal(facts), radiusSignal(facts),
     paletteSignal(facts), typefaceSignal(facts), gradientTextSignal(facts),
     emojiHeadingSignal(facts), shadcnSignal(facts),
-  ].filter((s) => s.weight > 0);
+  ].filter((s) => s.weight > 0 && !(plainCss && SCALE_TESTS.has(s.id)));
 
   const w = signals.reduce((a, s) => a + s.weight, 0);
   const raw = signals.reduce((a, s) => a + s.score * s.weight, 0) / (w || 1);
-  const slopScore = Math.round(((raw + 1) / 2) * 100);
+  const slopScore = plainCss ? 50 : Math.round(((raw + 1) / 2) * 100);
 
-  const verdict: Verdict =
+  let verdict: Verdict =
     slopScore >= 72 ? 'generated' : slopScore >= 58 ? 'leaning-generated'
     : slopScore >= 42 ? 'unclear' : slopScore >= 28 ? 'leaning-human' : 'human';
+  if (plainCss) verdict = 'unclear';
 
   return { url: facts.url, title: facts.title, fetchedAt: new Date().toISOString(),
-    slopScore, verdict, signals: signals.sort((a, b) => b.score * b.weight - a.score * a.weight), facts };
+    slopScore, verdict, scope: plainCss ? 'plain-css' : 'tailwind',
+    signals: signals.sort((a, b) => b.score * b.weight - a.score * a.weight), facts };
 }

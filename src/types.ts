@@ -73,6 +73,8 @@ export interface Report {
   /** 0 = unmistakably hand-tuned, 100 = unmistakably default */
   slopScore: number;
   verdict: Verdict;
+  /** tailwind: all tests ran; plain-css: the Tailwind-scale tests were skipped */
+  scope?: 'tailwind' | 'plain-css';
   signals: Signal[];
   facts: PageFacts;
   /** path to the above-the-fold capture the human labeller judges */

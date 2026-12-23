@@ -191,7 +191,7 @@ export type Fix = { id: string; label: string; what: string };
 export type RunResult = {
   id: string; url: string; tool: string; industry: string; seed: number; note?: string;
   tells: Tell[];
-  before: { score: number; slop: number; verdict: string; shot: string; present: string[] };
+  before: { score: number; slop: number; verdict: string; scope?: string; shot: string; present: string[] };
   after: { score: number; slop: number; verdict: string; shot: string; present: string[] };
   fixes: Fix[]; copy: Fix[]; advice: Fix[]; css: string; fonts: string[];
   copyMode: CopyMode; headings: { h1: string; h2: string[] };
@@ -506,7 +506,7 @@ export async function runUndo(browser: Browser, url: string, tool: string, indus
       tells: [...tells, ...(usesFavourite.length ? [{ id: 'tool-faces', label: `Uses ${TOOLS[tool]?.label ?? 'the tool'}'s favourite fonts (${usesFavourite.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : []),
         ...(usesAiOnly.length ? [{ id: 'ai-faces', label: `Fonts only AI-built sites use (${usesAiOnly.join(', ')})`, toolRate: NaN, refRate: NaN, n: 0 }] : []),
         { id: 'bg-flips', label: 'Background colour changes at most section boundaries', toolRate: BGFLIP_RATE.tool, refRate: BGFLIP_RATE.ref, n: 30 }],
-      before: { score: tellScore(beforePresent), slop: before.slopScore, verdict: before.verdict, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
+      before: { score: tellScore(beforePresent), slop: before.slopScore, verdict: before.verdict, scope: before.scope, shot: shotB, present: beforePresent.filter((p) => tellIds.has(p)) },
       after: { score: tellScore(afterPresent), slop: after.slopScore, verdict: after.verdict, shot: shotA, present: afterPresent.filter((p) => tellIds.has(p)) },
       fixes, copy, advice, css, fonts, copyMode,
       headings: { h1: String(before.facts.layout.h1Text || '').replace(/\s+/g, ' ').trim(), h2: (before.facts.headingText || []).map((h: string) => h.replace(/\s+/g, ' ').trim()).filter((h: string) => h && h !== String(before.facts.layout.h1Text || '').replace(/\s+/g, ' ').trim()).slice(0, 12) },

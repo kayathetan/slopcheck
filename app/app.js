@@ -70,7 +70,7 @@ function render(d) {
   $('s-after').textContent = d.after.score;
   const b = d.before.present.length, a = d.after.present.length;
   $('score-what').textContent = `How much of ${toolLabel(d.tool)}'s fingerprint is on the page, 0 to 100, weighted by how strongly each tell sets it apart from good sites.`;
-  $('tells-count').textContent = `${b} tells before, ${a} after. General slop score ${d.before.slop} → ${d.after.slop}.`;
+  $('tells-count').textContent = `${b} tells before, ${a} after.` + (d.before.scope === 'plain-css' ? ' No general slop score: the page is plain CSS, where the scale tests do not apply.' : ` General slop score ${d.before.slop} → ${d.after.slop}.`);
   $('img-before').src = shot(d.before.shot);
   $('img-after').src = shot(d.after.shot);
 

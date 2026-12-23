@@ -16,7 +16,8 @@
     "structure": "tsx bin/structure.ts",
     "layout": "tsx bin/layout.ts",
     "copy": "tsx bin/copy.ts",
-    "headlines": "tsx bin/headlines.ts"
+    "headlines": "tsx bin/headlines.ts",
+    "kombai": "tsx bin/kombai.ts"
   },
   "keywords": [],
   "author": "",

@@ -3,7 +3,7 @@ import { analyse } from '../src/analyse.js';
 const url = process.argv[2];
 if (!url) { console.error('usage: npm run check -- <url>'); process.exit(1); }
 
-const r = await analyse(url.startsWith('http') ? url : 'https://' + url);
+const r = await analyse(/^(https?|file):/.test(url) ? url : 'https://' + url);
 
 const bar = (n: number) => {
   const filled = Math.round(n / 5);
@@ -12,7 +12,8 @@ const bar = (n: number) => {
 
 console.log(`\n  ${r.title}`);
 console.log(`  ${r.url}\n`);
-console.log(`  ${bar(r.slopScore)}  ${r.slopScore}/100   ${r.verdict.toUpperCase().replace('-', ' ')}\n`);
+if (r.scope === 'plain-css') console.log('  plain CSS, no Tailwind: the scale tests do not apply, so no score.\n  Models writing raw CSS look as hand-made as real sites on these measures.\n');
+else console.log(`  ${bar(r.slopScore)}  ${r.slopScore}/100   ${r.verdict.toUpperCase().replace('-', ' ')}\n`);
 console.log('  evidence, strongest tell first:\n');
 for (const s of r.signals) {
   const mark = s.score > 0.3 ? '▲' : s.score < -0.3 ? '▼' : '·';

@@ -59,6 +59,23 @@ copied from the measured sites; the derived tables are committed.
 References are curated examples of well-made sites, not proven high-converters.
 Scores measure defaults, not authorship.
 
+
+## Tested on 15 more models (Kombai's Design Creativity Bench)
+
+300 pages from 15 frontier models (MIT data from Kombai), measured offline with
+`npm run kombai`. Full results in `data/kombai.md`.
+
+- **Before:** slopcheck called 223 of the 300 AI pages human or leaning human.
+  None use Tailwind, and the scale tests read every plain-CSS value as
+  "off the default scale", i.e. hand-tuned.
+- **Now:** on plain-CSS pages those tests are skipped and the verdict is
+  "unclear" with no score. Tailwind pages (Lovable, v0, Bolt) score exactly as
+  before.
+- **Controlled edits:** on Kombai's edit ladders, layout-only changes moved the
+  old score by up to 24 points, more than design changes did. So on plain CSS
+  the old number was not measuring design choices. Catching AI pages written in
+  plain CSS needs new tests; these ladders are the check for them.
+
 ## The idea
 
 The first version asked "does this value vary?" — which was wrong, because
